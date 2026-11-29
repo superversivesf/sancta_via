@@ -1,6 +1,7 @@
 name: sancta_via_workspace
 
 packages:
+  - .
   - sancta_via_*
 
 scripts:
@@ -9,27 +10,31 @@ scripts:
     description: Link all packages and install dependencies.
 
   analyze:
-    run: melos exec -- flutter analyze --no-fatal-infos .
-    description: Run static analysis on all packages (errors+warnings fatal; infos tracked).
+    run: melos exec --order-dependents --fail-fast -- flutter analyze --no-fatal-infos .
+    description: Run static analysis on all packages (fail-fast, dependency order).
 
   format:
     run: melos exec -- dart format .
     description: Format code in all packages.
 
+  format:check:
+    run: dart format --output=none --set-exit-if-changed .
+    description: Check formatting without modifying files (CI gate).
+
   test:
-    run: melos exec --dir-exists=test -- flutter test
-    description: Run tests in packages that have a test directory.
+    run: melos exec --order-dependents --fail-fast --dir-exists=test -- flutter test && dart test
+    description: Run tests in all packages that have a test directory (fail-fast, dependency order).
 
   build:android:
     run: melos exec --dir-exists=android --fail-fast -- flutter build apk
     description: Build Android APK for all apps.
-    
+
   clean:
     run: melos exec -- flutter clean
     description: Clean all packages.
 
   version:bump:patch:
-    run: melos exec --file-exists=lib/main.dart --flutter -- flutter pub run cider bump patch --bump-build
+    run: melos exec --file-exists=lib/main.dart --flutter -- dart run cider bump patch --bump-build
     description: Bump patch version (and build number) in all app packages.
 
   version:bump:build:
@@ -37,9 +42,9 @@ scripts:
     description: Increment the build number (+N) in all app pubspecs (apps only).
 
   version:bump:minor:
-    run: melos exec --file-exists=lib/main.dart --flutter -- flutter pub run cider bump minor --bump-build
+    run: melos exec --file-exists=lib/main.dart --flutter -- dart run cider bump minor --bump-build
     description: Bump minor version (and build number) in all app packages.
 
   version:bump:major:
-    run: melos exec --file-exists=lib/main.dart --flutter -- flutter pub run cider bump major --bump-build
+    run: melos exec --file-exists=lib/main.dart --flutter -- dart run cider bump major --bump-build
     description: Bump major version (and build number) in all app packages.
