@@ -13,19 +13,16 @@ void main() {
     SharedPreferences.setMockInitialValues(const {});
   });
 
-  test(
-    'defaults exist and the unified storage shape is stable',
-    () async {
-      final defaults = ConfessionAppSettings.defaults();
-      expect(defaults.examinationPreferences, isNotNull);
+  test('defaults exist and the unified storage shape is stable', () async {
+    final defaults = ConfessionAppSettings.defaults();
+    expect(defaults.examinationPreferences, isNotNull);
 
-      // The notifier loads from this unified JSON key on construction; the
-      // payload must contain both halves the persistence contract relies on.
-      final json = defaults.toJson();
-      expect(json.containsKey('baseSettings'), isTrue);
-      expect(json.containsKey('examinationPreferences'), isTrue);
-    },
-  );
+    // The notifier loads from this unified JSON key on construction; the
+    // payload must contain both halves the persistence contract relies on.
+    final json = defaults.toJson();
+    expect(json.containsKey('baseSettings'), isTrue);
+    expect(json.containsKey('examinationPreferences'), isTrue);
+  });
 
   test('ExaminationPreferences defaults are safe to persist', () {
     final prefs = ExaminationPreferences();
@@ -43,8 +40,9 @@ void main() {
       // including the unified payload (persisted as a JSON string).
       SharedPreferences.setMockInitialValues(<String, Object>{
         'flutter.confession_settings_migrated_v2': true,
-        'flutter.confession_app_settings_unified':
-            const JsonEncoder().convert(ConfessionAppSettings.defaults().toJson()),
+        'flutter.confession_app_settings_unified': const JsonEncoder().convert(
+          ConfessionAppSettings.defaults().toJson(),
+        ),
       });
 
       final prefs = await SharedPreferences.getInstance();

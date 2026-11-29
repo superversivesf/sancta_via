@@ -112,7 +112,8 @@ void main() {
       // Park at the very top of the scroll view: the doubled hero image,
       // captured from inside the running test (post-drive simctl captures
       // race the async image decode and show a blank hero).
-      final List<int> bytes = await IntegrationTestWidgetsFlutterBinding.instance
+      final List<int> bytes = await IntegrationTestWidgetsFlutterBinding
+          .instance
           .takeScreenshot('detailHero');
       final List<int> raw = bytes;
       final File out = File(

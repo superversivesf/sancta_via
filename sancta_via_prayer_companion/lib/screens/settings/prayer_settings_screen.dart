@@ -535,5 +535,4 @@ class PrayerSettingsScreen extends ConsumerWidget {
       ),
     );
   }
-
 }

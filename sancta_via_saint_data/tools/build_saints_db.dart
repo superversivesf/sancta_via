@@ -482,8 +482,9 @@ List<String> _validateHistories(
       add('historySource is not a string: $rawSource');
     } else if (!_historySourcePattern.hasMatch(source)) {
       add('historySource does not match the pinned pattern: $rawSource');
-    } else if (!(seedSources[key] ?? const <String>[])
-        .contains(source.split(' ').skip(1).join(' '))) {
+    } else if (!(seedSources[key] ?? const <String>[]).contains(
+      source.split(' ').skip(1).join(' '),
+    )) {
       add(
         'historySource "$source" is not in the seed sources list '
         '(provenance completeness)',
@@ -509,7 +510,7 @@ Map<String, List<String>> _loadGroundingUrls(String packageRoot) {
       final Object? decoded = jsonDecode(manifest.readAsStringSync());
       final List<dynamic> articles =
           ((decoded as Map<String, dynamic>)['articles'] as List<dynamic>?) ??
-              const <dynamic>[];
+          const <dynamic>[];
       for (final Object? row in articles) {
         if (row is! Map<String, dynamic>) {
           continue;

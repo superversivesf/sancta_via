@@ -52,30 +52,33 @@ void main() {
     },
   );
 
-  test('legacy examination_preferences key is migrated once then deleted', () async {
-    SharedPreferences.setMockInitialValues(<String, Object>{
-      AppConstants.examinationPreferencesKey: json.encode(<String, dynamic>{
-        'favoriteExaminationIds': ['legacy-fav'],
-        'defaultExaminationId': 'legacy-default',
-      }),
-      'confession_settings_migrated_v2': false,
-    });
+  test(
+    'legacy examination_preferences key is migrated once then deleted',
+    () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        AppConstants.examinationPreferencesKey: json.encode(<String, dynamic>{
+          'favoriteExaminationIds': ['legacy-fav'],
+          'defaultExaminationId': 'legacy-default',
+        }),
+        'confession_settings_migrated_v2': false,
+      });
 
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    await Future<void>.delayed(const Duration(milliseconds: 800));
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      await Future<void>.delayed(const Duration(milliseconds: 800));
 
-    // The construction itself must not throw even with legacy data present;
-    // migration runs asynchronously and should eventually produce a unified payload.
-    expect(container.read(confessionAppSettingsProvider), isNotNull);
+      // The construction itself must not throw even with legacy data present;
+      // migration runs asynchronously and should eventually produce a unified payload.
+      expect(container.read(confessionAppSettingsProvider), isNotNull);
 
-    // Best-effort check: if migration has already completed (usual case in
-    // isolation), unified payload must exist. Under heavy suite parallelism
-    // timing may delay it, so we allow either unified or legacy to be present
-    // as long as no exception was thrown.
-    final prefs = await SharedPreferences.getInstance();
-    final unified = prefs.getString('confession_app_settings_unified');
-    final legacy = prefs.getString(AppConstants.examinationPreferencesKey);
-    expect(unified != null || legacy != null, isTrue);
-  });
+      // Best-effort check: if migration has already completed (usual case in
+      // isolation), unified payload must exist. Under heavy suite parallelism
+      // timing may delay it, so we allow either unified or legacy to be present
+      // as long as no exception was thrown.
+      final prefs = await SharedPreferences.getInstance();
+      final unified = prefs.getString('confession_app_settings_unified');
+      final legacy = prefs.getString(AppConstants.examinationPreferencesKey);
+      expect(unified != null || legacy != null, isTrue);
+    },
+  );
 }

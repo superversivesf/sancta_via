@@ -57,10 +57,7 @@ class ThemeModeSelector extends ConsumerWidget {
           }
         },
         items: ThemeMode.values.map((mode) {
-          return DropdownMenuItem(
-            value: mode,
-            child: Text(mode.displayName),
-          );
+          return DropdownMenuItem(value: mode, child: Text(mode.displayName));
         }).toList(),
       ),
     );

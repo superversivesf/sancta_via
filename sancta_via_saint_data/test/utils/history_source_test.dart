@@ -18,15 +18,16 @@ void main() {
         sourceClasses['catholic-encyclopedia-1907'],
         'Adapted from the Catholic Encyclopedia (1907–12)',
       );
-      expect(sourceClasses['wikipedia'], 'Adapted from Wikipedia (CC BY-SA 4.0)');
+      expect(
+        sourceClasses['wikipedia'],
+        'Adapted from Wikipedia (CC BY-SA 4.0)',
+      );
     });
   });
 
   group('historySourcePatternFor', () {
     test('accepts the CE class with its pinned URL shape', () {
-      final RegExp pattern = historySourcePatternFor(
-        sourceClasses.keys,
-      );
+      final RegExp pattern = historySourcePatternFor(sourceClasses.keys);
       expect(
         pattern.hasMatch(
           'catholic-encyclopedia-1907 '
@@ -39,8 +40,9 @@ void main() {
     test('accepts the wikipedia class with an article URL', () {
       final RegExp pattern = historySourcePatternFor(sourceClasses.keys);
       expect(
-        pattern
-            .hasMatch('wikipedia https://en.wikipedia.org/wiki/Pope_John_Paul_II'),
+        pattern.hasMatch(
+          'wikipedia https://en.wikipedia.org/wiki/Pope_John_Paul_II',
+        ),
         isTrue,
       );
     });
@@ -93,10 +95,7 @@ void main() {
   group('groundingDirFor', () {
     test('maps both classes to their grounding directories', () {
       expect(groundingDirFor('catholic-encyclopedia-1907'), 'data/grounding');
-      expect(
-        groundingDirFor('wikipedia'),
-        'data/grounding_wikipedia',
-      );
+      expect(groundingDirFor('wikipedia'), 'data/grounding_wikipedia');
     });
 
     test('throws on an unknown class', () {

@@ -1,4 +1,3 @@
-
 import '../database/prayer_database.dart';
 import '../database/database_migration_service.dart';
 import '../models/prayer.dart';
@@ -61,7 +60,7 @@ class PrayerRepository {
       await future;
       _migrationChecked = true;
     } catch (e, st) {
-      AppLogger.error('Database migration failed', e, st, 'MIGRATION',);
+      AppLogger.error('Database migration failed', e, st, 'MIGRATION');
       rethrow;
     } finally {
       _inFlightMigration = null;
@@ -69,15 +68,21 @@ class PrayerRepository {
   }
 
   Future<void> _performMigration() async {
-    AppLogger.info('Checking database migration status...', 'MIGRATION',);
+    AppLogger.info('Checking database migration status...', 'MIGRATION');
 
     // Check if migration is needed
     if (await DatabaseMigrationService.isMigrationNeeded()) {
-      AppLogger.info('Database migration required, starting migration...', 'MIGRATION',);
+      AppLogger.info(
+        'Database migration required, starting migration...',
+        'MIGRATION',
+      );
       await DatabaseMigrationService.migrateJsonToDatabase();
-      AppLogger.info('Database migration completed successfully', 'MIGRATION',);
+      AppLogger.info('Database migration completed successfully', 'MIGRATION');
     } else {
-      AppLogger.info('Database already populated, skipping migration', 'MIGRATION',);
+      AppLogger.info(
+        'Database already populated, skipping migration',
+        'MIGRATION',
+      );
     }
   }
 
@@ -96,19 +101,19 @@ class PrayerRepository {
       // Cache the result for future calls
       _cachedPrayers = prayers;
 
-      AppLogger.info('Loaded ${prayers.length} prayers from database', 'REPO',);
+      AppLogger.info('Loaded ${prayers.length} prayers from database', 'REPO');
       return prayers;
     } catch (e, st) {
       // Only swallow load-specific failures; migration failures must surface
       // so callers can retry on next launch rather than persisting empty state.
       if (e is PrayerLoadException) {
-        AppLogger.error('Error loading prayers from database', e, st, 'REPO',);
+        AppLogger.error('Error loading prayers from database', e, st, 'REPO');
         return [];
       }
       if (e is PrayerMigrationException) {
         rethrow;
       }
-      AppLogger.error('Error loading prayers from database', e, st, 'REPO',);
+      AppLogger.error('Error loading prayers from database', e, st, 'REPO');
       return [];
     }
   }
@@ -367,7 +372,7 @@ class PrayerRepository {
   /// Force database re-migration (useful for testing or data updates)
   Future<void> forceMigration() async {
     try {
-      AppLogger.info('Forcing database re-migration...', 'REPO',);
+      AppLogger.info('Forcing database re-migration...', 'REPO');
 
       // Clear caches
       clearCache();
@@ -379,9 +384,9 @@ class PrayerRepository {
       // Force re-migration
       await DatabaseMigrationService.forceMigration();
 
-      AppLogger.info('Forced migration completed successfully', 'REPO',);
+      AppLogger.info('Forced migration completed successfully', 'REPO');
     } catch (e, st) {
-      AppLogger.error('Error during forced migration', e, st, 'REPO',);
+      AppLogger.error('Error during forced migration', e, st, 'REPO');
       rethrow;
     }
   }
@@ -398,5 +403,4 @@ class PrayerRepository {
       };
     }
   }
-
 }

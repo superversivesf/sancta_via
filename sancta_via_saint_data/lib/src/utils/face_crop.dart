@@ -90,11 +90,11 @@ CropRect faceCropRect({
   if (faceTop - 12 >= 0 && y > faceTop - 12) {
     y = (faceTop - 12).round().clamp(0, math.max(0, imageHeight - square));
   }
-  if (faceBottom + 12 <= imageHeight &&
-      y + square < faceBottom + 12) {
-    y = (faceBottom + 12 - square)
-        .round()
-        .clamp(0, math.max(0, imageHeight - square));
+  if (faceBottom + 12 <= imageHeight && y + square < faceBottom + 12) {
+    y = (faceBottom + 12 - square).round().clamp(
+      0,
+      math.max(0, imageHeight - square),
+    );
   }
 
   return CropRect(x: x, y: y, size: square);

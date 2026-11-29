@@ -27,9 +27,7 @@ void main() {
         ExaminationCategory(
           title: 'First',
           id: 'cat-1',
-          items: [
-            ExaminationItem(text: 'Have I lied?', id: 'item-1'),
-          ],
+          items: [ExaminationItem(text: 'Have I lied?', id: 'item-1')],
         ),
       ],
       id: 'exam-1',

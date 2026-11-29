@@ -29,7 +29,6 @@ final appRouter = GoRouter(
   initialLocation: '/',
   debugLogDiagnostics: false,
 
-
   // Redirect invalid dates to home
   redirect: (context, state) {
     // Check day-detail route for valid date

@@ -38,38 +38,42 @@ void main() {
         expect(
           container.read(selectedBibleTranslationProvider),
           translation,
-          reason: 'search reads the shared provider; it must match the '
+          reason:
+              'search reads the shared provider; it must match the '
               'app setting the UI displays (${translation.name})',
         );
       }
     },
   );
 
-  test('initial load syncs the shared provider with persisted settings',
-      () async {
-    // Simplest honest load path: set through the notifier in one container,
-    // then open a second container reading the same mock store.
-    final first = ProviderContainer();
-    addTearDown(first.dispose);
-    await first
-        .read(bibleAppSettingsProvider.notifier)
-        .setBibleTranslation(BibleTranslation.engwebc);
+  test(
+    'initial load syncs the shared provider with persisted settings',
+    () async {
+      // Simplest honest load path: set through the notifier in one container,
+      // then open a second container reading the same mock store.
+      final first = ProviderContainer();
+      addTearDown(first.dispose);
+      await first
+          .read(bibleAppSettingsProvider.notifier)
+          .setBibleTranslation(BibleTranslation.engwebc);
 
-    final second = ProviderContainer();
-    addTearDown(second.dispose);
-    // The notifier loads settings asynchronously on construction (synced on
-    // its own container too); re-set the same translation and observe the
-    // shared provider follow.
-    await second
-        .read(bibleAppSettingsProvider.notifier)
-        .setBibleTranslation(BibleTranslation.engwebc);
+      final second = ProviderContainer();
+      addTearDown(second.dispose);
+      // The notifier loads settings asynchronously on construction (synced on
+      // its own container too); re-set the same translation and observe the
+      // shared provider follow.
+      await second
+          .read(bibleAppSettingsProvider.notifier)
+          .setBibleTranslation(BibleTranslation.engwebc);
 
-    // The loaded (not default) translation drives the shared provider.
-    expect(
-      second.read(selectedBibleTranslationProvider),
-      BibleTranslation.engwebc,
-      reason: 'a persisted non-default translation must not reset to CPDV '
-          '(the search bug showed exactly that)',
-    );
-  });
+      // The loaded (not default) translation drives the shared provider.
+      expect(
+        second.read(selectedBibleTranslationProvider),
+        BibleTranslation.engwebc,
+        reason:
+            'a persisted non-default translation must not reset to CPDV '
+            '(the search bug showed exactly that)',
+      );
+    },
+  );
 }

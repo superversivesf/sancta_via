@@ -20,7 +20,9 @@ class PrayerCompanionApp extends ConsumerWidget {
     // Watch user preferences
     final themeMode = ref.watch(themeModeProvider);
     final colorIntensity = ref.watch(colorIntensityProvider);
-    final effectiveTextScale = ref.watch(prayerAppSettingsProvider).effectiveTextScaleFactor;
+    final effectiveTextScale = ref
+        .watch(prayerAppSettingsProvider)
+        .effectiveTextScaleFactor;
 
     // Parse liturgical color from string
     final liturgicalColor = currentLiturgicalColor != null

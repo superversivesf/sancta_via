@@ -101,8 +101,8 @@ class BaseSettingsNotifier extends StateNotifier<BaseSettingsModel> {
 /// Provider for base settings
 final baseSettingsProvider =
     StateNotifierProvider<BaseSettingsNotifier, BaseSettingsModel>((ref) {
-  return BaseSettingsNotifier();
-});
+      return BaseSettingsNotifier();
+    });
 
 /// Convenience providers for specific settings
 final fontSizeProvider = Provider<double>((ref) {

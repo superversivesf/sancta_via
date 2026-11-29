@@ -55,8 +55,9 @@ class NotificationsSettings extends ConsumerWidget {
 
         // Custom notification options
         if (notificationsEnabled && customOptions != null)
-          ...customOptions!
-              .map((option) => NotificationOptionTile(option: option)),
+          ...customOptions!.map(
+            (option) => NotificationOptionTile(option: option),
+          ),
 
         // Notification info (if disabled)
         if (!notificationsEnabled)
@@ -64,10 +65,7 @@ class NotificationsSettings extends ConsumerWidget {
             padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
             child: Text(
               'Enable notifications to receive reminders and updates.',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey,
-              ),
+              style: TextStyle(fontSize: 12, color: Colors.grey),
             ),
           ),
       ],
@@ -96,10 +94,7 @@ class NotificationOption {
 class NotificationOptionTile extends StatelessWidget {
   final NotificationOption option;
 
-  const NotificationOptionTile({
-    super.key,
-    required this.option,
-  });
+  const NotificationOptionTile({super.key, required this.option});
 
   @override
   Widget build(BuildContext context) {
@@ -117,10 +112,7 @@ class NotificationOptionTile extends StatelessWidget {
 class NotificationsToggle extends ConsumerWidget {
   final String? label;
 
-  const NotificationsToggle({
-    super.key,
-    this.label,
-  });
+  const NotificationsToggle({super.key, this.label});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -149,10 +141,7 @@ class NotificationsToggle extends ConsumerWidget {
 class NotificationPermissionHelper extends StatelessWidget {
   final VoidCallback? onRequestPermission;
 
-  const NotificationPermissionHelper({
-    super.key,
-    this.onRequestPermission,
-  });
+  const NotificationPermissionHelper({super.key, this.onRequestPermission});
 
   @override
   Widget build(BuildContext context) {

@@ -43,8 +43,9 @@ void main() {
     expect(find.byType(MaterialApp), findsOneWidget);
   });
 
-  testWidgets('calendar, search and settings routes are reachable',
-      (tester) async {
+  testWidgets('calendar, search and settings routes are reachable', (
+    tester,
+  ) async {
     await tester.pumpWidget(appUnderTest());
     await tester.pumpAndSettle();
 
@@ -61,8 +62,9 @@ void main() {
     expect(find.byType(MaterialApp), findsOneWidget);
   });
 
-  testWidgets('day-detail route resolves for the overridden date',
-      (tester) async {
+  testWidgets('day-detail route resolves for the overridden date', (
+    tester,
+  ) async {
     await tester.pumpWidget(appUnderTest());
     await tester.pumpAndSettle();
 
@@ -75,15 +77,21 @@ void main() {
     final container = ProviderContainer();
     addTearDown(container.dispose);
 
-    expect(container.read(local_providers.selectedDateProvider).day,
-        DateTime.now().day);
+    expect(
+      container.read(local_providers.selectedDateProvider).day,
+      DateTime.now().day,
+    );
     container.read(local_providers.selectedDateProvider.notifier).state =
         DateTime(2026, 3, 24);
-    expect(container.read(local_providers.selectedDateProvider),
-        DateTime(2026, 3, 24));
+    expect(
+      container.read(local_providers.selectedDateProvider),
+      DateTime(2026, 3, 24),
+    );
   });
 
-  testWidgets('day-detail routes reject rollover/malformed dates', (tester) async {
+  testWidgets('day-detail routes reject rollover/malformed dates', (
+    tester,
+  ) async {
     await tester.pumpWidget(appUnderTest());
     await tester.pumpAndSettle();
 

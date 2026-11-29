@@ -674,7 +674,10 @@ void main() {
 
       test('toJson omits description when null', () {
         final ContentPack pack = PackLoader.load(validPackJson());
-        expect(pack.toJson(), isNot(containsPair('description', anyOf(isNull, ''))));
+        expect(
+          pack.toJson(),
+          isNot(containsPair('description', anyOf(isNull, ''))),
+        );
         expect(pack.description, isNull);
       });
     });

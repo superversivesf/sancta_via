@@ -365,14 +365,20 @@ class _NovenaConfigurationScreenState
       // reported but not fatal.
       try {
         await ref.watch(notificationServiceStatusProvider.future);
-        final schedule = await ref.read(novenaNotificationServiceProvider)
+        final schedule = await ref
+            .read(novenaNotificationServiceProvider)
             .scheduleNovenaNotifications(activeNovena, novenaTitle);
         AppLogger.info(
           'Reminder scheduling: ${schedule.success ? 'ok' : schedule.error ?? 'not ready'}',
           'NOTIFICATION',
         );
       } catch (e) {
-        AppLogger.error('Reminder scheduling failed: $e', null, null, 'NOTIFICATION');
+        AppLogger.error(
+          'Reminder scheduling failed: $e',
+          null,
+          null,
+          'NOTIFICATION',
+        );
       }
 
       if (mounted) {

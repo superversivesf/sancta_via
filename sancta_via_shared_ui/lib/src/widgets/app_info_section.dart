@@ -78,7 +78,8 @@ class AppInfoSection extends ConsumerWidget {
             leading: const Icon(Icons.feedback),
             title: const Text('Send Feedback'),
             subtitle: const Text('Help us improve the app'),
-            onTap: appInfo.onFeedback ??
+            onTap:
+                appInfo.onFeedback ??
                 () {
                   _showComingSoonSnackBar(context, 'Feedback feature');
                 },
@@ -90,7 +91,8 @@ class AppInfoSection extends ConsumerWidget {
             leading: const Icon(Icons.privacy_tip),
             title: const Text('Privacy Policy'),
             subtitle: const Text('How we protect your data'),
-            onTap: appInfo.onPrivacyPolicy ??
+            onTap:
+                appInfo.onPrivacyPolicy ??
                 () {
                   _showComingSoonSnackBar(context, 'Privacy policy');
                 },
@@ -102,7 +104,8 @@ class AppInfoSection extends ConsumerWidget {
             leading: const Icon(Icons.support),
             title: const Text('Support Development'),
             subtitle: const Text('Help us continue building Catholic apps'),
-            onTap: appInfo.onSupport ??
+            onTap:
+                appInfo.onSupport ??
                 () {
                   _showSupportDialog(context);
                 },
@@ -165,10 +168,7 @@ class AppInfoSection extends ConsumerWidget {
 class AppInfoCard extends ConsumerWidget {
   final AppInfo appInfo;
 
-  const AppInfoCard({
-    super.key,
-    required this.appInfo,
-  });
+  const AppInfoCard({super.key, required this.appInfo});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -210,12 +210,10 @@ class AppInfoCard extends ConsumerWidget {
             Text(
               appInfo.copyright,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context)
-                        .textTheme
-                        .bodySmall
-                        ?.color
-                        ?.withOpacity(0.6),
-                  ),
+                color: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.color?.withOpacity(0.6),
+              ),
             ),
           ],
         ),
@@ -229,11 +227,7 @@ class AppHeader extends ConsumerWidget {
   final AppInfo appInfo;
   final double? iconSize;
 
-  const AppHeader({
-    super.key,
-    required this.appInfo,
-    this.iconSize,
-  });
+  const AppHeader({super.key, required this.appInfo, this.iconSize});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -257,24 +251,20 @@ class AppHeader extends ConsumerWidget {
           Text(
             'Version ${appInfo.version}',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context)
-                      .textTheme
-                      .bodyMedium
-                      ?.color
-                      ?.withOpacity(0.6),
-                ),
+              color: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.color?.withOpacity(0.6),
+            ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
           Text(
             appInfo.copyright,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.color
-                      ?.withOpacity(0.6),
-                ),
+              color: Theme.of(
+                context,
+              ).textTheme.bodySmall?.color?.withOpacity(0.6),
+            ),
             textAlign: TextAlign.center,
           ),
         ],

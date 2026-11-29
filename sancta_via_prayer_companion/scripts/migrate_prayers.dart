@@ -1,4 +1,5 @@
 #!/usr/bin/env dart
+
 // Migration script to consolidate prayer metadata into individual prayer files
 
 import 'dart:convert';

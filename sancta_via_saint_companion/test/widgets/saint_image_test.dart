@@ -122,9 +122,13 @@ void main() {
 
       final Image image = tester.widget<Image>(find.byType(Image));
       expect(image.fit, BoxFit.cover);
-      expect(image.alignment, Alignment.topCenter,
-          reason: 'center-crop of tall portraits cuts the head off — the '
-              'crop must anchor to the top of the frame');
+      expect(
+        image.alignment,
+        Alignment.topCenter,
+        reason:
+            'center-crop of tall portraits cuts the head off — the '
+            'crop must anchor to the top of the frame',
+      );
     },
   );
 
@@ -145,8 +149,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.byKey(_placeholderKey), findsNothing,
-          reason: 'list rows leave the box out when there is no image');
+      expect(
+        find.byKey(_placeholderKey),
+        findsNothing,
+        reason: 'list rows leave the box out when there is no image',
+      );
       expect(find.byIcon(Icons.person_outline), findsNothing);
     },
   );

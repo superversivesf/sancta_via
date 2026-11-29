@@ -43,7 +43,7 @@ String _metadataJson(List<Map<String, dynamic>> prayers) {
       },
     ],
     'prayers': prayers,
-  },);
+  });
 }
 
 String _prayerJson(String id, String title) {
@@ -55,7 +55,7 @@ String _prayerJson(String id, String title) {
     'description': 'Desc for $title',
     'tags': [],
     'timeOfDay': 'anytime',
-  },);
+  });
 }
 
 void main() {
@@ -107,7 +107,7 @@ void main() {
           'description': '',
           'tags': [],
         }),
-      },);
+      });
       final migrationServiceBad = DatabaseMigrationService(
         database: prayerDb,
         loader: badLoader,
@@ -121,8 +121,9 @@ void main() {
       // After failure, DB must not be considered populated and count == 0
       expect(await prayerDb.isDatabasePopulated(), isFalse);
       final rawDb = await prayerDb.database;
-      final countResult =
-          await rawDb.rawQuery('SELECT COUNT(*) as c FROM prayers');
+      final countResult = await rawDb.rawQuery(
+        'SELECT COUNT(*) as c FROM prayers',
+      );
       expect(countResult.first['c'] as int, equals(0));
 
       // Migration flag must remain false so retry is possible
@@ -144,7 +145,7 @@ void main() {
         ]),
         'assets/prayers/good.json': _prayerJson('good_one', 'Good Prayer'),
         'assets/prayers/fixed.json': _prayerJson('fixed_one', 'Fixed Prayer'),
-      },);
+      });
 
       final migrationServiceGood = DatabaseMigrationService(
         database: prayerDb,
@@ -154,8 +155,9 @@ void main() {
       await migrationServiceGood.migrate();
 
       expect(await prayerDb.isDatabasePopulated(), isTrue);
-      final countResult2 =
-          await rawDb.rawQuery('SELECT COUNT(*) as c FROM prayers');
+      final countResult2 = await rawDb.rawQuery(
+        'SELECT COUNT(*) as c FROM prayers',
+      );
       expect(countResult2.first['c'] as int, equals(2));
     });
 
@@ -171,7 +173,7 @@ void main() {
         'is_liturgical': 0,
         'liturgical_priority': 0,
         'time_of_day': 'anytime',
-      },);
+      });
       // Count ==1 should not be considered populated (guard >1)
       expect(await prayerDb.isDatabasePopulated(), isFalse);
     });
@@ -188,7 +190,7 @@ void main() {
       final loader = FakePrayerLoader({
         'assets/prayers/prayers_metadata.json': _metadataJson([meta]),
         'assets/prayers/p1.json': _prayerJson('p1', 'P1'),
-      },);
+      });
 
       final service = DatabaseMigrationService(
         database: prayerDb,
@@ -201,29 +203,35 @@ void main() {
       // via internal path - we verify they don't throw and converge.
       // Here directly verify service migrates once and is idempotent second call.
       await service.migrate();
-      expect(await prayerDb.isDatabasePopulated(), isFalse,
-          reason:
-              'single prayer alone is insufficient per >1 guard, but migration did not throw',);
+      expect(
+        await prayerDb.isDatabasePopulated(),
+        isFalse,
+        reason:
+            'single prayer alone is insufficient per >1 guard, but migration did not throw',
+      );
       // Insert second prayer to satisfy >1 guard, then verify second migrate is skipped
       await rawDbInsertSecond();
       expect(await prayerDb.isDatabasePopulated(), isTrue);
     });
 
-    test('retry after failure leaves _migrationChecked false until success', () async {
-      expect(PrayerRepository.isMigrationChecked, isFalse);
-      // Simulate failed migration via repository path
-      final failingLoader = FakePrayerLoader({
-        // Missing metadata to force exception
-      },);
-      final failingService = DatabaseMigrationService(
-        database: prayerDb,
-        loader: failingLoader,
-      );
-      try {
-        await failingService.migrate();
-      } catch (_) {}
-      expect(PrayerRepository.isMigrationChecked, isFalse);
-    });
+    test(
+      'retry after failure leaves _migrationChecked false until success',
+      () async {
+        expect(PrayerRepository.isMigrationChecked, isFalse);
+        // Simulate failed migration via repository path
+        final failingLoader = FakePrayerLoader({
+          // Missing metadata to force exception
+        });
+        final failingService = DatabaseMigrationService(
+          database: prayerDb,
+          loader: failingLoader,
+        );
+        try {
+          await failingService.migrate();
+        } catch (_) {}
+        expect(PrayerRepository.isMigrationChecked, isFalse);
+      },
+    );
   });
 }
 
@@ -237,5 +245,5 @@ Future<void> rawDbInsertSecond() async {
     'is_liturgical': 0,
     'liturgical_priority': 0,
     'time_of_day': 'anytime',
-  },);
+  });
 }

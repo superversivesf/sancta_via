@@ -74,9 +74,13 @@ void main() {
 
     test('fromJson clamps fontSize to valid range', () {
       expect(
-          BaseSettingsModel.fromJson({'fontSize': 5}).fontSize, equals(12.0));
+        BaseSettingsModel.fromJson({'fontSize': 5}).fontSize,
+        equals(12.0),
+      );
       expect(
-          BaseSettingsModel.fromJson({'fontSize': 100}).fontSize, equals(32.0));
+        BaseSettingsModel.fromJson({'fontSize': 100}).fontSize,
+        equals(32.0),
+      );
     });
 
     test('fromJson handles invalid textScalingMode gracefully', () {
@@ -160,15 +164,21 @@ void main() {
 
     test('fontSizeLabel returns correct labels', () {
       expect(
-          BaseSettingsModel(fontSize: 10.0).fontSizeLabel, equals('Smallest'));
+        BaseSettingsModel(fontSize: 10.0).fontSizeLabel,
+        equals('Smallest'),
+      );
       expect(
-          BaseSettingsModel(fontSize: 13.0).fontSizeLabel, equals('Smaller'));
+        BaseSettingsModel(fontSize: 13.0).fontSizeLabel,
+        equals('Smaller'),
+      );
       expect(BaseSettingsModel(fontSize: 15.0).fontSizeLabel, equals('Small'));
       expect(BaseSettingsModel(fontSize: 18.0).fontSizeLabel, equals('Normal'));
       expect(BaseSettingsModel(fontSize: 20.0).fontSizeLabel, equals('Large'));
       expect(BaseSettingsModel(fontSize: 22.0).fontSizeLabel, equals('Larger'));
       expect(
-          BaseSettingsModel(fontSize: 28.0).fontSizeLabel, equals('Largest'));
+        BaseSettingsModel(fontSize: 28.0).fontSizeLabel,
+        equals('Largest'),
+      );
     });
 
     test('equality works correctly', () {

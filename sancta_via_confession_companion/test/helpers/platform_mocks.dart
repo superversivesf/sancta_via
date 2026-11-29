@@ -8,9 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// touches (path_provider documents dir, flutter_secure_storage). Without
 /// them the list screen spins forever instead of falling back to bundled
 /// sample data, and pumpAndSettle times out.
-void installConfessionPlatformMocks(
-  TestDefaultBinaryMessengerBinding binding,
-) {
+void installConfessionPlatformMocks(TestDefaultBinaryMessengerBinding binding) {
   final dir = Directory.systemTemp.createTempSync('confession_test');
 
   binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -54,4 +52,5 @@ void installConfessionPlatformMocks(
 }
 
 /// Encodes a JSON payload the way SecureStorageService writes sessions.
-String encodeSession(Map<String, dynamic> sessionJson) => jsonEncode(sessionJson);
+String encodeSession(Map<String, dynamic> sessionJson) =>
+    jsonEncode(sessionJson);

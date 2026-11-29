@@ -12,6 +12,7 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sancta_via_liturgical_calendar_riverpod/sancta_via_liturgical_calendar_riverpod.dart';
 import 'package:saint_data/saint_data.dart';
+
 /// The saint data repository every saint data provider reads through.
 ///
 /// Production resolves the process-wide [SaintRepository.instance]; tests

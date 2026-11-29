@@ -4,11 +4,7 @@ class SettingsSectionHeader extends StatelessWidget {
   final String title;
   final EdgeInsetsGeometry? padding;
 
-  const SettingsSectionHeader({
-    super.key,
-    required this.title,
-    this.padding,
-  });
+  const SettingsSectionHeader({super.key, required this.title, this.padding});
 
   @override
   Widget build(BuildContext context) {
@@ -17,9 +13,9 @@ class SettingsSectionHeader extends StatelessWidget {
       child: Text(
         title,
         style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              color: Theme.of(context).colorScheme.primary,
-              fontWeight: FontWeight.bold,
-            ),
+          color: Theme.of(context).colorScheme.primary,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }

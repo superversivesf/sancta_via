@@ -48,10 +48,8 @@ class AccessibilitySettings extends ConsumerWidget {
                     Expanded(
                       child: Text(
                         'Font Size',
-                        style:
-                            Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                ),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w500),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -97,9 +95,7 @@ class AccessibilitySettings extends ConsumerWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(16.0),
                   decoration: BoxDecoration(
-                    border: Border.all(
-                      color: Theme.of(context).dividerColor,
-                    ),
+                    border: Border.all(color: Theme.of(context).dividerColor),
                     borderRadius: BorderRadius.circular(8.0),
                   ),
                   child: Column(
@@ -114,8 +110,8 @@ class AccessibilitySettings extends ConsumerWidget {
                         fontPreviewText ??
                             'Sample text: "Be it done unto me according to thy word."',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontSize: settings.fontSize,
-                            ),
+                          fontSize: settings.fontSize,
+                        ),
                       ),
                     ],
                   ),
@@ -130,7 +126,8 @@ class AccessibilitySettings extends ConsumerWidget {
             leading: const Icon(Icons.accessibility),
             title: const Text('Text Scaling'),
             subtitle: Text(
-                'System accessibility scaling: ${settings.textScalingMode.displayName}'),
+              'System accessibility scaling: ${settings.textScalingMode.displayName}',
+            ),
             trailing: DropdownButton<TextScalingMode>(
               value: settings.textScalingMode,
               onChanged: (TextScalingMode? newValue) {
@@ -156,12 +153,10 @@ class AccessibilitySettings extends ConsumerWidget {
             child: Text(
               'Effective text scale: ${effectiveScale.toStringAsFixed(2)}x',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context)
-                        .textTheme
-                        .bodySmall
-                        ?.color
-                        ?.withOpacity(0.6),
-                  ),
+                color: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.color?.withOpacity(0.6),
+              ),
             ),
           ),
 
@@ -257,9 +252,9 @@ class TextScalingInfo extends ConsumerWidget {
             ),
             Text(
               'Effective Scale: ${effectiveScale.toStringAsFixed(2)}x',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
           ],
         ),

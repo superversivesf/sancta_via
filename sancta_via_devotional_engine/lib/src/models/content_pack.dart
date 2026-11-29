@@ -207,7 +207,12 @@ class ContentPack {
 
     String? description;
     if (json.containsKey('description')) {
-      final String? parsed = _optionalString(json, 'description', problems, 'pack');
+      final String? parsed = _optionalString(
+        json,
+        'description',
+        problems,
+        'pack',
+      );
       if (parsed != null && parsed.trim().isNotEmpty) {
         description = parsed;
       }

@@ -4,11 +4,14 @@ import '../providers/theme_providers.dart';
 
 class AppTheme {
   /// Creates a light theme with optional liturgical color accent and color intensity
-  static ThemeData lightTheme(
-      [LiturgicalColor? liturgicalColor,
-      ColorIntensity intensity = ColorIntensity.vibrant]) {
-    final primaryColor =
-        _getLiturgicalMaterialColor(liturgicalColor, intensity);
+  static ThemeData lightTheme([
+    LiturgicalColor? liturgicalColor,
+    ColorIntensity intensity = ColorIntensity.vibrant,
+  ]) {
+    final primaryColor = _getLiturgicalMaterialColor(
+      liturgicalColor,
+      intensity,
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -16,22 +19,15 @@ class AppTheme {
         seedColor: primaryColor,
         brightness: Brightness.light,
       ),
-      appBarTheme: const AppBarTheme(
-        centerTitle: true,
-        elevation: 0,
-      ),
+      appBarTheme: const AppBarTheme(centerTitle: true, elevation: 0),
       cardTheme: CardThemeData(
         elevation: 2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
       ),
       // Custom typography for liturgical content
@@ -57,11 +53,14 @@ class AppTheme {
   }
 
   /// Creates a dark theme with optional liturgical color accent and color intensity
-  static ThemeData darkTheme(
-      [LiturgicalColor? liturgicalColor,
-      ColorIntensity intensity = ColorIntensity.vibrant]) {
-    final primaryColor =
-        _getLiturgicalMaterialColor(liturgicalColor, intensity);
+  static ThemeData darkTheme([
+    LiturgicalColor? liturgicalColor,
+    ColorIntensity intensity = ColorIntensity.vibrant,
+  ]) {
+    final primaryColor = _getLiturgicalMaterialColor(
+      liturgicalColor,
+      intensity,
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -69,22 +68,15 @@ class AppTheme {
         seedColor: primaryColor,
         brightness: Brightness.dark,
       ),
-      appBarTheme: const AppBarTheme(
-        centerTitle: true,
-        elevation: 0,
-      ),
+      appBarTheme: const AppBarTheme(centerTitle: true, elevation: 0),
       cardTheme: CardThemeData(
         elevation: 2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
       ),
       // Custom typography for liturgical content
@@ -110,9 +102,10 @@ class AppTheme {
   }
 
   /// Converts liturgical color to Material Color with intensity variation
-  static Color _getLiturgicalMaterialColor(
-      [LiturgicalColor? liturgicalColor,
-      ColorIntensity intensity = ColorIntensity.vibrant]) {
+  static Color _getLiturgicalMaterialColor([
+    LiturgicalColor? liturgicalColor,
+    ColorIntensity intensity = ColorIntensity.vibrant,
+  ]) {
     if (liturgicalColor == null) {
       return intensity == ColorIntensity.vibrant
           ? const Color(0xFF9C27B0) // Default bright purple

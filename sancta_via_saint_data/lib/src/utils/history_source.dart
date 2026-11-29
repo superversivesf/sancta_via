@@ -15,7 +15,8 @@ library;
 
 /// Source class → exact, screen-rendered attribution line.
 const Map<String, String> sourceClasses = <String, String>{
-  'catholic-encyclopedia-1907': 'Adapted from the Catholic Encyclopedia (1907–12)',
+  'catholic-encyclopedia-1907':
+      'Adapted from the Catholic Encyclopedia (1907–12)',
   'wikipedia': 'Adapted from Wikipedia (CC BY-SA 4.0)',
 };
 

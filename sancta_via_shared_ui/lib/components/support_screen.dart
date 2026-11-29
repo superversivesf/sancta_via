@@ -194,10 +194,7 @@ class SupportScreen extends StatelessWidget {
       child: ListTile(
         leading: CircleAvatar(
           backgroundColor: theme.colorScheme.primaryContainer,
-          child: Icon(
-            icon,
-            color: theme.colorScheme.onPrimaryContainer,
-          ),
+          child: Icon(icon, color: theme.colorScheme.onPrimaryContainer),
         ),
         title: Text(
           title,
@@ -206,10 +203,7 @@ class SupportScreen extends StatelessWidget {
           ),
         ),
         subtitle: Text(description),
-        trailing: TextButton(
-          onPressed: onTap,
-          child: Text(actionText),
-        ),
+        trailing: TextButton(onPressed: onTap, child: Text(actionText)),
       ),
     );
   }

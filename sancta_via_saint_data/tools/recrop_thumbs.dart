@@ -38,7 +38,8 @@ import 'package:image/image.dart' as img;
 import 'package:saint_data/src/utils/face_crop.dart';
 import 'fetch_saint_images.dart' show wikimediaThumbUrl;
 
-const String _userAgent = 'SanctaViaSaintDataBuild/1.0 (+https://sancta-via.net)';
+const String _userAgent =
+    'SanctaViaSaintDataBuild/1.0 (+https://sancta-via.net)';
 const String _facedetectSource = 'tool/facedetect.swift';
 const String _facedetectBinary = '.dart_tool/facedetect_bin';
 
@@ -48,10 +49,12 @@ Future<String> _facedetectBinaryPath() async {
   if (binary.existsSync() && binary.lengthSync() > 1000) {
     return binary.path;
   }
-  final ProcessResult compiled = await Process.run(
-    'swiftc',
-    <String>['-O', _facedetectSource, '-o', binary.path],
-  );
+  final ProcessResult compiled = await Process.run('swiftc', <String>[
+    '-O',
+    _facedetectSource,
+    '-o',
+    binary.path,
+  ]);
   if (compiled.exitCode != 0) {
     stderr.write(compiled.stderr);
     throw StateError('facedetect compile failed');
@@ -61,10 +64,9 @@ Future<String> _facedetectBinaryPath() async {
 
 /// Normalized face rects from the facedetect binary.
 Future<List<FaceRect>> detectFaces(String binaryPath, String imagePath) async {
-  final ProcessResult result = await Process.run(
-    binaryPath,
-    <String>[imagePath],
-  );
+  final ProcessResult result = await Process.run(binaryPath, <String>[
+    imagePath,
+  ]);
   if (result.exitCode != 0) {
     throw StateError('facedetect exited ${result.exitCode}: ${result.stderr}');
   }
@@ -83,10 +85,7 @@ Future<List<FaceRect>> detectFaces(String binaryPath, String imagePath) async {
 }
 
 /// Runs the pacing/budgets and returns the downloaded bytes, or throws.
-Future<Uint8List> _download(
-  http.Client client,
-  String url,
-) async {
+Future<Uint8List> _download(http.Client client, String url) async {
   final List<int> ladder = <int>[2, 4, 8];
   Object? lastError;
   for (int attempt = 0; attempt <= ladder.length; attempt++) {
@@ -106,7 +105,7 @@ Future<Uint8List> _download(
         }
         final int wait =
             int.tryParse(response.headers['retry-after'] ?? '') ??
-                ladder[attempt];
+            ladder[attempt];
         await Future<void>.delayed(Duration(seconds: wait));
         continue;
       }
@@ -125,11 +124,7 @@ Future<Uint8List> _download(
 }
 
 /// Decodes + crops per [rect] + writes the JPEG.
-void _writeCroppedThumb(
-  Uint8List bytes,
-  CropRect rect,
-  File thumbFile,
-) {
+void _writeCroppedThumb(Uint8List bytes, CropRect rect, File thumbFile) {
   final img.Image? decoded = img.decodeImage(bytes, frame: 0);
   if (decoded == null) {
     throw StateError('image decode failed');
@@ -179,9 +174,9 @@ Future<void> main(List<String> args) async {
 
   final http.Client client = http.Client();
   final String binaryPath = await _facedetectBinaryPath();
-  final Map<String, dynamic> payload = jsonDecode(
-    File('data/saints_source.json').readAsStringSync(),
-  ) as Map<String, dynamic>;
+  final Map<String, dynamic> payload =
+      jsonDecode(File('data/saints_source.json').readAsStringSync())
+          as Map<String, dynamic>;
   final File ledgerFile = File('data/thumb_recrop.json');
   final Map<String, dynamic> ledger = ledgerFile.existsSync()
       ? (jsonDecode(ledgerFile.readAsStringSync()) as Map<String, dynamic>)
@@ -199,10 +194,9 @@ Future<void> main(List<String> args) async {
       continue;
     }
     final String slug = (row['slug'] ?? '').toString();
-    final Map<String, dynamic>? image =
-        row['image'] is Map<String, dynamic>
-            ? row['image'] as Map<String, dynamic>
-            : null;
+    final Map<String, dynamic>? image = row['image'] is Map<String, dynamic>
+        ? row['image'] as Map<String, dynamic>
+        : null;
     if (image == null || (image['url'] ?? '').toString().isEmpty) {
       continue;
     }
@@ -237,7 +231,10 @@ Future<void> main(List<String> args) async {
         '${Directory.systemTemp.path}/recrop_$slug.img',
       );
       probeFile.writeAsBytesSync(bytes, flush: true);
-      final List<FaceRect> faces = await detectFaces(binaryPath, probeFile.path);
+      final List<FaceRect> faces = await detectFaces(
+        binaryPath,
+        probeFile.path,
+      );
       probeFile.deleteSync();
       final CropRect rect = faceCropRect(
         imageWidth: decoded.width,
@@ -251,8 +248,10 @@ Future<void> main(List<String> args) async {
         'crop': <String, int>{'x': rect.x, 'y': rect.y, 'size': rect.size},
       };
       processed++;
-      stdout.writeln('[${slug}] recropped (faces: ${faces.length},'
-          ' crop y=${rect.y})');
+      stdout.writeln(
+        '[${slug}] recropped (faces: ${faces.length},'
+        ' crop y=${rect.y})',
+      );
     } on Object catch (error) {
       failures[slug] = error.toString();
       stderr.writeln('[${slug}] FAILED: $error');

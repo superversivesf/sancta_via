@@ -43,7 +43,10 @@ class DebugAssetBibleLoader implements BibleLoader {
       );
       return bible;
     } catch (e) {
-      AppLogger.loader('Failed to load Bible ${translation.name}: $e', 'BIBLE_LOADER');
+      AppLogger.loader(
+        'Failed to load Bible ${translation.name}: $e',
+        'BIBLE_LOADER',
+      );
       rethrow;
     }
   }
@@ -83,7 +86,10 @@ class DebugAssetBibleLoader implements BibleLoader {
       );
       return translations;
     } catch (e) {
-      AppLogger.loader('Error getting available translations: $e', 'BIBLE_LOADER');
+      AppLogger.loader(
+        'Error getting available translations: $e',
+        'BIBLE_LOADER',
+      );
       return [];
     }
   }
@@ -159,7 +165,10 @@ class BibleServiceNotifier extends StateNotifier<AsyncValue<BibleService>> {
       state = AsyncValue.data(_service!);
       AppLogger.loader('BibleService initialization complete', 'BIBLE_SERVICE');
     } catch (error, stackTrace) {
-      AppLogger.loader('BibleService initialization failed: $error', 'BIBLE_SERVICE');
+      AppLogger.loader(
+        'BibleService initialization failed: $error',
+        'BIBLE_SERVICE',
+      );
       AppLogger.loader('Stack trace: $stackTrace', 'BIBLE_SERVICE');
       state = AsyncValue.error(error, stackTrace);
     }

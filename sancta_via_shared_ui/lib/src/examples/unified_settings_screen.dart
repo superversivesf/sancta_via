@@ -10,7 +10,6 @@ import '../widgets/accessibility_settings.dart';
 import '../widgets/notifications_settings.dart';
 import '../widgets/app_info_section.dart';
 
-
 /// Example unified settings screen showing how to use all standardized components
 ///
 /// This demonstrates the recommended structure for settings screens across all
@@ -33,9 +32,7 @@ class UnifiedSettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Settings'),
-      ),
+      appBar: AppBar(title: const Text('Settings')),
       body: SafeArea(
         top: false, // Let AppBar handle top
         child: ListView(
@@ -82,7 +79,8 @@ class UnifiedSettingsScreen extends ConsumerWidget {
             // ═══════════════════════════════════════
             NotificationsSettings(
               subtitle: 'Prayer reminders and liturgical notifications',
-              customOptions: customNotifications ??
+              customOptions:
+                  customNotifications ??
                   [
                     CatholicNotificationOptions.prayerReminders(),
                     CatholicNotificationOptions.liturgicalCalendar(),
@@ -102,9 +100,7 @@ class UnifiedSettingsScreen extends ConsumerWidget {
             // ═══════════════════════════════════════
             // ABOUT SECTION
             // ═══════════════════════════════════════
-            AppInfoSection(
-              appInfo: appInfo,
-            ),
+            AppInfoSection(appInfo: appInfo),
           ],
         ),
       ),
@@ -206,10 +202,7 @@ class ExamplePrayerAppSettingsScreen extends ConsumerWidget {
           trailing: DropdownButton<String>(
             value: 'Normal',
             items: ['Normal', 'Contemplative', 'Immersive'].map((mode) {
-              return DropdownMenuItem(
-                value: mode,
-                child: Text(mode),
-              );
+              return DropdownMenuItem(value: mode, child: Text(mode));
             }).toList(),
             onChanged: (value) {
               // Handle reading mode change

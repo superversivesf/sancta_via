@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sancta_via_liturgical_calendar/sancta_via_liturgical_calendar.dart';
 import 'package:sancta_via_liturgical_calendar_riverpod/src/providers/utility_providers.dart';
 
-
 void main() {
   group('Utility Providers - Major Feasts', () {
     late ProviderContainer container;

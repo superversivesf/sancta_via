@@ -14,8 +14,10 @@ Future<void> main() async {
           headers: <String, String>{'user-agent': 'sancta-via-grounding/1.0'},
         )
         .timeout(const Duration(seconds: 30));
-    print('status ${response.statusCode} in ${clock.elapsedMilliseconds}ms, '
-        'len ${response.body.length}');
+    print(
+      'status ${response.statusCode} in ${clock.elapsedMilliseconds}ms, '
+      'len ${response.body.length}',
+    );
   } catch (error) {
     print('FAILED after ${clock.elapsedMilliseconds}ms: $error');
   }

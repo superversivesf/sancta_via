@@ -103,10 +103,7 @@ class LanguageSelector extends ConsumerWidget {
         break;
     }
 
-    return Text(
-      flag,
-      style: const TextStyle(fontSize: 16),
-    );
+    return Text(flag, style: const TextStyle(fontSize: 16));
   }
 }
 
@@ -114,10 +111,7 @@ class LanguageSelector extends ConsumerWidget {
 class LanguageDisplay extends ConsumerWidget {
   final bool showFlag;
 
-  const LanguageDisplay({
-    super.key,
-    this.showFlag = true,
-  });
+  const LanguageDisplay({super.key, this.showFlag = true});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -149,10 +143,7 @@ class LanguageDisplay extends ConsumerWidget {
         break;
     }
 
-    return Text(
-      flag,
-      style: const TextStyle(fontSize: 14),
-    );
+    return Text(flag, style: const TextStyle(fontSize: 14));
   }
 }
 
@@ -160,10 +151,7 @@ class LanguageDisplay extends ConsumerWidget {
 class LanguagePickerDialog extends ConsumerWidget {
   final List<AppLanguage>? availableLanguages;
 
-  const LanguagePickerDialog({
-    super.key,
-    this.availableLanguages,
-  });
+  const LanguagePickerDialog({super.key, this.availableLanguages});
 
   static Future<AppLanguage?> show(
     BuildContext context, {
@@ -171,9 +159,8 @@ class LanguagePickerDialog extends ConsumerWidget {
   }) {
     return showDialog<AppLanguage>(
       context: context,
-      builder: (context) => LanguagePickerDialog(
-        availableLanguages: availableLanguages,
-      ),
+      builder: (context) =>
+          LanguagePickerDialog(availableLanguages: availableLanguages),
     );
   }
 
@@ -229,9 +216,6 @@ class LanguagePickerDialog extends ConsumerWidget {
         break;
     }
 
-    return Text(
-      flag,
-      style: const TextStyle(fontSize: 20),
-    );
+    return Text(flag, style: const TextStyle(fontSize: 20));
   }
 }

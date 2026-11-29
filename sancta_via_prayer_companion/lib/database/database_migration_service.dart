@@ -15,7 +15,8 @@ class PrayerMigrationException implements Exception {
   const PrayerMigrationException(this.message, [this.cause]);
 
   @override
-  String toString() => 'PrayerMigrationException: $message${cause != null ? ' ($cause)' : ''}';
+  String toString() =>
+      'PrayerMigrationException: $message${cause != null ? ' ($cause)' : ''}';
 }
 
 /// Thrown when a prayer asset fails to load but migration may continue
@@ -26,7 +27,8 @@ class PrayerLoadException implements Exception {
   const PrayerLoadException(this.message, [this.cause]);
 
   @override
-  String toString() => 'PrayerLoadException: $message${cause != null ? ' ($cause)' : ''}';
+  String toString() =>
+      'PrayerLoadException: $message${cause != null ? ' ($cause)' : ''}';
 }
 
 /// Abstraction for loading raw prayer JSON strings, injectable for tests.
@@ -52,8 +54,8 @@ class DatabaseMigrationService {
   DatabaseMigrationService({
     PrayerDatabase? database,
     PrayerAssetLoader? loader,
-  })  : _database = database ?? PrayerDatabase.instance,
-        _loader = loader ?? const RootBundlePrayerLoader();
+  }) : _database = database ?? PrayerDatabase.instance,
+       _loader = loader ?? const RootBundlePrayerLoader();
 
   /// Instance entry-point used by tests: migrates using injectable loader.
   /// Wraps the entire migration in a single transaction so a single malformed
@@ -76,16 +78,26 @@ class DatabaseMigrationService {
     try {
       metadataJson = await _loader.loadString(_metadataPath);
     } catch (e, st) {
-      AppLogger.error('Failed to load metadata for migration', e, st, 'MIGRATION',);
-      throw PrayerMigrationException('Failed to load metadata', e,);
+      AppLogger.error(
+        'Failed to load metadata for migration',
+        e,
+        st,
+        'MIGRATION',
+      );
+      throw PrayerMigrationException('Failed to load metadata', e);
     }
 
     final FullPrayerMetadata metadata;
     try {
       metadata = FullPrayerMetadata.fromJson(json.decode(metadataJson));
     } catch (e, st) {
-      AppLogger.error('Failed to parse metadata for migration', e, st, 'MIGRATION',);
-      throw PrayerMigrationException('Failed to parse metadata', e,);
+      AppLogger.error(
+        'Failed to parse metadata for migration',
+        e,
+        st,
+        'MIGRATION',
+      );
+      throw PrayerMigrationException('Failed to parse metadata', e);
     }
 
     final rawDb = await _database.database;
@@ -100,7 +112,7 @@ class DatabaseMigrationService {
             'description': group.description,
             'icon': group.icon,
             'order_index': group.order,
-          }, conflictAlgorithm: ConflictAlgorithm.replace,);
+          }, conflictAlgorithm: ConflictAlgorithm.replace);
         }
 
         // Migrate categories
@@ -110,7 +122,7 @@ class DatabaseMigrationService {
             'title': category.title,
             'description': category.description,
             'group_id': category.groupId,
-          }, conflictAlgorithm: ConflictAlgorithm.replace,);
+          }, conflictAlgorithm: ConflictAlgorithm.replace);
         }
 
         // Migrate prayers atomically
@@ -118,20 +130,20 @@ class DatabaseMigrationService {
           final Prayer prayer = await _loadPrayerOrThrow(prayerMeta.fileName);
           await _insertPrayerInTxn(txn, prayer);
         }
-      },);
+      });
 
-      AppLogger.info('Database migration completed successfully!', 'MIGRATION',);
+      AppLogger.info('Database migration completed successfully!', 'MIGRATION');
       AppLogger.info(
         'Migrated: ${metadata.prayers.length} prayers',
         'MIGRATION',
       );
     } catch (e, st) {
       if (e is PrayerMigrationException) {
-        AppLogger.error('Database migration failed', e, st, 'MIGRATION',);
+        AppLogger.error('Database migration failed', e, st, 'MIGRATION');
         rethrow;
       }
-      AppLogger.error('Database migration failed', e, st, 'MIGRATION',);
-      throw PrayerMigrationException('Migration failed', e,);
+      AppLogger.error('Database migration failed', e, st, 'MIGRATION');
+      throw PrayerMigrationException('Migration failed', e);
     }
   }
 
@@ -143,12 +155,14 @@ class DatabaseMigrationService {
       final jsonData = json.decode(jsonString);
       final prayer = Prayer.fromJson(jsonData);
       if (prayer.id.isEmpty || prayer.title.isEmpty) {
-        throw PrayerMigrationException('Malformed prayer $fileName: missing id/title',);
+        throw PrayerMigrationException(
+          'Malformed prayer $fileName: missing id/title',
+        );
       }
       return prayer;
     } catch (e) {
       if (e is PrayerMigrationException) rethrow;
-      throw PrayerMigrationException('Failed to load prayer $fileName', e,);
+      throw PrayerMigrationException('Failed to load prayer $fileName', e);
     }
   }
 
@@ -164,7 +178,7 @@ class DatabaseMigrationService {
       'liturgical_priority': prayer.liturgicalPriority,
       'liturgical_season': prayer.liturgicalSeason,
       'time_of_day': prayer.timeOfDay,
-    }, conflictAlgorithm: ConflictAlgorithm.replace,);
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
 
     await txn.delete(
       'prayer_categories',
@@ -186,14 +200,11 @@ class DatabaseMigrationService {
       await txn.insert('prayer_categories', {
         'prayer_id': prayer.id,
         'category_id': categoryId,
-      },);
+      });
     }
 
     for (final tag in prayer.tags) {
-      await txn.insert('prayer_tags', {
-        'prayer_id': prayer.id,
-        'tag': tag,
-      },);
+      await txn.insert('prayer_tags', {'prayer_id': prayer.id, 'tag': tag});
     }
 
     if (prayer.translations != null) {
@@ -202,7 +213,7 @@ class DatabaseMigrationService {
           'prayer_id': prayer.id,
           'language': entry.key,
           'text': entry.value,
-        },);
+        });
       }
     }
   }

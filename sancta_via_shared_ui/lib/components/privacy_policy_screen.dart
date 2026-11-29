@@ -126,9 +126,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             content,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              height: 1.5,
-            ),
+            style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
           ),
         ],
       ),
@@ -151,10 +149,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
 class PrivacyPolicyDialog extends StatelessWidget {
   final String appName;
 
-  const PrivacyPolicyDialog({
-    super.key,
-    required this.appName,
-  });
+  const PrivacyPolicyDialog({super.key, required this.appName});
 
   @override
   Widget build(BuildContext context) {

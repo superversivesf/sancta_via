@@ -654,14 +654,17 @@ void main() {
       // arrow. The screen must still hand the user a way home.
       final ProviderContainer container = ProviderContainer(
         overrides: <Override>[
-          saintRepositoryProvider.overrideWithValue(_FakeSaintRepository(
-            () async => const Saint(
-              slug: 'padre-pio',
-              name: 'St. Pio of Pietrelcina',
-              feastDay: '09-23',
-              bio: 'Capuchin stigmatic and confessor of San Giovanni Rotondo.',
+          saintRepositoryProvider.overrideWithValue(
+            _FakeSaintRepository(
+              () async => const Saint(
+                slug: 'padre-pio',
+                name: 'St. Pio of Pietrelcina',
+                feastDay: '09-23',
+                bio:
+                    'Capuchin stigmatic and confessor of San Giovanni Rotondo.',
+              ),
             ),
-          )),
+          ),
         ],
       );
       addTearDown(container.dispose);
@@ -683,8 +686,9 @@ void main() {
       // The affordance navigates home via context.go('/') — assert the
       // handler is wired (the routerless harness cannot push the home
       // route; app-surface navigation is driven by the real router).
-      final IconButton button = tester
-          .widget<IconButton>(find.byKey(const Key('history_home_button')));
+      final IconButton button = tester.widget<IconButton>(
+        find.byKey(const Key('history_home_button')),
+      );
       expect(button.onPressed, isNotNull);
     },
   );

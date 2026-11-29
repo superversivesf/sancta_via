@@ -30,8 +30,9 @@ class InMemorySessionRepository implements ExaminationRepository {
   }
 
   @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      throw UnimplementedError('not covered by the fake: ${invocation.memberName}');
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError(
+    'not covered by the fake: ${invocation.memberName}',
+  );
 }
 
 void main() {
@@ -48,15 +49,12 @@ void main() {
     addTearDown(container.dispose);
   });
 
-  test(
-    'no prior session: state stays null after construction',
-    () async {
-      container.read(examinationSessionProvider.notifier);
-      await Future<void>.delayed(Duration.zero); // let _loadActiveSession settle
+  test('no prior session: state stays null after construction', () async {
+    container.read(examinationSessionProvider.notifier);
+    await Future<void>.delayed(Duration.zero); // let _loadActiveSession settle
 
-      expect(container.read(examinationSessionProvider), isNull);
-    },
-  );
+    expect(container.read(examinationSessionProvider), isNull);
+  });
 
   test(
     'start -> update position -> respond -> complete round-trips through storage',
@@ -88,8 +86,10 @@ void main() {
         container.read(examinationSessionProvider)!.itemResponses['item_1'],
         ExaminationResponseStatus.noIssue,
       );
-      expect(repository.saved!.itemResponses['item_1'],
-          ExaminationResponseStatus.noIssue);
+      expect(
+        repository.saved!.itemResponses['item_1'],
+        ExaminationResponseStatus.noIssue,
+      );
 
       // Completion clears the active session (the exam is done, not in
       // progress) and records it for the completed list.
@@ -119,15 +119,12 @@ void main() {
     },
   );
 
-  test(
-    'session progress starts at zero and grows with reviewed responses',
-    () {
-      final examination = _examinationWithAtLeast(10);
-      final session = ExaminationSession(examinationId: examination.id);
+  test('session progress starts at zero and grows with reviewed responses', () {
+    final examination = _examinationWithAtLeast(10);
+    final session = ExaminationSession(examinationId: examination.id);
 
-      expect(session.getProgress(examination), 0.0);
-    },
-  );
+    expect(session.getProgress(examination), 0.0);
+  });
 }
 
 ExaminationModel _examinationWithAtLeast(int items) {

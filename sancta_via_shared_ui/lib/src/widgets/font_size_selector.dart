@@ -41,10 +41,7 @@ class FontSizeSelector extends ConsumerWidget {
           }
         },
         items: TextScalingMode.values.map((mode) {
-          return DropdownMenuItem(
-            value: mode,
-            child: Text(mode.displayName),
-          );
+          return DropdownMenuItem(value: mode, child: Text(mode.displayName));
         }).toList(),
       );
     }
@@ -104,8 +101,10 @@ class FontSizeSelector extends ConsumerWidget {
         // Dropdown for accessibility presets
         if (showDropdown)
           Padding(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 8.0,
+            ),
             child: Row(
               children: [
                 const Text('Accessibility: '),
@@ -137,9 +136,7 @@ class FontSizeSelector extends ConsumerWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(16.0),
               decoration: BoxDecoration(
-                border: Border.all(
-                  color: Theme.of(context).dividerColor,
-                ),
+                border: Border.all(color: Theme.of(context).dividerColor),
                 borderRadius: BorderRadius.circular(8.0),
               ),
               child: Column(
@@ -154,19 +151,17 @@ class FontSizeSelector extends ConsumerWidget {
                     previewText ??
                         'Sample text: "Be it done unto me according to thy word."',
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontSize: settings.fontSize,
-                        ),
+                      fontSize: settings.fontSize,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     'Effective scale: ${effectiveScale.toStringAsFixed(2)}x',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(context)
-                              .textTheme
-                              .bodySmall
-                              ?.color
-                              ?.withOpacity(0.6),
-                        ),
+                      color: Theme.of(
+                        context,
+                      ).textTheme.bodySmall?.color?.withOpacity(0.6),
+                    ),
                   ),
                 ],
               ),
@@ -188,8 +183,9 @@ class CompactFontSizeSelector extends ConsumerWidget {
     return ListTile(
       leading: const Icon(Icons.text_fields),
       title: const Text('Font Size'),
-      subtitle:
-          Text('${settings.fontSize.round()}pt - ${settings.fontSizeLabel}'),
+      subtitle: Text(
+        '${settings.fontSize.round()}pt - ${settings.fontSizeLabel}',
+      ),
       trailing: SizedBox(
         width: 120,
         child: Slider(
@@ -212,12 +208,7 @@ class FontSizeSlider extends ConsumerWidget {
   final double? max;
   final int? divisions;
 
-  const FontSizeSlider({
-    super.key,
-    this.min,
-    this.max,
-    this.divisions,
-  });
+  const FontSizeSlider({super.key, this.min, this.max, this.divisions});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

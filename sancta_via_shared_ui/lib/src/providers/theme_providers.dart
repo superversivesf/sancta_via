@@ -94,13 +94,14 @@ class ColorIntensityNotifier extends StateNotifier<ColorIntensity> {
 }
 
 // Theme mode provider with persistence
-final themeModeProvider =
-    StateNotifierProvider<ThemeModeNotifier, ThemeMode>((ref) {
+final themeModeProvider = StateNotifierProvider<ThemeModeNotifier, ThemeMode>((
+  ref,
+) {
   return ThemeModeNotifier();
 });
 
 // Color intensity provider with persistence
 final colorIntensityProvider =
     StateNotifierProvider<ColorIntensityNotifier, ColorIntensity>((ref) {
-  return ColorIntensityNotifier();
-});
+      return ColorIntensityNotifier();
+    });

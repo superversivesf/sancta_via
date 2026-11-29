@@ -40,7 +40,12 @@ void main() {
 
     // Database-backed routes may keep async work alive; bounded pumping
     // proves the router mounted the screens.
-    for (final route in <String>['/prayers', '/categories', '/search', '/settings']) {
+    for (final route in <String>[
+      '/prayers',
+      '/categories',
+      '/search',
+      '/settings',
+    ]) {
       appRouter.go(route);
       await tester.pump();
       for (var i = 0; i < 24; i++) {

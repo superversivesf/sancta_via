@@ -33,8 +33,10 @@ extension LiturgicalColorExtension on LiturgicalColor {
     }
   }
 
-  Color toFlutterColorWithOpacity(double opacity,
-      [ColorIntensity intensity = ColorIntensity.vibrant]) {
+  Color toFlutterColorWithOpacity(
+    double opacity, [
+    ColorIntensity intensity = ColorIntensity.vibrant,
+  ]) {
     return toFlutterColor(intensity).withValues(alpha: opacity);
   }
 }
@@ -53,8 +55,10 @@ extension StringLiturgicalColorExtension on String {
         : const Color(0xFF6B4C93); // Muted default purple
   }
 
-  Color toLiturgicalColorWithOpacity(double opacity,
-      [ColorIntensity intensity = ColorIntensity.vibrant]) {
+  Color toLiturgicalColorWithOpacity(
+    double opacity, [
+    ColorIntensity intensity = ColorIntensity.vibrant,
+  ]) {
     return toLiturgicalColor(intensity).withValues(alpha: opacity);
   }
 }

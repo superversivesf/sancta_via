@@ -13,15 +13,20 @@ void main() {
       );
     });
 
-    test('toFlutterColor returns different colors for different intensities',
-        () {
-      for (final color in LiturgicalColor.values) {
-        final vibrant = color.toFlutterColor(ColorIntensity.vibrant);
-        final muted = color.toFlutterColor(ColorIntensity.muted);
-        expect(vibrant, isNot(equals(muted)),
-            reason: '$color should have different vibrant/muted colors');
-      }
-    });
+    test(
+      'toFlutterColor returns different colors for different intensities',
+      () {
+        for (final color in LiturgicalColor.values) {
+          final vibrant = color.toFlutterColor(ColorIntensity.vibrant);
+          final muted = color.toFlutterColor(ColorIntensity.muted);
+          expect(
+            vibrant,
+            isNot(equals(muted)),
+            reason: '$color should have different vibrant/muted colors',
+          );
+        }
+      },
+    );
 
     test('toFlutterColorWithOpacity applies opacity correctly', () {
       final color = LiturgicalColor.green.toFlutterColorWithOpacity(0.5);

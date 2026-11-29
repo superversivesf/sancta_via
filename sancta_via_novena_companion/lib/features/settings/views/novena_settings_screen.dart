@@ -62,7 +62,6 @@ class NovenaSettingsScreen extends ConsumerWidget {
     );
   }
 
-
   /// Toggle novena notifications with error handling
   Future<void> _toggleNovenaNotifications(
     BuildContext context,

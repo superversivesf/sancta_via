@@ -57,7 +57,8 @@ void main() {
     final stored = prefs.getString('active_novena_v1');
     expect(stored, isNotEmpty);
     final restored = ActiveNovena.fromJson(
-        const JsonDecoder().convert(stored!) as Map<String, dynamic>);
+      const JsonDecoder().convert(stored!) as Map<String, dynamic>,
+    );
     expect(restored.isDayComplete(2), isTrue);
     expect(restored.completedDays.where((d) => d), hasLength(2));
 

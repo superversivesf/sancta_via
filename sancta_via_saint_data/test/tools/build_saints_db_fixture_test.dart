@@ -252,41 +252,46 @@ void main() {
       timeout: const Timeout(Duration(minutes: 3)),
     );
 
-    test('merges a wikipedia-class history_source with its seed sources', () async {
-      writeHistories(<String, Object>{
-        'fixture-saint-a': <String, Object>{
-          'slug': 'fixture-saint-a',
-          'history': _fixtureHistory,
-          'historySource': _wikipediaSource,
-          'ceCode': '06221a',
-          'authoredAt': '2026-11-14T00:00:00.000Z',
-          'checkedBy': 'fixture-checker',
-          'roundsUsed': 1,
-        },
-      });
+    test(
+      'merges a wikipedia-class history_source with its seed sources',
+      () async {
+        writeHistories(<String, Object>{
+          'fixture-saint-a': <String, Object>{
+            'slug': 'fixture-saint-a',
+            'history': _fixtureHistory,
+            'historySource': _wikipediaSource,
+            'ceCode': '06221a',
+            'authoredAt': '2026-11-14T00:00:00.000Z',
+            'checkedBy': 'fixture-checker',
+            'roundsUsed': 1,
+          },
+        });
 
-      final ProcessResult result = await Process.run(
-        _dartExecutable(),
-        <String>['run', 'tools/build_saints_db.dart'],
-        workingDirectory: fixture.path,
-      );
-      expect(
-        result.exitCode,
-        0,
-        reason: 'wikipedia-class histories must build; stderr: ${result.stderr}',
-      );
+        final ProcessResult result = await Process.run(
+          _dartExecutable(),
+          <String>['run', 'tools/build_saints_db.dart'],
+          workingDirectory: fixture.path,
+        );
+        expect(
+          result.exitCode,
+          0,
+          reason:
+              'wikipedia-class histories must build; stderr: ${result.stderr}',
+        );
 
-      databaseFactory = databaseFactoryFfi;
-      final Database db = await databaseFactory.openDatabase(
-        '${fixture.path}/assets/saints.db',
-        options: OpenDatabaseOptions(readOnly: true, singleInstance: false),
-      );
-      final List<Map<String, Object?>> rows = await db.rawQuery(
-        "SELECT history_source FROM saints WHERE slug = 'fixture-saint-a'",
-      );
-      expect(rows.single['history_source'], _wikipediaSource);
-      await db.close();
-    }, timeout: const Timeout(Duration(minutes: 3)));
+        databaseFactory = databaseFactoryFfi;
+        final Database db = await databaseFactory.openDatabase(
+          '${fixture.path}/assets/saints.db',
+          options: OpenDatabaseOptions(readOnly: true, singleInstance: false),
+        );
+        final List<Map<String, Object?>> rows = await db.rawQuery(
+          "SELECT history_source FROM saints WHERE slug = 'fixture-saint-a'",
+        );
+        expect(rows.single['history_source'], _wikipediaSource);
+        await db.close();
+      },
+      timeout: const Timeout(Duration(minutes: 3)),
+    );
 
     test('exits 1 when a historySource uses an unknown source class', () async {
       writeHistories(<String, Object>{
@@ -314,31 +319,35 @@ void main() {
       expect(result.stderr, contains('random-site'));
     }, timeout: const Timeout(Duration(minutes: 3)));
 
-    test('exits 1 when a historySource URL is not in the seed sources', () async {
-      writeHistories(<String, Object>{
-        'fixture-saint-a': <String, Object>{
-          'slug': 'fixture-saint-a',
-          'history': _fixtureHistory,
-          'historySource': _foreignWikipediaSource,
-          'ceCode': '06221a',
-          'authoredAt': '2026-11-14T00:00:00.000Z',
-          'checkedBy': 'fixture-checker',
-          'roundsUsed': 1,
-        },
-      });
+    test(
+      'exits 1 when a historySource URL is not in the seed sources',
+      () async {
+        writeHistories(<String, Object>{
+          'fixture-saint-a': <String, Object>{
+            'slug': 'fixture-saint-a',
+            'history': _fixtureHistory,
+            'historySource': _foreignWikipediaSource,
+            'ceCode': '06221a',
+            'authoredAt': '2026-11-14T00:00:00.000Z',
+            'checkedBy': 'fixture-checker',
+            'roundsUsed': 1,
+          },
+        });
 
-      final ProcessResult result = await Process.run(
-        _dartExecutable(),
-        <String>['run', 'tools/build_saints_db.dart'],
-        workingDirectory: fixture.path,
-      );
-      expect(
-        result.exitCode,
-        1,
-        reason: 'a historySource foreign to the seed sources must abort',
-      );
-      expect(result.stderr, contains('provenance completeness'));
-    }, timeout: const Timeout(Duration(minutes: 3)));
+        final ProcessResult result = await Process.run(
+          _dartExecutable(),
+          <String>['run', 'tools/build_saints_db.dart'],
+          workingDirectory: fixture.path,
+        );
+        expect(
+          result.exitCode,
+          1,
+          reason: 'a historySource foreign to the seed sources must abort',
+        );
+        expect(result.stderr, contains('provenance completeness'));
+      },
+      timeout: const Timeout(Duration(minutes: 3)),
+    );
 
     test('exits 1 when a history is shorter than 400 chars', () async {
       final String shortHistory = 'x' * 399;
@@ -496,4 +505,3 @@ const String _wikipediaSource =
 /// (provenance-completeness violation, final-review #2).
 const String _foreignWikipediaSource =
     'wikipedia https://en.wikipedia.org/wiki/Francis_of_Assisi';
-

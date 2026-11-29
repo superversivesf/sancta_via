@@ -6,7 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:confession_companion/features/examination/data/examinations.dart';
 import 'package:confession_companion/features/examination/models/examination_session_model.dart';
 import 'package:confession_companion/features/examination/providers/examination_session_provider.dart';
-import 'package:confession_companion/features/examination/providers/examination_provider.dart' as exam_provider;
+import 'package:confession_companion/features/examination/providers/examination_provider.dart'
+    as exam_provider;
 import 'package:confession_companion/features/examination/repositories/examination_repository.dart';
 import 'package:confession_companion/features/examination/views/examination_questions_screen.dart';
 import 'package:confession_companion/providers/confession_app_settings_provider.dart';
@@ -37,7 +38,8 @@ Widget appWithDelayedSession({
   return ProviderScope(
     overrides: [
       currentLiturgicalDayProvider.overrideWith(
-        (ref) => LiturgicalCalendarService.getDayForDate(DateTime(2026, 11, 12)),
+        (ref) =>
+            LiturgicalCalendarService.getDayForDate(DateTime(2026, 11, 12)),
       ),
       examinationRepositoryProvider.overrideWith((ref) => repository),
     ],
@@ -100,26 +102,25 @@ void main() {
     },
   );
 
-  testWidgets(
-    'null session does not throw and shows loading indicator',
-    (tester) async {
-      final exam = sampleExaminations.first;
-      // Immediate null (no timer) avoids pending Timer after dispose.
-      final repository = DelayedRepository(sessionToReturn: null);
+  testWidgets('null session does not throw and shows loading indicator', (
+    tester,
+  ) async {
+    final exam = sampleExaminations.first;
+    // Immediate null (no timer) avoids pending Timer after dispose.
+    final repository = DelayedRepository(sessionToReturn: null);
 
-      await tester.pumpWidget(
-        appWithDelayedSession(
-          repository: repository,
-          examinationId: exam.id,
-          categoryId: exam.categories.first.id,
-        ),
-      );
+    await tester.pumpWidget(
+      appWithDelayedSession(
+        repository: repository,
+        examinationId: exam.id,
+        categoryId: exam.categories.first.id,
+      ),
+    );
 
-      await tester.pump();
-      expect(find.bySemanticsLabel('Loading examination'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    },
-  );
+    await tester.pump();
+    expect(find.bySemanticsLabel('Loading examination'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   test(
     'stale defaultExaminationId (deleted examination) does not crash list screen',
@@ -142,10 +143,14 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 50));
 
       // If repo still needs path_provider, mock it; but this test uses sample fallback.
-      final exams = await container.read(exam_provider.examinationsProvider.future);
+      final exams = await container.read(
+        exam_provider.examinationsProvider.future,
+      );
       expect(exams, isNotEmpty);
 
-      final defaultExam = container.read(exam_provider.defaultExaminationProvider);
+      final defaultExam = container.read(
+        exam_provider.defaultExaminationProvider,
+      );
       expect(defaultExam, isNull);
     },
   );

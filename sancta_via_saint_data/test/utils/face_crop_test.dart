@@ -46,12 +46,7 @@ void main() {
     });
 
     test('faces already near the top stay in place (no negative crops)', () {
-      const FaceRect highFace = FaceRect(
-        x: 0.4,
-        y: 0.08,
-        w: 0.2,
-        h: 0.12,
-      );
+      const FaceRect highFace = FaceRect(x: 0.4, y: 0.08, w: 0.2, h: 0.12);
       final CropRect rect = faceCropRect(
         imageWidth: 640,
         imageHeight: 962,
@@ -63,17 +58,19 @@ void main() {
       expect(rect.y + rect.height, greaterThanOrEqualTo(faceBottom - 1));
     });
 
-    test('no faces fall back to a top-biased square (not the old center crop)',
-        () {
-      final CropRect rect = faceCropRect(
-        imageWidth: 336,
-        imageHeight: 768,
-        faces: const <FaceRect>[],
-      );
-      expect(rect.height, 336);
-      expect(rect.y, inInclusiveRange(0, (0.15 * (768 - 336)).round()));
-      expect(rect.width, 336);
-    });
+    test(
+      'no faces fall back to a top-biased square (not the old center crop)',
+      () {
+        final CropRect rect = faceCropRect(
+          imageWidth: 336,
+          imageHeight: 768,
+          faces: const <FaceRect>[],
+        );
+        expect(rect.height, 336);
+        expect(rect.y, inInclusiveRange(0, (0.15 * (768 - 336)).round()));
+        expect(rect.width, 336);
+      },
+    );
 
     test('wider-than-tall images crop horizontally around the face', () {
       const FaceRect face = FaceRect(x: 0.7, y: 0.2, w: 0.1, h: 0.1);

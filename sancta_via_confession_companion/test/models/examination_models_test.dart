@@ -36,15 +36,19 @@ void main() {
         ..currentItemId = 'item_2';
 
       final restored = ExaminationSession.fromJson(
-        session.toJson().map(
-          (k, v) => MapEntry(k, v),
-        ),
+        session.toJson().map((k, v) => MapEntry(k, v)),
       );
 
       expect(restored.examinationId, 'daily');
       expect(restored.id, session.id);
-      expect(restored.itemResponses['item_1'], ExaminationResponseStatus.noIssue);
-      expect(restored.itemResponses['item_2'], ExaminationResponseStatus.needConfess);
+      expect(
+        restored.itemResponses['item_1'],
+        ExaminationResponseStatus.noIssue,
+      );
+      expect(
+        restored.itemResponses['item_2'],
+        ExaminationResponseStatus.needConfess,
+      );
       expect(restored.notes['item_1'], 'remember this');
       expect(restored.currentCategoryId, 'cat_a');
       expect(restored.currentItemId, 'item_2');
