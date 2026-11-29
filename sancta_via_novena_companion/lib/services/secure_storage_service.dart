@@ -4,6 +4,16 @@ import 'dart:convert';
 import 'dart:math';
 import '../utils/logger.dart';
 
+class SecureStorageException implements Exception {
+  final String message;
+  final dynamic originalError;
+
+  const SecureStorageException(this.message, {this.originalError});
+
+  @override
+  String toString() => 'SecureStorageException: $message';
+}
+
 class SecureStorageService {
   static const _secureStorage = FlutterSecureStorage();
 
@@ -176,14 +186,14 @@ class SecureStorageService {
         );
       }
       return hash;
-    } catch (e) {
+    } catch (e, stackTrace) {
       AppLogger.error(
         'Failed to read PIN hash - keychain access issue',
         e,
-        null,
+        stackTrace,
         'SECURE_STORAGE',
       );
-      return null; // Return null instead of throwing to allow app to continue
+      throw SecureStorageException('Failed to read PIN hash', originalError: e);
     }
   }
 
@@ -191,14 +201,17 @@ class SecureStorageService {
     try {
       final lengthStr = await _secureStorage.read(key: _pinLengthKey);
       return lengthStr != null ? int.tryParse(lengthStr) : null;
-    } catch (e) {
+    } catch (e, stackTrace) {
       AppLogger.error(
         'Failed to read PIN length - keychain access issue',
         e,
-        null,
+        stackTrace,
         'SECURE_STORAGE',
       );
-      return null; // Return null instead of throwing to allow app to continue
+      throw SecureStorageException(
+        'Failed to read PIN length',
+        originalError: e,
+      );
     }
   }
 
@@ -207,14 +220,17 @@ class SecureStorageService {
       final pinHash = await getPinHash();
       final pinLength = await getPinLength();
       return pinHash != null && pinHash.isNotEmpty && pinLength != null;
-    } catch (e) {
+    } catch (e, stackTrace) {
       AppLogger.error(
         'Failed to check PIN existence - keychain access issue',
         e,
-        null,
+        stackTrace,
         'SECURE_STORAGE',
       );
-      return false; // Return false to allow app to continue without PIN protection
+      throw SecureStorageException(
+        'Failed to check PIN existence',
+        originalError: e,
+      );
     }
   }
 

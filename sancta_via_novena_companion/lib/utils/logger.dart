@@ -52,11 +52,9 @@ class AppLogger {
     String? tag,
   ]) {
     final tagStr = tag != null ? '[$tag]' : '';
-    if (kDebugMode) {
-      print('$_prefix$tagStr ERROR: $message');
-      if (error != null) print('Error details: $error');
-      if (stackTrace != null) print('Stack trace: $stackTrace');
-    }
+    print('$_prefix$tagStr ERROR: $message');
+    if (error != null) print('Error details: $error');
+    if (stackTrace != null) print('Stack trace: $stackTrace');
     // In release, could send to crash reporting service
   }
 

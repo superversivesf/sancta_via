@@ -35,12 +35,20 @@ void installNovenaPlatformMocks(TestDefaultBinaryMessengerBinding binding) {
               args['value'] as String? ?? '';
           return null;
         case 'read':
-          return secureStorage[call.arguments as String? ?? ''];
+          {
+            final args = call.arguments;
+            final key = args is Map ? args['key'] as String? : args as String?;
+            return secureStorage[key ?? ''];
+          }
         case 'readAll':
           return Map<String, String>.from(secureStorage);
         case 'delete':
-          secureStorage.remove(call.arguments as String? ?? '');
-          return null;
+          {
+            final args = call.arguments;
+            final key = args is Map ? args['key'] as String? : args as String?;
+            secureStorage.remove(key ?? '');
+            return null;
+          }
         case 'deleteAll':
           secureStorage.clear();
           return null;

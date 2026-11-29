@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart' hide AppLogger;
 import 'package:sancta_via_liturgical_calendar_riverpod/sancta_via_liturgical_calendar_riverpod.dart';
 import 'config/routes.dart';
@@ -26,8 +27,13 @@ void main() async {
     } else {
       AppLogger.info('Existing installation detected', 'MAIN');
     }
-  } catch (e) {
-    AppLogger.error('Failed to check installation status: $e', 'MAIN');
+  } catch (e, stackTrace) {
+    AppLogger.error(
+      'Failed to check installation status',
+      e,
+      stackTrace,
+      'MAIN',
+    );
     // Continue with app startup even if installation check fails
   }
 
@@ -58,25 +64,37 @@ void main() async {
     } else {
       AppLogger.error(
         'Database initialization failed: ${initResult.error}',
+        null,
+        null,
         'MAIN',
       );
       // Continue with app startup - the app can still function without the database
     }
-  } catch (e) {
-    AppLogger.error('Database initialization threw exception: $e', 'MAIN');
+  } catch (e, stackTrace) {
+    AppLogger.error(
+      'Database initialization threw exception',
+      e,
+      stackTrace,
+      'MAIN',
+    );
     // Continue with app startup even if database fails
   }
 
   // The notification service initializes on demand — watching
   // notificationsReadyProvider fires initialize() (and the permission prompt)
   // when the user opens the Configure Novena screen, i.e. the point of value.
-  AppLogger.info('Notification service initializes on first novena configuration', 'MAIN');
+  AppLogger.info(
+    'Notification service initializes on first novena configuration',
+    'MAIN',
+  );
 
   runApp(const ProviderScope(child: NovenaCompanionApp()));
 }
 
 class NovenaCompanionApp extends ConsumerWidget {
-  const NovenaCompanionApp({super.key});
+  final GoRouter? router;
+
+  const NovenaCompanionApp({super.key, this.router});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -114,13 +132,15 @@ class NovenaCompanionApp extends ConsumerWidget {
     // Initialize app lifecycle service for date change detection
     ref.watch(appLifecycleServiceProvider);
 
+    final effectiveRouter = router ?? ref.watch(appRouterProvider);
+
     return MaterialApp.router(
       title: 'Novena Companion',
       debugShowCheckedModeBanner: false,
       themeMode: themeMode,
       theme: lightTheme,
       darkTheme: darkTheme,
-      routerConfig: appRouter,
+      routerConfig: effectiveRouter,
       builder: (context, child) {
         return MediaQuery.withClampedTextScaling(
           minScaleFactor: 0.8,

@@ -227,13 +227,14 @@ class AuthService {
     }
   }
 
-  /// Check if PIN exists
+  /// Check if PIN exists — fail-closed: storage errors are propagated
+  /// so the router can show an error state instead of bypassing PIN.
   Future<bool> hasPinCode() async {
     try {
       return await SecureStorageService.hasPinCode();
     } catch (e, stackTrace) {
       AppLogger.error('Failed to check PIN existence', e, stackTrace, 'AUTH');
-      return false; // Fail safely - assume no PIN if we can't check
+      rethrow;
     }
   }
 

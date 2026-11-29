@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../../services/auth_service.dart';
+import '../../../utils/logger.dart';
 import '../../home/views/home_screen.dart';
 import 'pin_auth_screen.dart';
 
@@ -20,21 +22,28 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
 
   Future<void> _checkAuthRequired() async {
     final authService = ref.read(authServiceProvider);
-    final hasPin = await authService.hasPinCode();
+    try {
+      final hasPin = await authService.hasPinCode();
 
-    if (hasPin) {
-      // Show PIN auth screen
-      if (mounted) {
+      if (!mounted) return;
+      if (hasPin) {
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(builder: (context) => const PinAuthScreen()),
         );
-      }
-    } else {
-      // No PIN required, go to home
-      if (mounted) {
+      } else {
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(builder: (context) => const HomeScreen()),
         );
+      }
+    } catch (e, stackTrace) {
+      AppLogger.error(
+        'Failed to check PIN status',
+        e,
+        stackTrace,
+        'AUTH_SCREEN',
+      );
+      if (mounted) {
+        context.go('/error');
       }
     }
   }

@@ -25,8 +25,12 @@ class _PinAuthScreenState extends ConsumerState<PinAuthScreen> {
   }
 
   Future<void> _showPinAuthFlow() async {
-    // Get the return destination from the current route BEFORE showing modal
-    final returnTo = GoRouterState.of(context).uri.queryParameters['returnTo'];
+    String? returnTo;
+    try {
+      returnTo = GoRouterState.of(context).uri.queryParameters['returnTo'];
+    } catch (_) {
+      returnTo = null;
+    }
     AppLogger.debug('Retrieved returnTo parameter: $returnTo', 'PIN_AUTH');
 
     // Load initial data
