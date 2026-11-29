@@ -7,7 +7,6 @@ import 'dart:io';
 
 import '../models/examination_model.dart';
 import '../models/examination_session_model.dart';
-import '../models/user_preferences_model.dart';
 import '../data/examinations.dart';
 import '../../../utils/logger.dart';
 import '../../../utils/error_handler.dart';
@@ -198,63 +197,6 @@ class ExaminationRepository {
       AppLogger.error('Error loading examination $id', e, stackTrace, 'REPO');
       throw DataException('Failed to load examination: $id');
     }
-  }
-
-  // Preferences storage key
-  static const String _preferencesKey = AppConstants.examinationPreferencesKey;
-
-  // Get user preferences
-  Future<ExaminationPreferences> getUserPreferences() async {
-    final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(_preferencesKey);
-
-    if (jsonString == null) {
-      // Return default preferences if none are saved
-      return ExaminationPreferences();
-    }
-
-    return ExaminationPreferences.fromJson(json.decode(jsonString));
-  }
-
-  // Save user preferences
-  Future<void> saveUserPreferences(ExaminationPreferences preferences) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_preferencesKey, json.encode(preferences.toJson()));
-  }
-
-  // Toggle favorite status for an examination
-  Future<ExaminationPreferences> toggleFavorite(String examinationId) async {
-    final preferences = await getUserPreferences();
-
-    final List<String> updatedFavorites = List.from(
-      preferences.favoriteExaminationIds,
-    );
-    if (updatedFavorites.contains(examinationId)) {
-      updatedFavorites.remove(examinationId);
-    } else {
-      updatedFavorites.add(examinationId);
-    }
-
-    final updatedPreferences = preferences.copyWith(
-      favoriteExaminationIds: updatedFavorites,
-    );
-
-    await saveUserPreferences(updatedPreferences);
-    return updatedPreferences;
-  }
-
-  // Set default examination
-  Future<ExaminationPreferences> setDefaultExamination(
-    String? examinationId,
-  ) async {
-    final preferences = await getUserPreferences();
-
-    final updatedPreferences = preferences.copyWith(
-      defaultExaminationId: examinationId,
-    );
-
-    await saveUserPreferences(updatedPreferences);
-    return updatedPreferences;
   }
 
   // Check if updates are available (stub for future implementation)

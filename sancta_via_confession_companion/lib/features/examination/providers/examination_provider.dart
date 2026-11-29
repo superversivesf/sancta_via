@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/examination_model.dart';
 import '../models/examination_session_model.dart';
-import '../models/user_preferences_model.dart';
 import '../models/confession_item_model.dart';
 import '../models/examination_response_status.dart';
 import '../repositories/examination_repository.dart';
 import 'examination_session_provider.dart';
+import '../../../providers/confession_app_settings_provider.dart';
 import '../../../utils/logger.dart';
 
 // Re-export the repository provider for convenience
@@ -56,139 +56,33 @@ final examinationsUpdateTriggerProvider = FutureProvider.autoDispose<bool>((
   return result;
 });
 
-// Provider for user preferences
-final examinationPreferencesProvider =
-    StateNotifierProvider<
-      ExaminationPreferencesNotifier,
-      ExaminationPreferences
-    >((ref) {
-      final repository = ref.watch(examinationRepositoryProvider);
-      return ExaminationPreferencesNotifier(repository);
-    });
-
-// Notifier class for preferences
-class ExaminationPreferencesNotifier
-    extends StateNotifier<ExaminationPreferences> {
-  final ExaminationRepository repository;
-
-  ExaminationPreferencesNotifier(this.repository)
-    : super(ExaminationPreferences()) {
-    _loadPreferences();
-  }
-
-  Future<void> _loadPreferences() async {
-    try {
-      final preferences = await repository.getUserPreferences();
-      if (mounted) {
-        state = preferences;
-      }
-    } catch (e) {
-      AppLogger.error(
-        'Failed to load examination preferences',
-        e,
-        null,
-        'EXAM',
-      );
-    }
-  }
-
-  Future<void> toggleFavorite(String examinationId) async {
-    try {
-      // Optimistic update first
-      final currentFavorites = List<String>.from(state.favoriteExaminationIds);
-      if (currentFavorites.contains(examinationId)) {
-        currentFavorites.remove(examinationId);
-      } else {
-        currentFavorites.add(examinationId);
-      }
-
-      if (mounted) {
-        state = state.copyWith(favoriteExaminationIds: currentFavorites);
-      }
-
-      // Then persist to storage
-      final updatedPreferences = await repository.toggleFavorite(examinationId);
-
-      // Update state with persisted result if still mounted
-      if (mounted) {
-        state = updatedPreferences;
-      }
-    } catch (e) {
-      AppLogger.error('Failed to toggle favorite examination', e, null, 'EXAM');
-      // Reload preferences to ensure consistency
-      await _loadPreferences();
-    }
-  }
-
-  Future<void> setDefaultExamination(String? examinationId) async {
-    try {
-      // Optimistic update first
-      if (mounted) {
-        state = state.copyWith(defaultExaminationId: examinationId);
-      }
-
-      // Then persist to storage
-      final updatedPreferences = await repository.setDefaultExamination(
-        examinationId,
-      );
-
-      // Update state with persisted result if still mounted
-      if (mounted) {
-        state = updatedPreferences;
-      }
-    } catch (e) {
-      AppLogger.error('Failed to set default examination', e, null, 'EXAM');
-      // Reload preferences to ensure consistency
-      await _loadPreferences();
-    }
-  }
-
-  Future<void> updatePreferences(ExaminationPreferences preferences) async {
-    try {
-      await repository.saveUserPreferences(preferences);
-      if (mounted) {
-        state = preferences;
-      }
-    } catch (e) {
-      AppLogger.error(
-        'Failed to update examination preferences',
-        e,
-        null,
-        'EXAM',
-      );
-      // Reload preferences to ensure consistency
-      await _loadPreferences();
-    }
-  }
-}
-
-// Provider for favorite examinations
+// Provider for favorite examinations (derived from unified settings)
 final favoriteExaminationsProvider = Provider<List<ExaminationModel>>((ref) {
   final examinations = ref.watch(examinationsProvider).value ?? [];
-  final preferences = ref.watch(examinationPreferencesProvider);
+  final favoriteIds = ref
+      .watch(confessionAppSettingsProvider)
+      .favoriteExaminationIds;
 
-  if (preferences.favoriteExaminationIds.isEmpty) {
+  if (favoriteIds.isEmpty) {
     return [];
   }
 
-  return examinations
-      .where((exam) => preferences.favoriteExaminationIds.contains(exam.id))
-      .toList();
+  return examinations.where((exam) => favoriteIds.contains(exam.id)).toList();
 });
 
-// Provider for default examination
+// Provider for default examination (derived from unified settings)
 final defaultExaminationProvider = Provider<ExaminationModel?>((ref) {
   final examinations = ref.watch(examinationsProvider).value ?? [];
-  final preferences = ref.watch(examinationPreferencesProvider);
+  final defaultId = ref
+      .watch(confessionAppSettingsProvider)
+      .defaultExaminationId;
 
-  if (preferences.defaultExaminationId == null) {
+  if (defaultId == null) {
     return null;
   }
 
   try {
-    return examinations.firstWhere(
-      (exam) => exam.id == preferences.defaultExaminationId,
-    );
+    return examinations.firstWhere((exam) => exam.id == defaultId);
   } catch (e) {
     return null;
   }
@@ -211,10 +105,14 @@ final confessionItemsProvider = Provider<List<ConfessionItem>>((ref) {
   }
 
   final examinations = examinationAsync.value ?? [];
-  final examination = examinations.firstWhere(
-    (exam) => exam.id == session.examinationId,
-    orElse: () => throw StateError('Examination not found'),
-  );
+  final examination = examinations
+      .where((exam) => exam.id == session.examinationId)
+      .cast<ExaminationModel?>()
+      .firstWhere((e) => e != null, orElse: () => null);
+
+  if (examination == null) {
+    return [];
+  }
 
   final List<ConfessionItem> items = [];
 

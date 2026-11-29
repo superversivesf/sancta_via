@@ -348,13 +348,13 @@ final confessionEffectiveTextScaleProvider = Provider<double>((ref) {
 
 /// Examination-specific providers
 
-/// Provider for favorite examinations
-final favoriteExaminationsProvider = Provider<List<String>>((ref) {
+/// Provider for favorite examination ids (raw ids; UI should use favoriteExaminationsProvider from examination_provider for models)
+final favoriteExaminationIdsProvider = Provider<List<String>>((ref) {
   return ref.watch(confessionAppSettingsProvider).favoriteExaminationIds;
 });
 
-/// Provider for default examination
-final defaultExaminationProvider = Provider<String?>((ref) {
+/// Provider for default examination id (raw id)
+final defaultExaminationIdProvider = Provider<String?>((ref) {
   return ref.watch(confessionAppSettingsProvider).defaultExaminationId;
 });
 

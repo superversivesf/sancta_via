@@ -29,41 +29,48 @@ class _ExaminationQuestionsScreenState
   @override
   void initState() {
     super.initState();
+    // Defer initialisation until the first frame so providers are ready;
+    // also listen for delayed session restoration (e.g. deep-link with slow storage).
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _initCurrentItem();
+      final session = ref.read(examinationSessionProvider);
+      if (session != null) {
+        _initCurrentItem(session);
+      }
     });
   }
 
-  void _initCurrentItem() {
-    final sessionState = ref.read(examinationSessionProvider);
+  void _initCurrentItem(dynamic sessionState) {
     final examinationAsync = ref.read(
-      examinationByIdProvider(sessionState!.examinationId),
+      examinationByIdProvider(sessionState.examinationId as String),
     );
 
     if (examinationAsync.value != null) {
       final examination = examinationAsync.value!;
-      final category = examination.categories.firstWhere(
-        (c) => c.id == widget.categoryId,
-      );
+      final category = examination.categories
+          .where((c) => c.id == widget.categoryId)
+          .cast<dynamic>()
+          .firstWhere((c) => c != null, orElse: () => null);
+
+      if (category == null) return;
 
       // If there's a saved position in this category, use it
       if (sessionState.currentCategoryId == category.id &&
           sessionState.currentItemId != null &&
           category.items.any((item) => item.id == sessionState.currentItemId)) {
         setState(() {
-          _currentItemId = sessionState.currentItemId;
+          _currentItemId = sessionState.currentItemId as String?;
         });
       } else {
         // Otherwise start with the first item
         setState(() {
-          _currentItemId = category.items.first.id;
+          _currentItemId = category.items.first.id as String;
         });
       }
 
       // Save the position
       ref
           .read(examinationSessionProvider.notifier)
-          .updatePosition(category.id, _currentItemId!);
+          .updatePosition(category.id as String, _currentItemId!);
     }
   }
 
@@ -78,12 +85,29 @@ class _ExaminationQuestionsScreenState
     final sessionState = ref.watch(examinationSessionProvider);
     final textScaling = ref.watch(textScaleProvider);
 
+    // Guard: session is nullable until SecureStorage restores it.
     if (sessionState == null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        Navigator.of(context).pop();
+      // Also subscribe for the moment the session arrives.
+      ref.listen(examinationSessionProvider, (_, next) {
+        if (next != null && mounted && _currentItemId == null) {
+          _initCurrentItem(next);
+        }
       });
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const Scaffold(
+        body: Center(
+          child: CircularProgressIndicator(
+            semanticsLabel: 'Loading examination',
+          ),
+        ),
+      );
     }
+
+    // Subscribe for future session mutations (e.g. background restoration).
+    ref.listen(examinationSessionProvider, (_, next) {
+      if (next != null && mounted && _currentItemId == null) {
+        _initCurrentItem(next);
+      }
+    });
 
     final examinationAsync = ref.watch(
       examinationByIdProvider(sessionState.examinationId),
@@ -109,13 +133,27 @@ class _ExaminationQuestionsScreenState
             return const Center(child: Text('Examination not found'));
           }
 
-          final category = examination.categories.firstWhere(
-            (c) => c.id == widget.categoryId,
-          );
-          final items = category.items;
+          final category = examination.categories
+              .where((c) => c.id == widget.categoryId)
+              .cast<dynamic>()
+              .firstWhere((c) => c != null, orElse: () => null);
+
+          if (category == null) {
+            return const Center(child: Text('Category not found'));
+          }
+          final items = category.items as List<dynamic>;
 
           if (_currentItemId == null ||
               !items.any((item) => item.id == _currentItemId)) {
+            // If we haven't yet resolved a position and session just arrived,
+            // show loading briefly rather than an error flash.
+            if (_currentItemId == null) {
+              return const Center(
+                child: CircularProgressIndicator(
+                  semanticsLabel: 'Loading examination',
+                ),
+              );
+            }
             return const Center(child: Text('Item not found'));
           }
 
@@ -148,7 +186,7 @@ class _ExaminationQuestionsScreenState
                     children: [
                       // Category title
                       Text(
-                        category.title,
+                        category.title as String,
                         style: textScaling
                             .scaledTitleLarge(context)
                             .copyWith(
@@ -169,7 +207,7 @@ class _ExaminationQuestionsScreenState
 
                       // Question text
                       Text(
-                        currentItem.text,
+                        currentItem.text as String,
                         style: const TextStyle(fontSize: 20, height: 1.5),
                       ),
 
@@ -194,7 +232,7 @@ class _ExaminationQuestionsScreenState
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
-                                  currentItem.clarification!,
+                                  currentItem.clarification! as String,
                                   style: TextStyle(
                                     color: Theme.of(
                                       context,
@@ -241,7 +279,7 @@ class _ExaminationQuestionsScreenState
                                 ref
                                     .read(examinationSessionProvider.notifier)
                                     .setResponseStatus(
-                                      currentItem.id,
+                                      currentItem.id as String,
                                       ExaminationResponseStatus.needConfess,
                                     );
                               },
@@ -274,7 +312,7 @@ class _ExaminationQuestionsScreenState
                                 ref
                                     .read(examinationSessionProvider.notifier)
                                     .setResponseStatus(
-                                      currentItem.id,
+                                      currentItem.id as String,
                                       ExaminationResponseStatus.noIssue,
                                     );
                               },
@@ -303,7 +341,7 @@ class _ExaminationQuestionsScreenState
                           onChanged: (value) {
                             ref
                                 .read(examinationSessionProvider.notifier)
-                                .updateNote(currentItem.id, value);
+                                .updateNote(currentItem.id as String, value);
                           },
                         ),
                       ],
@@ -326,13 +364,16 @@ class _ExaminationQuestionsScreenState
                           onPressed: () {
                             final prevItem = items[currentIndex - 1];
                             setState(() {
-                              _currentItemId = prevItem.id;
+                              _currentItemId = prevItem.id as String;
                             });
 
                             // Save position
                             ref
                                 .read(examinationSessionProvider.notifier)
-                                .updatePosition(category.id, prevItem.id);
+                                .updatePosition(
+                                  category.id as String,
+                                  prevItem.id as String,
+                                );
                           },
                           icon: const Icon(Icons.chevron_left),
                           label: const Text('Previous'),
@@ -347,13 +388,16 @@ class _ExaminationQuestionsScreenState
                             // Go to next question
                             final nextItem = items[currentIndex + 1];
                             setState(() {
-                              _currentItemId = nextItem.id;
+                              _currentItemId = nextItem.id as String;
                             });
 
                             // Save position
                             ref
                                 .read(examinationSessionProvider.notifier)
-                                .updatePosition(category.id, nextItem.id);
+                                .updatePosition(
+                                  category.id as String,
+                                  nextItem.id as String,
+                                );
                           } else {
                             // Last question in category - show completion dialog
                             _showCategoryCompletionDialog(
@@ -377,7 +421,11 @@ class _ExaminationQuestionsScreenState
             ],
           );
         },
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const Center(
+          child: CircularProgressIndicator(
+            semanticsLabel: 'Loading examination',
+          ),
+        ),
         error: (error, _) => Center(
           child: Text(
             'Error loading examination: $error',

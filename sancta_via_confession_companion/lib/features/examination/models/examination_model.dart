@@ -40,7 +40,7 @@ class ExaminationModel {
       'title': title,
       'description': description,
       'source': source,
-      'targetAudience': targetAudience,
+      'target_audience': targetAudience,
       'categories': categories.map((category) => category.toJson()).toList(),
     };
   }

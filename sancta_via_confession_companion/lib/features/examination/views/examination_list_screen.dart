@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../models/examination_model.dart';
-import '../models/user_preferences_model.dart';
 import '../providers/examination_provider.dart';
+import '../../../providers/confession_app_settings_provider.dart' as confession;
 import '../../../providers/text_scaling_provider.dart';
 
 class ExaminationListScreen extends ConsumerStatefulWidget {
@@ -21,7 +21,8 @@ class _ExaminationListScreenState extends ConsumerState<ExaminationListScreen> {
   @override
   Widget build(BuildContext context) {
     final examinationsAsync = ref.watch(examinationsProvider);
-    final preferences = ref.watch(examinationPreferencesProvider);
+    final settings = ref.watch(confession.confessionAppSettingsProvider);
+    final preferences = settings.examinationPreferences;
 
     return Scaffold(
       appBar: AppBar(
@@ -47,17 +48,22 @@ class _ExaminationListScreenState extends ConsumerState<ExaminationListScreen> {
             preferences,
           );
 
+          final defaultExam = preferences.defaultExaminationId != null
+              ? examinations
+                    .where((e) => e.id == preferences.defaultExaminationId)
+                    .cast<ExaminationModel?>()
+                    .firstWhere((e) => e != null, orElse: () => null)
+              : null;
+
           return ListView(
             children: [
-              // Default examination section if one is set
-              if (preferences.defaultExaminationId != null) ...[
+              // Default examination section if one is set and still exists
+              if (defaultExam != null) ...[
                 _buildSectionHeader(context, 'Default Examination'),
                 _buildExaminationCard(
                   context,
                   ref,
-                  sortedExaminations.firstWhere(
-                    (exam) => exam.id == preferences.defaultExaminationId,
-                  ),
+                  defaultExam,
                   isDefault: true,
                 ),
               ],
@@ -110,7 +116,7 @@ class _ExaminationListScreenState extends ConsumerState<ExaminationListScreen> {
   // Helper method to sort examinations
   List<ExaminationModel> _sortExaminations(
     List<ExaminationModel> examinations,
-    ExaminationPreferences preferences,
+    dynamic preferences,
   ) {
     return [...examinations]..sort((a, b) {
       // Default examination comes first
@@ -276,9 +282,17 @@ class _ExaminationListScreenState extends ConsumerState<ExaminationListScreen> {
     });
 
     try {
-      await ref
-          .read(examinationPreferencesProvider.notifier)
-          .toggleFavorite(examinationId);
+      final settings = ref.read(confession.confessionAppSettingsProvider);
+      final isFav = settings.favoriteExaminationIds.contains(examinationId);
+      if (isFav) {
+        await ref
+            .read(confession.confessionAppSettingsProvider.notifier)
+            .removeFavoriteExamination(examinationId);
+      } else {
+        await ref
+            .read(confession.confessionAppSettingsProvider.notifier)
+            .addFavoriteExamination(examinationId);
+      }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -312,7 +326,7 @@ class _ExaminationListScreenState extends ConsumerState<ExaminationListScreen> {
 
       try {
         await ref
-            .read(examinationPreferencesProvider.notifier)
+            .read(confession.confessionAppSettingsProvider.notifier)
             .setDefaultExamination(isDefault ? null : examinationId);
       } catch (e) {
         if (mounted) {
