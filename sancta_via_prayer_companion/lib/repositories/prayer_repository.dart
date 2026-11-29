@@ -1,12 +1,9 @@
-import 'dart:convert';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../database/prayer_database.dart';
 import '../database/database_migration_service.dart';
 import '../models/prayer.dart';
 import '../models/prayer_category.dart';
 import '../models/prayer_category_group.dart';
-import '../models/prayer_app_settings.dart';
 import '../models/prayer_time_of_day.dart';
 import '../utils/logger.dart';
 
@@ -16,8 +13,6 @@ final logger = AppLogger;
 /// Repository for prayer data access using SQLite database
 /// Maintains the same API as the previous JSON-based implementation
 class PrayerRepository {
-  static const String _preferencesKey = 'prayer_preferences';
-
   // Database instance (can be injected for testing)
   final PrayerDatabase _database;
 
@@ -29,8 +24,20 @@ class PrayerRepository {
   List<PrayerCategory>? _cachedCategories;
   List<PrayerCategoryGroup>? _cachedCategoryGroups;
 
-  // Flag to track if migration has been attempted
-  bool _migrationChecked = false;
+  // Flag to track if migration has been attempted (static so all instances share)
+  static bool _migrationChecked = false;
+
+  /// Public accessor for tests and UI to inspect migration state.
+  static bool get isMigrationChecked => _migrationChecked;
+
+  /// For tests: reset static migration state.
+  static void resetMigrationStateForTest() {
+    _migrationChecked = false;
+    _inFlightMigration = null;
+  }
+
+  // In-flight deduplication: concurrent callers share one Future.
+  static Future<void>? _inFlightMigration;
 
   /// Create a repository with optional database injection (for testing)
   PrayerRepository({PrayerDatabase? database})
@@ -41,24 +48,36 @@ class PrayerRepository {
   Future<void> _ensureMigrationComplete() async {
     if (_migrationChecked || _skipMigration) return;
 
+    // Deduplicate concurrent migrations
+    if (_inFlightMigration != null) {
+      await _inFlightMigration;
+      return;
+    }
+
+    final future = _performMigration();
+
+    _inFlightMigration = future;
     try {
-      AppLogger.info('Checking database migration status...');
-
-      // Check if migration is needed
-      if (await DatabaseMigrationService.isMigrationNeeded()) {
-        AppLogger.info('Database migration required, starting migration...');
-        await DatabaseMigrationService.migrateJsonToDatabase();
-        AppLogger.info('Database migration completed successfully');
-      } else {
-        AppLogger.info('Database already populated, skipping migration');
-      }
-
+      await future;
       _migrationChecked = true;
-    } catch (e) {
-      AppLogger.error('Database migration failed', e, null, 'MIGRATION');
-      // Still mark as checked to avoid infinite retry loops
-      _migrationChecked = true;
+    } catch (e, st) {
+      AppLogger.error('Database migration failed', e, st, 'MIGRATION',);
       rethrow;
+    } finally {
+      _inFlightMigration = null;
+    }
+  }
+
+  Future<void> _performMigration() async {
+    AppLogger.info('Checking database migration status...', 'MIGRATION',);
+
+    // Check if migration is needed
+    if (await DatabaseMigrationService.isMigrationNeeded()) {
+      AppLogger.info('Database migration required, starting migration...', 'MIGRATION',);
+      await DatabaseMigrationService.migrateJsonToDatabase();
+      AppLogger.info('Database migration completed successfully', 'MIGRATION',);
+    } else {
+      AppLogger.info('Database already populated, skipping migration', 'MIGRATION',);
     }
   }
 
@@ -77,10 +96,19 @@ class PrayerRepository {
       // Cache the result for future calls
       _cachedPrayers = prayers;
 
-      AppLogger.info('Loaded ${prayers.length} prayers from database', 'REPO');
+      AppLogger.info('Loaded ${prayers.length} prayers from database', 'REPO',);
       return prayers;
-    } catch (e) {
-      AppLogger.error('Error loading prayers from database', e, null, 'REPO');
+    } catch (e, st) {
+      // Only swallow load-specific failures; migration failures must surface
+      // so callers can retry on next launch rather than persisting empty state.
+      if (e is PrayerLoadException) {
+        AppLogger.error('Error loading prayers from database', e, st, 'REPO',);
+        return [];
+      }
+      if (e is PrayerMigrationException) {
+        rethrow;
+      }
+      AppLogger.error('Error loading prayers from database', e, st, 'REPO',);
       return [];
     }
   }
@@ -339,20 +367,21 @@ class PrayerRepository {
   /// Force database re-migration (useful for testing or data updates)
   Future<void> forceMigration() async {
     try {
-      AppLogger.info('Forcing database re-migration...', 'REPO');
+      AppLogger.info('Forcing database re-migration...', 'REPO',);
 
       // Clear caches
       clearCache();
 
       // Reset migration flag
       _migrationChecked = false;
+      _inFlightMigration = null;
 
       // Force re-migration
       await DatabaseMigrationService.forceMigration();
 
-      AppLogger.info('Forced migration completed successfully', 'REPO');
-    } catch (e) {
-      AppLogger.error('Error during forced migration', e, null, 'REPO');
+      AppLogger.info('Forced migration completed successfully', 'REPO',);
+    } catch (e, st) {
+      AppLogger.error('Error during forced migration', e, st, 'REPO',);
       rethrow;
     }
   }
@@ -370,53 +399,4 @@ class PrayerRepository {
     }
   }
 
-  // =============================================================================
-  // DEPRECATED METHODS - These maintain backward compatibility but should not be used
-  // Use PrayerAppSettingsProvider instead for preferences management
-  // =============================================================================
-
-  /// Get user preferences (deprecated - use PrayerAppSettingsProvider instead)
-  @Deprecated('Use PrayerAppSettingsProvider instead')
-  Future<PrayerAppSettings> getUserPreferences() async {
-    final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(_preferencesKey);
-
-    if (jsonString == null) {
-      return PrayerAppSettings.defaults();
-    }
-
-    return PrayerAppSettings.fromJson(json.decode(jsonString));
-  }
-
-  /// Save user preferences (deprecated - use PrayerAppSettingsProvider instead)
-  @Deprecated('Use PrayerAppSettingsProvider instead')
-  Future<void> saveUserPreferences(PrayerAppSettings settings) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_preferencesKey, json.encode(settings.toJson()));
-  }
-
-  /// Toggle favorite status (deprecated - use PrayerAppSettingsProvider instead)
-  @Deprecated('Use PrayerAppSettingsProvider instead')
-  Future<PrayerAppSettings> toggleFavorite(String prayerId) async {
-    final settings = await getUserPreferences();
-
-    final PrayerAppSettings updatedSettings;
-    if (settings.favoritePrayerIds.contains(prayerId)) {
-      updatedSettings = settings.removeFavorite(prayerId);
-    } else {
-      updatedSettings = settings.addFavorite(prayerId);
-    }
-
-    await saveUserPreferences(updatedSettings);
-    return updatedSettings;
-  }
-
-  /// Add prayer to recent (deprecated - use PrayerAppSettingsProvider instead)
-  @Deprecated('Use PrayerAppSettingsProvider instead')
-  Future<PrayerAppSettings> addToRecent(String prayerId) async {
-    final settings = await getUserPreferences();
-    final updatedSettings = settings.addToRecent(prayerId);
-    await saveUserPreferences(updatedSettings);
-    return updatedSettings;
-  }
 }

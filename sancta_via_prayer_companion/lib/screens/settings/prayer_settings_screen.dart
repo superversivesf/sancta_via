@@ -320,12 +320,6 @@ class PrayerSettingsScreen extends ConsumerWidget {
                     : 'No favorite prayers yet',
                 style: textScaling.scaledBodyMedium(context),
               ),
-              trailing: favoriteCount > 0
-                  ? TextButton(
-                      onPressed: () => _showClearFavoritesDialog(context, ref),
-                      child: const Text('Clear'),
-                    )
-                  : null,
             );
           },
         ),
@@ -346,12 +340,6 @@ class PrayerSettingsScreen extends ConsumerWidget {
                     : 'No recent prayers yet',
                 style: textScaling.scaledBodyMedium(context),
               ),
-              trailing: recentCount > 0
-                  ? TextButton(
-                      onPressed: () => _showClearRecentsDialog(context, ref),
-                      child: const Text('Clear'),
-                    )
-                  : null,
             );
           },
         ),
@@ -378,26 +366,6 @@ class PrayerSettingsScreen extends ConsumerWidget {
               ),
               onTap: () {
                 _showComingSoon(context, 'Settings sync');
-              },
-            );
-          },
-        ),
-
-        // Clear Cache
-        Consumer(
-          builder: (context, ref, child) {
-            return ListTile(
-              leading: const Icon(Icons.storage),
-              title: Text(
-                'Clear Cache',
-                style: textScaling.scaledTitleMedium(context),
-              ),
-              subtitle: Text(
-                'Free up storage space',
-                style: textScaling.scaledBodyMedium(context),
-              ),
-              onTap: () {
-                _showClearCacheDialog(context);
               },
             );
           },
@@ -568,142 +536,4 @@ class PrayerSettingsScreen extends ConsumerWidget {
     );
   }
 
-  void _showClearFavoritesDialog(BuildContext context, WidgetRef ref) {
-    showDialog(
-      context: context,
-      builder: (context) => Consumer(
-        builder: (context, ref, child) {
-          final textScaling = ref.watch(textScaleProvider);
-          return AlertDialog(
-            title: Text(
-              'Clear Favorites',
-              style: textScaling.scaledTitleLarge(context),
-            ),
-            content: Text(
-              'This will remove all prayers from your favorites list.\n\n'
-              'This action cannot be undone. Continue?',
-              style: textScaling.scaledBodyMedium(context),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text(
-                  'Cancel',
-                  style: textScaling.scaledBodyMedium(context),
-                ),
-              ),
-              TextButton(
-                onPressed: () async {
-                  Navigator.of(context).pop();
-                  // TODO: Implement clear favorites
-                  _showComingSoon(context, 'Clear favorites');
-                },
-                style: TextButton.styleFrom(
-                  foregroundColor: Theme.of(context).colorScheme.error,
-                ),
-                child: Text(
-                  'Clear',
-                  style: textScaling.scaledBodyMedium(context),
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
-  void _showClearRecentsDialog(BuildContext context, WidgetRef ref) {
-    showDialog(
-      context: context,
-      builder: (context) => Consumer(
-        builder: (context, ref, child) {
-          final textScaling = ref.watch(textScaleProvider);
-          return AlertDialog(
-            title: Text(
-              'Clear Recent Prayers',
-              style: textScaling.scaledTitleLarge(context),
-            ),
-            content: Text(
-              'This will remove all prayers from your recent prayers list.\n\n'
-              'This action cannot be undone. Continue?',
-              style: textScaling.scaledBodyMedium(context),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text(
-                  'Cancel',
-                  style: textScaling.scaledBodyMedium(context),
-                ),
-              ),
-              TextButton(
-                onPressed: () async {
-                  Navigator.of(context).pop();
-                  // TODO: Implement clear recents
-                  _showComingSoon(context, 'Clear recent prayers');
-                },
-                style: TextButton.styleFrom(
-                  foregroundColor: Theme.of(context).colorScheme.error,
-                ),
-                child: Text(
-                  'Clear',
-                  style: textScaling.scaledBodyMedium(context),
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
-  void _showClearCacheDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => Consumer(
-        builder: (context, ref, child) {
-          final textScaling = ref.watch(textScaleProvider);
-          return AlertDialog(
-            title: Text(
-              'Clear Cache',
-              style: textScaling.scaledTitleLarge(context),
-            ),
-            content: Text(
-              'This will clear cached prayer data and may require re-downloading content. '
-              'Your preferences and favorites will be preserved.\n\n'
-              'Do you want to continue?',
-              style: textScaling.scaledBodyMedium(context),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text(
-                  'Cancel',
-                  style: textScaling.scaledBodyMedium(context),
-                ),
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Cache cleared successfully',
-                        style: textScaling.scaledBodyMedium(context),
-                      ),
-                    ),
-                  );
-                },
-                child: Text(
-                  'Clear',
-                  style: textScaling.scaledBodyMedium(context),
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
 }

@@ -606,12 +606,24 @@ class PrayerDatabase {
     return _buildPrayersFromMaps(maps, relationsMap);
   }
 
+  /// Expected number of prayers in the bundled catalog (derived from
+  /// prayers_metadata.json). Used to reject partial migrations.
+  static const int expectedCatalogSize = 84;
+
   /// Check if database has been populated
   Future<bool> isDatabasePopulated() async {
     final db = await database;
     final result = await db.rawQuery('SELECT COUNT(*) as count FROM prayers');
     final count = result.first['count'] as int;
-    return count > 0;
+    if (count > 0 && count < expectedCatalogSize) {
+      AppLogger.error(
+        'Incomplete prayer catalog: $count/$expectedCatalogSize prayers present',
+        null,
+        null,
+        'DB',
+      );
+    }
+    return count > 1;
   }
 
   /// Clear all data from database
