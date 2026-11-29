@@ -179,7 +179,7 @@ Per-app regression bar (keep it when adding screens or features):
 
 ### Mock Generation
 ```bash
-flutter pub run build_runner build
+dart run build_runner build
 ```
 
 ### Test Example
@@ -239,6 +239,6 @@ Use the unified `[App]SettingsProvider` (NotifierProvider) which:
 
 ## Pre-Commit Checklist
 
-1. `dart format .`
+1. `dart format .` — CI enforces `dart format --set-exit-if-changed` — run `melos run format` locally.
 2. `flutter analyze`
 3. `flutter test`
