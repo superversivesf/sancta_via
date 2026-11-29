@@ -274,26 +274,6 @@ class ConfessionSettingsScreen extends ConsumerWidget {
           },
         ),
 
-        // Clear Data
-        Consumer(
-          builder: (context, ref, child) {
-            return ListTile(
-              leading: const Icon(Icons.delete),
-              title: Text(
-                'Clear Data',
-                style: textScaling.scaledTitleMedium(context),
-              ),
-              subtitle: Text(
-                'Remove all stored examination data',
-                style: textScaling.scaledBodyMedium(context),
-              ),
-              onTap: () {
-                _showClearDataDialog(context, ref);
-              },
-            );
-          },
-        ),
-
         const Divider(),
 
         // ═══════════════════════════════════════
@@ -378,59 +358,6 @@ class ConfessionSettingsScreen extends ConsumerWidget {
             child: const Text('Close'),
           ),
         ],
-      ),
-    );
-  }
-
-  void _showClearDataDialog(BuildContext context, WidgetRef ref) {
-    showDialog(
-      context: context,
-      builder: (context) => Consumer(
-        builder: (context, ref, child) {
-          final textScaling = ref.watch(textScaleProvider);
-          return AlertDialog(
-            title: Text(
-              'Clear All Data',
-              style: textScaling.scaledTitleLarge(context),
-            ),
-            content: Text(
-              'This will permanently delete all your examination history and progress. '
-              'Your app preferences will be preserved.\n\n'
-              'This action cannot be undone. Do you want to continue?',
-              style: textScaling.scaledBodyMedium(context),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text(
-                  'Cancel',
-                  style: textScaling.scaledLabelLarge(context),
-                ),
-              ),
-              TextButton(
-                onPressed: () async {
-                  Navigator.of(context).pop();
-                  // TODO: Implement data clearing
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Data clearing - Coming Soon',
-                        style: textScaling.scaledBodyMedium(context),
-                      ),
-                    ),
-                  );
-                },
-                style: TextButton.styleFrom(
-                  foregroundColor: Theme.of(context).colorScheme.error,
-                ),
-                child: Text(
-                  'Clear Data',
-                  style: textScaling.scaledLabelLarge(context),
-                ),
-              ),
-            ],
-          );
-        },
       ),
     );
   }
