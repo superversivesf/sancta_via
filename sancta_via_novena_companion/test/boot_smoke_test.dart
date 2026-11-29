@@ -7,6 +7,7 @@ import "package:novena_companion/main.dart";
 import 'package:sancta_via_liturgical_calendar_riverpod/sancta_via_liturgical_calendar_riverpod.dart';
 
 import 'helpers/platform_mocks.dart';
+import 'helpers/pump.dart';
 
 void main() {
   setUp(() {
@@ -30,7 +31,13 @@ void main() {
 
   testWidgets('app boots and renders the home screen', (tester) async {
     await tester.pumpWidget(appUnderTest());
-    await tester.pumpAndSettle();
+    // Proof migration for task-11: pumpUntil replaces pumpAndSettle so
+    // perpetual spinners cannot hang this test; follow-up tickets the
+    // remaining 80 pumpAndSettle sites.
+    await pumpUntil(
+      tester,
+      () => find.byType(MaterialApp).evaluate().isNotEmpty,
+    );
 
     expect(find.byType(MaterialApp), findsOneWidget);
   });

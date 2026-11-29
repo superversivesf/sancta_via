@@ -141,18 +141,8 @@ class NovenaCompanionApp extends ConsumerWidget {
       theme: lightTheme,
       darkTheme: darkTheme,
       routerConfig: effectiveRouter,
-      builder: (context, child) {
-        return MediaQuery.withClampedTextScaling(
-          minScaleFactor: 0.8,
-          maxScaleFactor: 2.0,
-          child: MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(textScale)),
-            child: child!,
-          ),
-        );
-      },
+      builder: (context, child) =>
+          textScaleClampedBuilder(textScale, context, child),
     );
   }
 }

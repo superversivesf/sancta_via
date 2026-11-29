@@ -78,17 +78,20 @@ void main() {
     });
 
     test('should get current day if in range', () {
-      final today = LiturgicalCalendarService.getCurrentDay();
-      final now = DateTime.now();
+      final now = DateTime(2026, 1, 1);
+      final today = LiturgicalCalendarService.getDayForDate(now);
 
-      if (now.year >= 2024 && now.year <= 2035) {
-        expect(today, isNotNull);
-        expect(today!.dateTime.year, equals(now.year));
-        expect(today.dateTime.month, equals(now.month));
-        expect(today.dateTime.day, equals(now.day));
-      } else {
-        expect(today, isNull);
+      expect(today, isNotNull);
+      expect(today!.dateTime.year, equals(now.year));
+      expect(today.dateTime.month, equals(now.month));
+      expect(today.dateTime.day, equals(now.day));
+
+      final realNow = DateTime.now();
+      if (realNow.year < 2024 || realNow.year > 2035) {
+        fail('calendar range expired — regenerate data (now=$realNow)');
       }
+      final realToday = LiturgicalCalendarService.getCurrentDay();
+      expect(realToday, isNotNull);
     });
 
     test('should get liturgical day for specific date', () {

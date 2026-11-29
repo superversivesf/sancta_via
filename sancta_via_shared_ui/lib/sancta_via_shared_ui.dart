@@ -4,6 +4,7 @@ export 'src/models/base_settings_model.dart';
 // Providers
 export 'src/providers/theme_providers.dart';
 export 'src/providers/base_settings_provider.dart';
+export 'src/providers/text_scaling_provider.dart';
 
 // Theme configuration
 export 'src/config/app_theme.dart';

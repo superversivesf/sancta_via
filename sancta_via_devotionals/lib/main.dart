@@ -201,18 +201,8 @@ class _SanctaViaDevotionalsAppState
       routerConfig: widget.router ?? appRouter,
       // Apply the user's font-size setting to all text throughout the app
       // (identical composition to the sibling apps).
-      builder: (BuildContext context, Widget? child) {
-        return MediaQuery.withClampedTextScaling(
-          minScaleFactor: 0.8,
-          maxScaleFactor: 2.0,
-          child: MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(textScale)),
-            child: child!,
-          ),
-        );
-      },
+      builder: (BuildContext context, Widget? child) =>
+          textScaleClampedBuilder(textScale, context, child),
     );
   }
 }
