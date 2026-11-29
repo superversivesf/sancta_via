@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # Flutter Multi-Project Release Build Script
 # Usage: ./build-release.sh [--major] [--minor] [--patch] [--dry-run]
@@ -64,7 +65,26 @@ log() {
     shift
     local message="$*"
     local timestamp=$(date '+%Y-%m-%d %H:%M:%S')
-    
+
+    # In dry-run, log to stdout only; avoid tee errors when RELEASE_DIR does not exist.
+    if [[ "$DRY_RUN" == true ]]; then
+        case $level in
+            "INFO")
+                echo -e "${BLUE}[$timestamp] INFO: $message${NC}"
+                ;;
+            "SUCCESS")
+                echo -e "${GREEN}[$timestamp] SUCCESS: $message${NC}"
+                ;;
+            "WARNING")
+                echo -e "${YELLOW}[$timestamp] WARNING: $message${NC}"
+                ;;
+            "ERROR")
+                echo -e "${RED}[$timestamp] ERROR: $message${NC}"
+                ;;
+        esac
+        return
+    fi
+
     case $level in
         "INFO")
             echo -e "${BLUE}[$timestamp] INFO: $message${NC}" | tee -a "$RELEASE_DIR/build.log"
@@ -85,9 +105,9 @@ log() {
 is_flutter_app() {
     local project_dir=$1
     local project_name=$(basename "$project_dir")
-    
+
     echo -e "${YELLOW}Checking $project_name:${NC}"
-    
+
     # Check if it has pubspec.yaml
     if [[ ! -f "$project_dir/pubspec.yaml" ]]; then
         echo -e "${RED}  ❌ No pubspec.yaml found${NC}"
@@ -95,7 +115,7 @@ is_flutter_app() {
     else
         echo -e "${GREEN}  ✅ pubspec.yaml found${NC}"
     fi
-    
+
     # Check if it has lib/main.dart (main indicator of an app)
     if [[ ! -f "$project_dir/lib/main.dart" ]]; then
         echo -e "${RED}  ❌ No lib/main.dart found${NC}"
@@ -103,7 +123,7 @@ is_flutter_app() {
     else
         echo -e "${GREEN}  ✅ lib/main.dart found${NC}"
     fi
-    
+
     # Additional check: verify it has platform folders (android/ios)
     # This helps distinguish apps from pure Dart packages
     if [[ -d "$project_dir/android" || -d "$project_dir/ios" ]]; then
@@ -112,7 +132,7 @@ is_flutter_app() {
         echo -e "${YELLOW}  ⚠️  No platform folders found (might be a package)${NC}"
         # Still proceed - some apps might not have been set up for all platforms yet
     fi
-    
+
     echo -e "${GREEN}  ✅ $project_name is a Flutter app${NC}"
     return 0
 }
@@ -127,27 +147,27 @@ get_current_version() {
 bump_version() {
     local project_dir=$1
     local bump_type=$2
-    
+
     cd "$project_dir" || return 1
-    
+
     # Check if cider is available in dev_dependencies
     if grep -q "cider:" "$project_dir/pubspec.yaml"; then
-        log "INFO" "Using cider to bump $bump_type version in $(basename $project_dir)"
-        
+        log "INFO" "Using cider to bump $bump_type version in $(basename "$project_dir")"
+
         # Ensure dependencies are up to date
         flutter pub get > /dev/null 2>&1
-        
+
         # Bump version with cider
-        if flutter pub run cider bump "$bump_type" --bump-build >> "$RELEASE_DIR/build.log" 2>&1; then
+        if dart run cider bump "$bump_type" --bump-build >> "$RELEASE_DIR/build.log" 2>&1; then
             log "SUCCESS" "Version bumped successfully with cider"
             return 0
         else
-            log "ERROR" "Failed to bump version with cider"
+            log "ERROR" "Failed to bump version with cider in $(basename "$project_dir")"
             return 1
         fi
     else
-        log "WARNING" "Cider not found in $(basename $project_dir). Please run: flutter pub add --dev cider"
-        log "WARNING" "Skipping version bump for this project."
+        log "ERROR" "Cider not found in $(basename "$project_dir"). Please run: dart run cider bump $bump_type --bump-build"
+        log "ERROR" "Version bump failed for $(basename "$project_dir") - aborting build for this app"
         return 1
     fi
 }
@@ -157,19 +177,19 @@ build_flutter_app() {
     local project_dir=$1
     local project_name=$(basename "$project_dir")
     local project_release_dir="$RELEASE_DIR"
-    
+
     cd "$project_dir" || return 1
-    
+
     log "INFO" "Building $project_name..."
-    
+
     # Get dependencies
     log "INFO" "Getting dependencies for $project_name"
     flutter pub get >> "$RELEASE_DIR/build.log" 2>&1
-    
+
     # Build for Android (APK and AAB)
     log "INFO" "Building Android APK for $project_name"
     mkdir -p "$project_release_dir/android"
-    
+
     if flutter build apk --release >> "$RELEASE_DIR/build.log" 2>&1; then
         cp "build/app/outputs/flutter-apk/app-release.apk" "$project_release_dir/android/${project_name}-release.apk"
         log "SUCCESS" "Android APK built successfully for $project_name"
@@ -177,7 +197,7 @@ build_flutter_app() {
         log "ERROR" "Failed to build Android APK for $project_name"
         return 1
     fi
-    
+
     log "INFO" "Building Android AAB for $project_name"
     if flutter build appbundle --release >> "$RELEASE_DIR/build.log" 2>&1; then
         cp "build/app/outputs/bundle/release/app-release.aab" "$project_release_dir/android/${project_name}-release.aab"
@@ -186,39 +206,34 @@ build_flutter_app() {
         log "ERROR" "Failed to build Android AAB for $project_name"
         return 1
     fi
-    
+
     # Build for iOS
     log "INFO" "Building iOS IPA for $project_name"
     mkdir -p "$project_release_dir/ios"
-    
+
     # NOTE: no separate `flutter build ios` — xcodebuild archive runs the
     # same Flutter script phases, and the extra step codesigns the .app with
     # an automatic-signing profile, which fails headless. Manual signing
     # happens at export time.
-    if true; then
-        # Build archive and export IPA
-        if xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release archive -archivePath "$project_release_dir/ios/${project_name}.xcarchive" >> "$RELEASE_DIR/build.log" 2>&1; then
-            # Export IPA (this requires an export options plist)
-            if [[ -f "ios/ExportOptions.plist" ]]; then
-                if xcodebuild -exportArchive -archivePath "$project_release_dir/ios/${project_name}.xcarchive" -exportPath "$project_release_dir/ios/" -exportOptionsPlist "ios/ExportOptions.plist" >> "$RELEASE_DIR/build.log" 2>&1; then
-                    log "SUCCESS" "iOS IPA built successfully for $project_name"
-                else
-                    log "ERROR" "Failed to export IPA for $project_name (signing, provisioning, or ExportOptions.plist problem — see build.log)"
-                    return 1
-                fi
+    # Build archive and export IPA
+    if xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release archive -archivePath "$project_release_dir/ios/${project_name}.xcarchive" >> "$RELEASE_DIR/build.log" 2>&1; then
+        # Export IPA (this requires an export options plist)
+        if [[ -f "ios/ExportOptions.plist" ]]; then
+            if xcodebuild -exportArchive -archivePath "$project_release_dir/ios/${project_name}.xcarchive" -exportPath "$project_release_dir/ios/" -exportOptionsPlist "ios/ExportOptions.plist" >> "$RELEASE_DIR/build.log" 2>&1; then
+                log "SUCCESS" "iOS IPA built successfully for $project_name"
             else
-                log "WARNING" "No ExportOptions.plist found for $project_name. Archive created but IPA not exported."
+                log "ERROR" "Failed to export IPA for $project_name (signing, provisioning, or ExportOptions.plist problem — see build.log)"
                 return 1
             fi
         else
-            log "ERROR" "Failed to create iOS archive for $project_name"
+            log "WARNING" "No ExportOptions.plist found for $project_name. Archive created but IPA not exported."
             return 1
         fi
     else
-        log "ERROR" "Failed to build iOS for $project_name"
+        log "ERROR" "Failed to create iOS archive for $project_name"
         return 1
     fi
-    
+
     return 0
 }
 
@@ -226,7 +241,7 @@ build_flutter_app() {
 create_android_install_script() {
     local android_dir="$RELEASE_DIR/android"
     local install_script="$android_dir/install-all.sh"
-    
+
     cat > "$install_script" << 'EOF'
 #!/bin/bash
 
@@ -274,6 +289,11 @@ EOF
 
 # Function to commit and push version changes
 commit_and_push_changes() {
+    if [[ "$DRY_RUN" == true ]]; then
+        log "INFO" "Dry-run: skipping git commit and push"
+        return 0
+    fi
+
     log "INFO" "Committing and pushing version changes..."
 
     cd "$BASE_DIR" || return 1
@@ -319,43 +339,43 @@ main() {
     echo -e "${BLUE}Version Bump: $VERSION_BUMP${NC}"
     echo -e "${BLUE}Dry Run: $DRY_RUN${NC}"
     echo ""
-    
+
     if [[ $DRY_RUN == true ]]; then
         echo -e "${YELLOW}DRY RUN MODE - No actual builds will be performed${NC}"
         echo ""
     fi
-    
+
     # Check if base directory exists
     if [[ ! -d "$BASE_DIR" ]]; then
         echo -e "${RED}Error: Base directory $BASE_DIR does not exist${NC}"
         exit 1
     fi
-    
+
     # Create releases directory structure
     if [[ $DRY_RUN == false ]]; then
         mkdir -p "$RELEASE_DIR/android"
         mkdir -p "$RELEASE_DIR/ios"
-        
+
         # Initialize build log
         echo "Flutter Multi-Project Release Build Log" > "$RELEASE_DIR/build.log"
         echo "Started: $(date)" >> "$RELEASE_DIR/build.log"
         echo "Version Bump: $VERSION_BUMP" >> "$RELEASE_DIR/build.log"
         echo "=================================" >> "$RELEASE_DIR/build.log"
     fi
-    
+
     # Discover Flutter app projects
     log "INFO" "Scanning for directories in $BASE_DIR..."
-    
+
     # First, list all directories found
     for item in "$BASE_DIR"/*; do
         if [[ -d "$item" ]]; then
             log "INFO" "Found directory: $(basename "$item")"
         fi
     done
-    
+
     echo ""
     log "INFO" "Checking which directories are Flutter apps..."
-    
+
     flutter_projects=()
     for project_dir in "$BASE_DIR"/*; do
         if [[ -d "$project_dir" ]]; then
@@ -367,18 +387,18 @@ main() {
             fi
         fi
     done
-    
+
     if [[ ${#flutter_projects[@]} -eq 0 ]]; then
         log "WARNING" "No Flutter app projects found in $BASE_DIR"
         exit 1
     fi
-    
+
     log "INFO" "Found ${#flutter_projects[@]} Flutter app project(s):"
     for project in "${flutter_projects[@]}"; do
         log "INFO" "  - $(basename "$project")"
     done
     echo ""
-    
+
     # Process each project
     success_count=0
 
@@ -399,7 +419,7 @@ main() {
     fi
     for project_dir in "${flutter_projects[@]}"; do
         project_name=$(basename "$project_dir")
-        
+
         if [[ $DRY_RUN == true ]]; then
             echo -e "${YELLOW}Would process: $project_name${NC}"
             current_version=$(get_current_version "$project_dir")
@@ -408,21 +428,23 @@ main() {
             echo -e "${YELLOW}  Would build: Android APK, AAB, iOS Archive${NC}"
             continue
         fi
-        
+
         log "INFO" "Processing $project_name..."
-        
+
         # Get current version
         current_version=$(get_current_version "$project_dir")
         log "INFO" "Current version: $current_version"
-        
-        # Bump version
+
+        # Bump version — fatal per app: on failure, do not build this app
         if bump_version "$project_dir" "$VERSION_BUMP"; then
             new_version=$(get_current_version "$project_dir")
             log "SUCCESS" "Version bumped from $current_version to $new_version"
         else
-            log "WARNING" "Version bump failed or skipped for $project_name"
+            log "ERROR" "Version bump failed for $project_name - aborting build for this app"
+            echo ""
+            continue
         fi
-        
+
         # Build the app
         if build_flutter_app "$project_dir"; then
             ((success_count++))
@@ -430,11 +452,25 @@ main() {
         else
             log "ERROR" "Failed to build $project_name"
         fi
-        
+
         echo ""
     done
-    
+
     if [[ $DRY_RUN == false ]]; then
+        # Post-build gate: re-check analysis + tests after version bumps
+        # before committing (mutations are re-validated).
+        log "INFO" "Post-build gate: re-running analysis + tests after version bumps"
+        if ! (cd "$BASE_DIR" && melos run analyze >> "$RELEASE_DIR/build.log" 2>&1) ; then
+            log "ERROR" "Post-build analysis failed - release aborted (see build.log)"
+            exit 1
+        fi
+        log "SUCCESS" "Post-build analysis clean"
+        if ! (cd "$BASE_DIR" && melos run test >> "$RELEASE_DIR/build.log" 2>&1) ; then
+            log "ERROR" "Post-build test suite failed - release aborted (see build.log)"
+            exit 1
+        fi
+        log "SUCCESS" "Post-build test suite passing"
+
         # Create helper scripts
         create_android_install_script
 
@@ -445,7 +481,10 @@ main() {
         if [ "$success_count" -ne "${#flutter_projects[@]}" ]; then
             log "WARNING" "Skipping version-bump commit: not all builds succeeded"
         else
-            commit_and_push_changes
+            if ! commit_and_push_changes; then
+                log "ERROR" "Failed to commit and push version changes"
+                exit 1
+            fi
         fi
 
         # Final summary
