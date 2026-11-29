@@ -12,7 +12,7 @@
 > | 6 | `sancta_via_devotionals` | Sancta Via Devotionals | `net.sanctavia.sancta_via_devotionals` | 1.0.8 |
 > | 7 | `sancta_via_saint_companion` | Sancta Via Saints | `net.superversive.sancta_via.saint_companion` | 1.0.3 |
 >
-> All 6 earlier apps use the `net.superversive.sancta_via.*` prefix; `devotionals` uses `net.sanctavia.*` — standardise before first submission (see §1).
+> All apps now use `net.superversive.sancta_via.*` on Android; `devotionals` iOS still uses `net.superversive.sancta-via.devotionals` (hyphen) — align before first TestFlight submission (see §1).
 >
 > These apps are **offline-first, no backend, free, no ads, no in-app purchases**. That makes every store submission simpler — no server to attest, no purchase flow to test.
 >
@@ -103,7 +103,7 @@ claim of a `.github/workflows/flutter.yml` was stale. CI is a non-goal for the
 ### Updates
 
 - Bump version in `pubspec.yaml` (`version: 1.1.43+43` — the `+N` build number **must increase** every upload).
-- `cider bump patch` already does this; wire `melos run version:bump:patch` into the release workflow.
+- `melos run version:bump:patch` bumps `X.Y.Z` and `+N` together (`cider bump patch --bump-build`); wire it into the release workflow. Do not run `cider bump` directly.
 - Upload new AAB, fill "What's new" (one line), submit. Review is typically hours, often minutes for updates without permission changes.
 
 ---
@@ -255,7 +255,7 @@ Your current state:
 
 - ✅ `melos.yaml` with `version:bump:*` scripts and `build:android`.
 - ✅ `build-release.sh` that bumps versions and builds APK/AAB/IPA (signing gate added 2026-11-17; iOS export fixed 2026-11-20 via manual profile maps).
-- ✅ `.github/workflows/flutter.yml` with `analyze` + `test` (no build, no deploy).
+- ✅ `.github/workflows/ci.yml` with `analyze` + `test` + `dart format --set-exit-if-changed` (no build/deploy yet).
 - ❌ No signing keystore / provisioning in CI.
 - ❌ No store upload automation.
 - ❌ No `ExportOptions.plist` for iOS.
@@ -265,7 +265,7 @@ Your current state:
 1. **Add signing to CI secrets:**
    - Android: upload keystore file (base64-encode it), `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` as GitHub Secrets. Add `android/key.properties` from secrets at build time (`.gitignore` it).
    - iOS: App Store Connect API key (`.p8` + key ID + issuer ID) as secrets, or use `apple-actions/import-codesigning-certs`.
-2. **Extend `.github/workflows/flutter.yml`:**
+2. **Extend `.github/workflows/ci.yml`:**
 
    ```yaml
    # Trigger on version tag, e.g. git tag p1.1.43 && git push --tags

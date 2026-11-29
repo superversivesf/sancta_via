@@ -952,8 +952,8 @@ Bible data and providers:
 ```dart
 import 'package:sancta_via_bible_data_riverpod/sancta_via_bible_data_riverpod.dart';
 
-final verses = ref.watch(bibleVersesProvider);
-final searchResults = ref.watch(bibleSearchProvider(query));
+final scripture = ref.watch(scriptureProvider('John 3:16'));
+final searchResults = ref.watch(scriptureSearchProvider(query));
 ```
 
 ---

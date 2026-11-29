@@ -199,30 +199,6 @@ class ExaminationRepository {
     }
   }
 
-  // Check if updates are available (stub for future implementation)
-  Future<bool> checkForUpdates() async {
-    // TODO: Implement API call to check for updates
-    return false;
-  }
-
-  // Download updated examinations (stub for future implementation)
-  Future<bool> downloadUpdates() async {
-    try {
-      // TODO: Implement download functionality
-      final appDir = await getApplicationDocumentsDirectory();
-      final examinationsDir = Directory('${appDir.path}/$_examinationsFolder');
-      // ignore: avoid_slow_async_io
-      if (!await examinationsDir.exists()) {
-        await examinationsDir.create(recursive: true);
-      }
-
-      return true;
-    } catch (e) {
-      AppLogger.error('Error downloading updates', e, null, 'EXAM');
-      return false;
-    }
-  }
-
   // Save active session (securely)
   Future<void> saveActiveSession(ExaminationSession session) async {
     AppLogger.repository('Saving active session: ${session.id}');

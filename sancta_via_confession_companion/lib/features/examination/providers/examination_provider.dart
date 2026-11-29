@@ -36,26 +36,6 @@ final examinationByIdProvider =
       return result;
     });
 
-final examinationsUpdateProvider = FutureProvider<bool>((ref) async {
-  final repository = ref.watch(examinationRepositoryProvider);
-  return await repository.checkForUpdates();
-});
-
-// Provider to trigger examination updates
-final examinationsUpdateTriggerProvider = FutureProvider.autoDispose<bool>((
-  ref,
-) async {
-  final repository = ref.watch(examinationRepositoryProvider);
-  final result = await repository.downloadUpdates();
-
-  // Refresh examinations list if update successful
-  if (result) {
-    ref.invalidate(examinationsProvider);
-  }
-
-  return result;
-});
-
 // Provider for favorite examinations (derived from unified settings)
 final favoriteExaminationsProvider = Provider<List<ExaminationModel>>((ref) {
   final examinations = ref.watch(examinationsProvider).value ?? [];

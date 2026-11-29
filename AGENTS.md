@@ -138,19 +138,13 @@ Logger methods:
 
 ## Release Versioning
 
-`pubspec.yaml` versions are `major.minor.patch+build`. On every release, in this order:
-
-1. `melos run version:bump:patch|minor|major` — cider bumps `X.Y.Z`.
-   **Always pass `--bump-build` when scripting cider**: a plain cider bump ERASES the
-   `+N` build number (cider 0.2.8 default), which makes the next upload ship
-   `versionCode=1` and get rejected by Play. The workspace scripts below already
-   pass `--bump-build` for apps.
-2. `melos run version:bump:build` — increments only the `+N` build number in all app
-   pubspecs, without touching `X.Y.Z` (for store-only republishes).
-3. Commit the bumped app pubspecs, then build/ship via `fastlane/`.
-
-`version:bump:build` is the only command that may be run standalone; the
-`version:bump:patch|minor|major` scripts already include the build bump.
+`pubspec.yaml` versions are `major.minor.patch+build`. Run
+`melos run version:bump:patch|minor|major` for semantic releases (already bumps
+`+N` via `cider bump --bump-build` under the hood). For store-only republishes,
+run `melos run version:bump:build` to increment only the `+N` build number in all
+app pubspecs. Do not run `cider bump` directly — the melos scripts scope to apps
+(`--file-exists=lib/main.dart`) and ensure `--bump-build` is always passed. Commit
+the bumped app pubspecs, then build/ship via `fastlane/`.
 
 ## Testing
 

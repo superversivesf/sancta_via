@@ -230,13 +230,14 @@ Use the unified `[AppName]SettingsProvider` (NotifierProvider) which:
 - Provides reactive updates when settings change
 
 ### Version Management
-Use `cider` for semantic versioning:
+Use the workspace version scripts (which wrap `cider bump --bump-build`):
 ```bash
-flutter pub run cider bump patch  # 1.0.0 → 1.0.1
-flutter pub run cider bump minor  # 1.0.0 → 1.1.0
-flutter pub run cider bump major  # 1.0.0 → 2.0.0
+melos run version:bump:patch  # 1.0.0+10 → 1.0.1+11 (bump patch + build)
+melos run version:bump:minor  # 1.0.0+10 → 1.1.0+11 (bump minor + build)
+melos run version:bump:major  # 1.0.0+10 → 2.0.0+11 (bump major + build)
+melos run version:bump:build  # 1.1.0+10 → 1.1.0+11 (build-only republish)
 ```
-Version stored in `pubspec.yaml` as `version: X.Y.Z+B` format.
+Do not run `cider bump` directly. Version stored in `pubspec.yaml` as `version: X.Y.Z+B` format.
 
 ## Shared Package Integration
 

@@ -53,9 +53,9 @@ make clean                              # Alias via Makefile
 ### Other Commands
 ```bash
 flutter pub run flutter_launcher_icons  # Generate app icons
-flutter pub run cider bump patch        # Bump patch version (1.0.0 → 1.0.1)
-flutter pub run cider bump minor        # Bump minor version (1.0.0 → 1.1.0)
-flutter pub run cider bump major        # Bump major version (1.0.0 → 2.0.0)
+melos run version:bump:patch            # Bump patch + build (from repo root)
+melos run version:bump:minor            # Bump minor + build
+melos run version:bump:major            # Bump major + build
 ```
 
 ## Architecture
@@ -364,10 +364,13 @@ flutter test test/ -k "not widget"        # Exclude tests by pattern
 
 **Mocking Database**:
 ```dart
-// For repository tests, inject in-memory SQLite via constructor
-final testDb = await openDatabaseSync(':memory:');
-await PrayerDatabase(testDb).createTables();
-final repository = PrayerRepository.withDatabase(testDb);
+// For repository tests, inject a mocked database (see test/repositories/prayer_repository_test.dart)
+@GenerateMocks([PrayerDatabase])
+import 'prayer_repository_test.mocks.dart';
+
+final mockDatabase = MockPrayerDatabase();
+final repository = PrayerRepository(database: mockDatabase);
+when(mockDatabase.getAllPrayers()).thenAnswer((_) async => []);
 ```
 
 **Mocking Providers**:
