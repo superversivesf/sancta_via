@@ -210,10 +210,7 @@ flutter test --name "pattern"    # By name
 ```
 
 ### CI/CD Testing
-- GitHub Actions workflow in `.github/workflows/flutter.yml`
-- Runs on push to main and PRs
-- Tests: analyze, flutter test, build validation
-- Ubuntu for Android/Web, macOS for iOS
+CI: `.github/workflows/ci.yml` runs `melos run analyze` + `melos run test` + `dart format --set-exit-if-changed` on `pull_request` and `push: main`; branch protection requires the `ci` check.
 
 ## Important Implementation Notes
 

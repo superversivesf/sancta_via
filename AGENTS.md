@@ -159,6 +159,7 @@ Logger methods:
 `build-release.sh` refuses to build anything until **every workspace package's
 test suite and `flutter analyze` are green** (`melos run analyze && melos run
 test` run before the first build; any failure aborts the release non-zero).
+CI enforces this gate on every PR — see `.github/workflows/ci.yml`.
 
 Per-app regression bar (keep it when adding screens or features):
 
