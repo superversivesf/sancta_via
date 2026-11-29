@@ -312,10 +312,10 @@ void main() {
       final String? hourText = pack.content['mercy_hour_prayer']?.text;
       expect(
         hourText,
-        'You expired, Jesus, but the source of life gushed forth for souls, '
-        'and an ocean of mercy opened up for the whole world. O Blood and '
-        'Water, which gushed forth from the Heart of Jesus as a fountain of '
-        'mercy for us, I trust in You.',
+        'Lord Jesus, on the Cross you poured out life for the world. At the '
+        'hour of your death, mercy opened wide for every soul. As we recall '
+        'that hour now, we ask: let your mercy flow upon us, and upon all for '
+        'whom we pray, in this hour and at the hour of our death.',
       );
       expect(
         hourText,

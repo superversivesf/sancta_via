@@ -20,24 +20,24 @@ ContentPack loadPack(String id) {
 /// list of St. Faustina's nine requests), indexed by novena day: day N means
 /// the list's Nth item.
 const List<String> nineDailyIntentions = <String>[
-  'All mankind, especially sinners: that the whole world may come to know '
-      'the mercy of God and trust in it.',
-  'Priests and religious: that, drawn from the abyss of His mercy, they may '
-      'bring His pardon to every soul entrusted to them.',
-  'Devout and faithful souls: that the mercy of God may accompany them on '
-      'every path of their life.',
-  'Those who do not believe in God and those who do not yet know Him: that '
-      'the light of His mercy may shine upon their darkness.',
-  'Souls separated from the Church: that the charity of God may gather '
-      'every straying soul back into one fold.',
-  'Meek and humble souls and the souls of little children: that their '
-      'innocence may draw down the mercy of God upon the whole world.',
-  'Souls who venerate His mercy: that, dwelling in the merciful Heart of '
-      'Jesus, they may draw from it all that they need.',
-  'Souls in purgatory: that the mercy of God may refresh them in their '
-      'trial and open heaven to them in due time.',
-  'Lukewarm souls: that, kindled by the fire of His mercy, they may make an '
-      'act of perfect trust in Jesus.',
+  'For all people, and for sinners above all: that the whole world may learn '
+      'of your mercy and place its hope in it.',
+  'For priests and religious: that, drawn up from the depths of your mercy, '
+      'they may carry your pardon to every soul.',
+  'For faithful and devout souls: that your mercy may walk beside them on '
+      'every road of their life.',
+  'For those who do not believe in God, and for those who do not yet know '
+      'him: that the light of your mercy may dawn upon their hearts.',
+  'For Christians who are separated from the Church: that the love of God may '
+      'gather every straying sheep back into the one fold.',
+  'For meek and humble souls, and for the souls of little children: that '
+      'their innocence may call down the abundance of your mercy.',
+  'For souls that honor your mercy: that, dwelling in the merciful Heart of '
+      'Jesus, they may draw from it everything they need.',
+  'For souls in purgatory: that your mercy may come to their relief in their '
+      'trial, and open heaven to them in your appointed time.',
+  'For souls grown lukewarm: that the fire of your mercy may awaken in them a '
+      'perfect act of trust in Jesus.',
 ];
 
 /// The chaplet's Divine-Mercy-specific formulas, attributed to the chaplet
@@ -337,14 +337,16 @@ void main() {
       // The core chaplet formulas verbatim.
       expect(
         pack.content['dmn_eternal_father']!.text,
-        'Eternal Father, I offer You the Body and Blood, Soul and Divinity '
-        'of Your Dearly Beloved Son, Our Lord Jesus Christ, in atonement '
-        'for our sins and those of the whole world.',
+        'Eternal Father, in union with the offering your Son made of himself '
+        'upon the Cross, I bring before you the gift of his Body and Blood, '
+        'his Soul and Divinity, given for the sins of the world and for our '
+        'own. For the sake of that sacrifice, draw the whole world into your '
+        'mercy.',
       );
       expect(
         pack.content['dmn_for_the_sake']!.text,
-        'For the sake of His sorrowful Passion, have mercy on us and on the '
-        'whole world.',
+        'For His sorrowful Passion, Lord, pour out Your mercy on us and on '
+        'the whole world.',
       );
       expect(
         pack.content['dmn_holy_god']!.text,
