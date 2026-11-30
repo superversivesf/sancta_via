@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../models/examination_model.dart';
 import '../models/examination_response_status.dart';
+import '../models/examination_session_model.dart';
 import '../providers/examination_provider.dart';
 import '../providers/examination_session_provider.dart';
 import '../../../providers/text_scaling_provider.dart';
@@ -39,17 +41,14 @@ class _ExaminationQuestionsScreenState
     });
   }
 
-  void _initCurrentItem(dynamic sessionState) {
+  void _initCurrentItem(ExaminationSession sessionState) {
     final examinationAsync = ref.read(
-      examinationByIdProvider(sessionState.examinationId as String),
+      examinationByIdProvider(sessionState.examinationId),
     );
 
     if (examinationAsync.value != null) {
       final examination = examinationAsync.value!;
-      final category = examination.categories
-          .where((c) => c.id == widget.categoryId)
-          .cast<dynamic>()
-          .firstWhere((c) => c != null, orElse: () => null);
+      final category = _findCategory(examination, widget.categoryId);
 
       if (category == null) return;
 
@@ -58,20 +57,30 @@ class _ExaminationQuestionsScreenState
           sessionState.currentItemId != null &&
           category.items.any((item) => item.id == sessionState.currentItemId)) {
         setState(() {
-          _currentItemId = sessionState.currentItemId as String?;
+          _currentItemId = sessionState.currentItemId;
         });
       } else {
         // Otherwise start with the first item
         setState(() {
-          _currentItemId = category.items.first.id as String;
+          _currentItemId = category.items.first.id;
         });
       }
 
       // Save the position
       ref
           .read(examinationSessionProvider.notifier)
-          .updatePosition(category.id as String, _currentItemId!);
+          .updatePosition(category.id, _currentItemId!);
     }
+  }
+
+  ExaminationCategory? _findCategory(
+    ExaminationModel examination,
+    String categoryId,
+  ) {
+    for (final c in examination.categories) {
+      if (c.id == categoryId) return c;
+    }
+    return null;
   }
 
   @override
@@ -85,14 +94,15 @@ class _ExaminationQuestionsScreenState
     final sessionState = ref.watch(examinationSessionProvider);
     final textScaling = ref.watch(textScaleProvider);
 
+    // Subscribe for session arrival/mutations (single listen, outside guard).
+    ref.listen<ExaminationSession?>(examinationSessionProvider, (_, next) {
+      if (next != null && mounted && _currentItemId == null) {
+        _initCurrentItem(next);
+      }
+    });
+
     // Guard: session is nullable until SecureStorage restores it.
     if (sessionState == null) {
-      // Also subscribe for the moment the session arrives.
-      ref.listen(examinationSessionProvider, (_, next) {
-        if (next != null && mounted && _currentItemId == null) {
-          _initCurrentItem(next);
-        }
-      });
       return const Scaffold(
         body: Center(
           child: CircularProgressIndicator(
@@ -101,13 +111,6 @@ class _ExaminationQuestionsScreenState
         ),
       );
     }
-
-    // Subscribe for future session mutations (e.g. background restoration).
-    ref.listen(examinationSessionProvider, (_, next) {
-      if (next != null && mounted && _currentItemId == null) {
-        _initCurrentItem(next);
-      }
-    });
 
     final examinationAsync = ref.watch(
       examinationByIdProvider(sessionState.examinationId),
@@ -133,15 +136,12 @@ class _ExaminationQuestionsScreenState
             return const Center(child: Text('Examination not found'));
           }
 
-          final category = examination.categories
-              .where((c) => c.id == widget.categoryId)
-              .cast<dynamic>()
-              .firstWhere((c) => c != null, orElse: () => null);
+          final category = _findCategory(examination, widget.categoryId);
 
           if (category == null) {
             return const Center(child: Text('Category not found'));
           }
-          final items = category.items as List<dynamic>;
+          final items = category.items;
 
           if (_currentItemId == null ||
               !items.any((item) => item.id == _currentItemId)) {
@@ -186,7 +186,7 @@ class _ExaminationQuestionsScreenState
                     children: [
                       // Category title
                       Text(
-                        category.title as String,
+                        category.title,
                         style: textScaling
                             .scaledTitleLarge(context)
                             .copyWith(
@@ -207,7 +207,7 @@ class _ExaminationQuestionsScreenState
 
                       // Question text
                       Text(
-                        currentItem.text as String,
+                        currentItem.text,
                         style: const TextStyle(fontSize: 20, height: 1.5),
                       ),
 
@@ -232,7 +232,7 @@ class _ExaminationQuestionsScreenState
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
-                                  currentItem.clarification! as String,
+                                  currentItem.clarification!,
                                   style: TextStyle(
                                     color: Theme.of(
                                       context,
@@ -279,7 +279,7 @@ class _ExaminationQuestionsScreenState
                                 ref
                                     .read(examinationSessionProvider.notifier)
                                     .setResponseStatus(
-                                      currentItem.id as String,
+                                      currentItem.id,
                                       ExaminationResponseStatus.needConfess,
                                     );
                               },
@@ -312,7 +312,7 @@ class _ExaminationQuestionsScreenState
                                 ref
                                     .read(examinationSessionProvider.notifier)
                                     .setResponseStatus(
-                                      currentItem.id as String,
+                                      currentItem.id,
                                       ExaminationResponseStatus.noIssue,
                                     );
                               },
@@ -341,7 +341,7 @@ class _ExaminationQuestionsScreenState
                           onChanged: (value) {
                             ref
                                 .read(examinationSessionProvider.notifier)
-                                .updateNote(currentItem.id as String, value);
+                                .updateNote(currentItem.id, value);
                           },
                         ),
                       ],
@@ -364,16 +364,13 @@ class _ExaminationQuestionsScreenState
                           onPressed: () {
                             final prevItem = items[currentIndex - 1];
                             setState(() {
-                              _currentItemId = prevItem.id as String;
+                              _currentItemId = prevItem.id;
                             });
 
                             // Save position
                             ref
                                 .read(examinationSessionProvider.notifier)
-                                .updatePosition(
-                                  category.id as String,
-                                  prevItem.id as String,
-                                );
+                                .updatePosition(category.id, prevItem.id);
                           },
                           icon: const Icon(Icons.chevron_left),
                           label: const Text('Previous'),
@@ -388,16 +385,13 @@ class _ExaminationQuestionsScreenState
                             // Go to next question
                             final nextItem = items[currentIndex + 1];
                             setState(() {
-                              _currentItemId = nextItem.id as String;
+                              _currentItemId = nextItem.id;
                             });
 
                             // Save position
                             ref
                                 .read(examinationSessionProvider.notifier)
-                                .updatePosition(
-                                  category.id as String,
-                                  nextItem.id as String,
-                                );
+                                .updatePosition(category.id, nextItem.id);
                           } else {
                             // Last question in category - show completion dialog
                             _showCategoryCompletionDialog(
@@ -438,8 +432,8 @@ class _ExaminationQuestionsScreenState
 
   void _showCategoryCompletionDialog(
     BuildContext context,
-    examination,
-    category,
+    ExaminationModel examination,
+    ExaminationCategory category,
   ) {
     showDialog(
       context: context,
@@ -482,14 +476,20 @@ class _ExaminationQuestionsScreenState
     );
   }
 
-  bool _hasNextCategory(examination, currentCategory) {
+  bool _hasNextCategory(
+    ExaminationModel examination,
+    ExaminationCategory currentCategory,
+  ) {
     final currentIndex = examination.categories.indexWhere(
       (c) => c.id == currentCategory.id,
     );
     return currentIndex < examination.categories.length - 1;
   }
 
-  dynamic _getNextCategory(examination, currentCategory) {
+  ExaminationCategory? _getNextCategory(
+    ExaminationModel examination,
+    ExaminationCategory currentCategory,
+  ) {
     final currentIndex = examination.categories.indexWhere(
       (c) => c.id == currentCategory.id,
     );

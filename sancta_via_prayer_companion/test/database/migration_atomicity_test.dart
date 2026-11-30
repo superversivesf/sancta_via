@@ -154,7 +154,9 @@ void main() {
 
       await migrationServiceGood.migrate();
 
-      expect(await prayerDb.isDatabasePopulated(), isTrue);
+      // 2 < 84 so catalog is still incomplete per expectedCatalogSize;
+      // verify migration did not throw and count matches, not populated.
+      expect(await prayerDb.isDatabasePopulated(), isFalse);
       final countResult2 = await rawDb.rawQuery(
         'SELECT COUNT(*) as c FROM prayers',
       );
@@ -174,7 +176,7 @@ void main() {
         'liturgical_priority': 0,
         'time_of_day': 'anytime',
       });
-      // Count ==1 should not be considered populated (guard >1)
+      // Count ==1 should not be considered populated (guard >=84)
       expect(await prayerDb.isDatabasePopulated(), isFalse);
     });
 
@@ -207,11 +209,11 @@ void main() {
         await prayerDb.isDatabasePopulated(),
         isFalse,
         reason:
-            'single prayer alone is insufficient per >1 guard, but migration did not throw',
+            'single prayer alone is insufficient per expectedCatalogSize guard, but migration did not throw',
       );
-      // Insert second prayer to satisfy >1 guard, then verify second migrate is skipped
+      // Insert second prayer still < 84, so still not populated.
       await rawDbInsertSecond();
-      expect(await prayerDb.isDatabasePopulated(), isTrue);
+      expect(await prayerDb.isDatabasePopulated(), isFalse);
     });
 
     test(

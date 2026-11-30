@@ -198,7 +198,7 @@ GoRouter createAppRouter(AuthService authService) {
         return null;
       } catch (e, stackTrace) {
         AppLogger.error('Router redirect error', e, stackTrace, 'ROUTER');
-        return null;
+        return '/error';
       }
     },
     errorBuilder: (context, state) => Scaffold(
@@ -234,6 +234,3 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   final authService = ref.watch(authServiceProvider);
   return createAppRouter(authService);
 });
-
-// Legacy global for existing boot_smoke tests that use appRouter directly
-final appRouter = createAppRouter(AuthService());

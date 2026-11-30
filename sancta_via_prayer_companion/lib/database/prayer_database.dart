@@ -623,7 +623,7 @@ class PrayerDatabase {
         'DB',
       );
     }
-    return count > 1;
+    return count >= expectedCatalogSize;
   }
 
   /// Clear all data from database
