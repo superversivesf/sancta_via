@@ -10,8 +10,8 @@ dependencies:
   path: ^1.9.0
   sqflite: ^2.3.3+1
   sqflite_common: ^2.5.0
-  crypto: any
-  meta: any
+  crypto: ^3.0.0
+  meta: ^1.12.0
 dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:

@@ -46,6 +46,12 @@ void main() {
       expect(day2025!.date, equals('2025-12-25'));
       expect(day2026.season, equals('Christmas'));
       expect(day2025.season, equals('Christmas'));
+      expect(day2026.liturgicalYear.year, equals(2026));
+      expect(day2025.liturgicalYear.year, equals(2025));
+      expect(
+        day2026.liturgicalYear.year,
+        isNot(equals(day2025.liturgicalYear.year)),
+      );
     });
   });
 }
