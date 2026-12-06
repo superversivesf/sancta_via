@@ -487,7 +487,7 @@ class SeasonVariant {
   /// Throws an [ArgumentError] when [months] holds a value outside 1
   /// through 12, when [variantId] is empty, or when both [months] and
   /// [seasons] are empty (the variant could never match).
-  SeasonVariant({required this.months, this.seasons, required this.variantId}) {
+  SeasonVariant({required this.months, required this.variantId, this.seasons}) {
     final List<String> problems = <String>[];
     if (months.any((int month) => month < 1 || month > 12)) {
       problems.add('months must each be between 1 and 12');

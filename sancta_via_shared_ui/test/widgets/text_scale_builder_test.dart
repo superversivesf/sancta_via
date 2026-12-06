@@ -52,7 +52,7 @@ void main() {
           .element(find.text('Scaled'))
           .findAncestorWidgetOfExactType<MediaQuery>();
       expect(mediaQuery, isNotNull);
-      expect(mediaQuery!.data.textScaler, equals(TextScaler.linear(1.5)));
+      expect(mediaQuery!.data.textScaler, equals(const TextScaler.linear(1.5)));
     });
   });
 

@@ -155,7 +155,7 @@ class BibleBook {
       for (final verse in chapter.verses) {
         if (verse.text.toLowerCase().contains(lowerQuery)) {
           results.add(
-            '${name} ${chapter.number}:${verse.number} - ${verse.text}',
+            '$name ${chapter.number}:${verse.number} - ${verse.text}',
           );
         }
       }

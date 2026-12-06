@@ -31,7 +31,7 @@ class PrayerStep extends SessionStep {
   final PrayerText text;
 
   /// Creates a [PrayerStep].
-  const PrayerStep({required super.id, super.title, required this.text});
+  const PrayerStep({required super.id, required this.text, super.title});
 }
 
 /// A step with a call-and-response pair of lines, optionally closed by a
@@ -49,9 +49,9 @@ class VerseStep extends SessionStep {
   /// Creates a [VerseStep].
   const VerseStep({
     required super.id,
-    super.title,
     required this.versicle,
     required this.response,
+    super.title,
     this.closing,
   });
 }
@@ -68,9 +68,9 @@ class ReflectionStep extends SessionStep {
   /// Creates a [ReflectionStep].
   const ReflectionStep({
     required super.id,
+    required this.duration,
     super.title,
     this.text,
-    required this.duration,
   });
 }
 
@@ -88,9 +88,9 @@ class CheckpointStep extends SessionStep {
   /// Creates a [CheckpointStep].
   const CheckpointStep({
     required super.id,
-    super.title,
     required this.item,
     required this.requiredForCompletion,
+    super.title,
   });
 }
 
@@ -102,8 +102,8 @@ class IntercessionStep extends SessionStep {
   /// Creates an [IntercessionStep].
   const IntercessionStep({
     required super.id,
-    super.title,
     required this.prompt,
+    super.title,
   });
 }
 
@@ -136,11 +136,11 @@ class BeadGroupStep extends SessionStep {
   /// Throws an [ArgumentError] when [hailMaryCount] is below 1.
   BeadGroupStep({
     required super.id,
+    required this.hailMaryCount,
+    required this.includeFatimaPrayer,
     super.title,
     this.mysteryTitle,
     this.mysteryFruit,
-    required this.hailMaryCount,
-    required this.includeFatimaPrayer,
   }) {
     if (hailMaryCount < 1) {
       throw ArgumentError(
@@ -168,9 +168,9 @@ class RepetitionStep extends SessionStep {
   /// Throws an [ArgumentError] when [count] is below 1.
   RepetitionStep({
     required super.id,
-    super.title,
     required this.text,
     required this.count,
+    super.title,
   }) {
     if (count < 1) {
       throw ArgumentError(
@@ -203,10 +203,10 @@ class LitanyStep extends SessionStep {
   /// Throws an [ArgumentError] when [invocations] is empty.
   LitanyStep({
     required super.id,
-    super.title,
     required List<String> invocations,
     required this.response,
     required this.groupedResponse,
+    super.title,
   }) : invocations = List<String>.unmodifiable(invocations) {
     if (this.invocations.isEmpty) {
       throw ArgumentError(

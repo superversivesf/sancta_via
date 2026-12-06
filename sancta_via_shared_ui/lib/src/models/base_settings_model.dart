@@ -147,10 +147,10 @@ class BaseSettingsModel {
   /// Get the effective text scale factor combining both fontSize and textScalingMode
   double get effectiveTextScaleFactor {
     // Base scale from the scaling mode
-    double baseScale = textScalingMode.scaleFactor;
+    final double baseScale = textScalingMode.scaleFactor;
 
     // Additional scale from font size (relative to 18pt baseline)
-    double fontScale = fontSize / 18.0;
+    final double fontScale = fontSize / 18.0;
 
     return baseScale * fontScale;
   }

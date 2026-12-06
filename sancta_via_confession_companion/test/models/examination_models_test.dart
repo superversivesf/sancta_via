@@ -10,7 +10,7 @@ void main() {
   group('sample examination data', () {
     test('every bundled examination is complete and internally consistent', () {
       for (final examination in sampleExaminations) {
-        expect(examination.id, isNotEmpty, reason: '${examination.title}');
+        expect(examination.id, isNotEmpty, reason: examination.title);
         expect(examination.title, isNotEmpty);
         expect(examination.description, isNotEmpty);
         expect(examination.source, isNotEmpty);

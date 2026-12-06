@@ -39,7 +39,7 @@ ContentPack shellPack(List<ScheduleSpec> schedules) => ContentPack(
   schedules: schedules,
   session: SessionScript(
     id: 'schedules-shell-session',
-    steps: <SessionStep>[IntercessionStep(id: 's-1', prompt: 'Pray.')],
+    steps: <SessionStep>[const IntercessionStep(id: 's-1', prompt: 'Pray.')],
   ),
 );
 

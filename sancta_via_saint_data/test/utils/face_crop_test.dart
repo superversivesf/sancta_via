@@ -6,7 +6,7 @@
 // anchors on the detected face when one is found, top-biased otherwise.
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../lib/src/utils/face_crop.dart';
+import 'package:saint_data/src/utils/face_crop.dart';
 
 // The Vision-framework result for hugh-of-lincoln's original (336x768),
 // converted to top-left origin (Vision natively reports bottom-left).

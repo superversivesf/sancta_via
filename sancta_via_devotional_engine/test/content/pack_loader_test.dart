@@ -61,7 +61,7 @@ ContentPack directPack(ScheduleSpec schedule) => ContentPack(
   session: SessionScript(
     id: 'validator-session',
     steps: <SessionStep>[
-      IntercessionStep(id: 's-1', prompt: 'Offer your intentions.'),
+      const IntercessionStep(id: 's-1', prompt: 'Offer your intentions.'),
     ],
   ),
 );
@@ -225,7 +225,7 @@ void main() {
         session: SessionScript(
           id: 'session',
           steps: <SessionStep>[
-            IntercessionStep(id: 's-1', prompt: 'Offer your intentions.'),
+            const IntercessionStep(id: 's-1', prompt: 'Offer your intentions.'),
           ],
         ),
       );
@@ -249,7 +249,7 @@ void main() {
         session: SessionScript(
           id: 'session',
           steps: <SessionStep>[
-            IntercessionStep(id: 's-1', prompt: 'Offer your intentions.'),
+            const IntercessionStep(id: 's-1', prompt: 'Offer your intentions.'),
           ],
         ),
         content: <String, PrayerText>{},
@@ -283,7 +283,10 @@ void main() {
           session: SessionScript(
             id: 'session',
             steps: <SessionStep>[
-              IntercessionStep(id: 's-1', prompt: 'Offer your intentions.'),
+              const IntercessionStep(
+                id: 's-1',
+                prompt: 'Offer your intentions.',
+              ),
             ],
           ),
         ),
@@ -309,7 +312,10 @@ void main() {
           session: SessionScript(
             id: 'session',
             steps: <SessionStep>[
-              IntercessionStep(id: 's-1', prompt: 'Offer your intentions.'),
+              const IntercessionStep(
+                id: 's-1',
+                prompt: 'Offer your intentions.',
+              ),
             ],
           ),
         ),
@@ -663,7 +669,7 @@ void main() {
           session: SessionScript(
             id: 'rt-session',
             steps: <SessionStep>[
-              IntercessionStep(id: 's-1', prompt: 'Offer intentions.'),
+              const IntercessionStep(id: 's-1', prompt: 'Offer intentions.'),
             ],
           ),
         );

@@ -22,7 +22,7 @@ class ReferenceParser {
   /// Enhanced parsing for various reference formats
   static ScriptureReference _enhancedParse(String referenceText) {
     // Remove common prefixes and suffixes
-    String cleaned = referenceText
+    final String cleaned = referenceText
         .replaceAll(
           RegExp(r'^(cf\.|see\s+|compare\s+)', caseSensitive: false),
           '',

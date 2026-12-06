@@ -249,12 +249,12 @@ Future<void> main(List<String> args) async {
       };
       processed++;
       stdout.writeln(
-        '[${slug}] recropped (faces: ${faces.length},'
+        '[$slug] recropped (faces: ${faces.length},'
         ' crop y=${rect.y})',
       );
     } on Object catch (error) {
       failures[slug] = error.toString();
-      stderr.writeln('[${slug}] FAILED: $error');
+      stderr.writeln('[$slug] FAILED: $error');
     }
   }
 

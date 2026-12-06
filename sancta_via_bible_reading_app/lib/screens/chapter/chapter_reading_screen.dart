@@ -74,8 +74,9 @@ class _ChapterReadingScreenState extends ConsumerState<ChapterReadingScreen> {
 
   /// NEW: Handle scroll events to detect when user reaches end of chapter
   void _handleScroll() {
-    if (_hasMarkedChapterAsRead)
+    if (_hasMarkedChapterAsRead) {
       return; // Already marked as read, no need to check again
+    }
 
     final scrollController = _scrollController;
 

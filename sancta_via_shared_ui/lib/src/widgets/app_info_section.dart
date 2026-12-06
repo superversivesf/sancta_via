@@ -36,8 +36,8 @@ class AppInfoSection extends ConsumerWidget {
   final bool showSupport;
 
   const AppInfoSection({
-    super.key,
     required this.appInfo,
+    super.key,
     this.showHeader = true,
     this.showVersion = true,
     this.showAbout = true,
@@ -168,7 +168,7 @@ class AppInfoSection extends ConsumerWidget {
 class AppInfoCard extends ConsumerWidget {
   final AppInfo appInfo;
 
-  const AppInfoCard({super.key, required this.appInfo});
+  const AppInfoCard({required this.appInfo, super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -212,7 +212,7 @@ class AppInfoCard extends ConsumerWidget {
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Theme.of(
                   context,
-                ).textTheme.bodySmall?.color?.withOpacity(0.6),
+                ).textTheme.bodySmall?.color?.withValues(alpha: 0.6),
               ),
             ),
           ],
@@ -227,7 +227,7 @@ class AppHeader extends ConsumerWidget {
   final AppInfo appInfo;
   final double? iconSize;
 
-  const AppHeader({super.key, required this.appInfo, this.iconSize});
+  const AppHeader({required this.appInfo, super.key, this.iconSize});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -253,7 +253,7 @@ class AppHeader extends ConsumerWidget {
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: Theme.of(
                 context,
-              ).textTheme.bodyMedium?.color?.withOpacity(0.6),
+              ).textTheme.bodyMedium?.color?.withValues(alpha: 0.6),
             ),
             textAlign: TextAlign.center,
           ),
@@ -263,7 +263,7 @@ class AppHeader extends ConsumerWidget {
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: Theme.of(
                 context,
-              ).textTheme.bodySmall?.color?.withOpacity(0.6),
+              ).textTheme.bodySmall?.color?.withValues(alpha: 0.6),
             ),
             textAlign: TextAlign.center,
           ),

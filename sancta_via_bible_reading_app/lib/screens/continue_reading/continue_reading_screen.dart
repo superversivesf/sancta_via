@@ -709,7 +709,7 @@ class ContinueReadingScreen extends ConsumerWidget {
                     'Maximum Plans Reached',
                     style: TextStyle(color: Colors.orange.shade700),
                   ),
-                  subtitle: Text(
+                  subtitle: const Text(
                     'You have the maximum of $maxSimultaneousPlans simultaneous plans',
                   ),
                 ),

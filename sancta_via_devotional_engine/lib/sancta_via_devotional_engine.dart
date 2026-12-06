@@ -19,7 +19,7 @@
 ///
 /// print(prayer.toJson());
 /// ```
-library sancta_via_devotional_engine;
+library;
 
 // Errors
 export 'src/content_validation_exception.dart';

@@ -63,7 +63,7 @@ void main() {
 
     test('every rebuilt asset parses all 73 books', () {
       for (final String id in _expected.keys) {
-        expect(Bible.fromJson(_asset(id)).books.length, 73, reason: '$id');
+        expect(Bible.fromJson(_asset(id)).books.length, 73, reason: id);
       }
     });
   });

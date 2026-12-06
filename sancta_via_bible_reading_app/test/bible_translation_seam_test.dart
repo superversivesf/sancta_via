@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:bible_data_riverpod/bible_data_riverpod.dart';
-import 'package:bible_data/bible_data.dart';
 
 import 'package:bible_reading_app/providers/bible_app_settings_provider.dart';
 

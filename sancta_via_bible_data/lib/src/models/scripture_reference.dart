@@ -21,9 +21,9 @@ class ScriptureReference {
   const ScriptureReference({
     required this.book,
     required this.chapter,
+    required this.displayText,
     this.startVerse,
     this.endVerse,
-    required this.displayText,
   });
 
   /// Create a ScriptureReference from JSON data

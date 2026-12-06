@@ -107,9 +107,9 @@ void main() {
 
     test('BibleChapter should manage verses correctly', () {
       final verses = [
-        BibleVerse(number: 1, text: 'First verse'),
-        BibleVerse(number: 2, text: 'Second verse'),
-        BibleVerse(number: 3, text: 'Third verse'),
+        const BibleVerse(number: 1, text: 'First verse'),
+        const BibleVerse(number: 2, text: 'Second verse'),
+        const BibleVerse(number: 3, text: 'Third verse'),
       ];
 
       final chapter = BibleChapter(number: 1, verses: verses);

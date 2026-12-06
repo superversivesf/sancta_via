@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
-import 'package:bible_data/bible_data.dart';
 import 'package:bible_data_riverpod/bible_data_riverpod.dart' hide AppLogger;
 
 import '../models/bible_app_settings.dart';

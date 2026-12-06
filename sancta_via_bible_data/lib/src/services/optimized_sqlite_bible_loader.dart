@@ -276,7 +276,7 @@ class OptimizedSqliteBibleLoader implements BibleLoader {
           abbreviation: _generateAbbreviation(bookName),
           order: i + 1,
           isOldTestament: BibleBookMapping.isOldTestamentByIndex(i),
-          chapters: [], // Empty - will be loaded on demand
+          chapters: const [], // Empty - will be loaded on demand
         );
         books.add(book);
       }

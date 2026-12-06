@@ -186,7 +186,7 @@ Future<void> _run(List<String> args) async {
   print('with image: ${_countWithImage(saints)}');
   print(
     'synonym keys parsed: ${synonyms.length} '
-    '(taxonomy.ts key lines: ${_keyLineCount})',
+    '(taxonomy.ts key lines: $_keyLineCount)',
   );
   print(
     "'lost items' -> 'lost keys' present: ${lostItems.contains('lost keys')}",
@@ -274,7 +274,7 @@ Map<String, List<String>> _extractNeedSynonyms(File taxonomyFile) {
   if (synonyms.length != _keyLineCount) {
     throw FetchSnapshotException(
       'synonym key count mismatch: parsed ${synonyms.length} vs '
-      '${_keyLineCount} key lines in taxonomy.ts',
+      '$_keyLineCount key lines in taxonomy.ts',
     );
   }
   return synonyms;

@@ -227,7 +227,7 @@ void main() {
       test('uses the variant id when the date month matches', () {
         final ScheduleResult result = spec.resolve(
           DateTime(2026, 4, 20),
-          ScheduleContext(seasonKeyValue: 'Eastertide'),
+          const ScheduleContext(seasonKeyValue: 'Eastertide'),
         );
 
         expect(result.due, isTrue);
@@ -241,7 +241,7 @@ void main() {
           // date is Eastertide, which the variant keys on.
           final ScheduleResult eastertide = spec.resolve(
             DateTime(2026, 1, 20),
-            ScheduleContext(seasonKeyValue: 'Eastertide'),
+            const ScheduleContext(seasonKeyValue: 'Eastertide'),
           );
 
           expect(eastertide.due, isTrue);
@@ -252,7 +252,7 @@ void main() {
       test('falls back to the base label when nothing matches', () {
         final ScheduleResult christmas = spec.resolve(
           DateTime(2026, 1, 20),
-          ScheduleContext(seasonKeyValue: 'Christmas'),
+          const ScheduleContext(seasonKeyValue: 'Christmas'),
         );
 
         expect(
@@ -281,7 +281,7 @@ void main() {
         // the season key alone, compared without case sensitivity.
         final ScheduleResult result = spec.resolve(
           DateTime(2026, 3, 20),
-          ScheduleContext(seasonKeyValue: 'EASTERtide'),
+          const ScheduleContext(seasonKeyValue: 'EASTERtide'),
         );
 
         expect(result.labels, equals(<String>['regina_caeli']));
@@ -304,7 +304,7 @@ void main() {
 
         final ScheduleResult result = first.resolve(
           DateTime(2026, 4, 10),
-          ScheduleContext(seasonKeyValue: 'Eastertide'),
+          const ScheduleContext(seasonKeyValue: 'Eastertide'),
         );
 
         expect(
@@ -330,7 +330,7 @@ void main() {
 
         final ScheduleResult result = seasonsOnly.resolve(
           DateTime(2026, 2, 18),
-          ScheduleContext(seasonKeyValue: 'lent'),
+          const ScheduleContext(seasonKeyValue: 'lent'),
         );
 
         expect(result.labels, equals(<String>['lent_version']));

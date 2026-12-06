@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Support screen component for Sancta Via apps
@@ -10,8 +9,8 @@ class SupportScreen extends StatelessWidget {
   final String? contactEmail;
 
   const SupportScreen({
-    super.key,
     required this.appName,
+    super.key,
     this.githubUrl,
     this.sponsorUrl = 'https://github.com/sponsors/superversive-ca',
     this.contactEmail = 'support@superversive.net',
@@ -295,8 +294,8 @@ class SupportActionButton extends StatelessWidget {
   final String? sponsorUrl;
 
   const SupportActionButton({
-    super.key,
     required this.appName,
+    super.key,
     this.githubUrl,
     this.sponsorUrl,
   });

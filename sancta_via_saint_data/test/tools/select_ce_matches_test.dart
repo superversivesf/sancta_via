@@ -297,9 +297,9 @@ void main() {
           },
         ],
         <CeEntry>[
-          CeEntry(code: '00001a', title: 'Zeta, Saint', note: ''),
-          CeEntry(code: '00002a', title: 'Alfa, Saint', note: ''),
-          CeEntry(code: '00003a', title: 'Mid, Saint', note: ''),
+          const CeEntry(code: '00001a', title: 'Zeta, Saint', note: ''),
+          const CeEntry(code: '00002a', title: 'Alfa, Saint', note: ''),
+          const CeEntry(code: '00003a', title: 'Mid, Saint', note: ''),
         ],
       );
       final List<String> order = selection.matches
@@ -311,12 +311,12 @@ void main() {
 
     test('fuzzy >= 0.9 candidates are accepted 1:1', () {
       final Selection selection = build(loadFixtureSeeds(), <CeEntry>[
-        CeEntry(
+        const CeEntry(
           code: '06255b',
           title: 'Francis of Assissi, Saint',
           note: 'Founder of the Franciscan Order, the poverello of Assisi',
         ),
-        CeEntry(code: '01026a', title: 'Adalbert, Saint', note: ''),
+        const CeEntry(code: '01026a', title: 'Adalbert, Saint', note: ''),
       ]);
       final CeMatch match = selection.matches.singleWhere(
         (CeMatch m) => m.slug == 'francis-of-assisi',
@@ -340,7 +340,7 @@ void main() {
         ],
         <CeEntry>[
           // similarity('aabcd', 'aabd') = 1 - 1/5 = 0.8 -> quarantine band.
-          CeEntry(code: '0aab1a', title: 'Aabd, Saint', note: ''),
+          const CeEntry(code: '0aab1a', title: 'Aabd, Saint', note: ''),
         ],
       );
       expect(selection.matches, isEmpty);
@@ -367,7 +367,7 @@ void main() {
           },
         ],
         <CeEntry>[
-          CeEntry(
+          const CeEntry(
             code: '12615a',
             title: 'Quirinus, Saints',
             note: 'Article discusses several saints of this name',
@@ -395,7 +395,9 @@ void main() {
             'featured': false,
           },
         ],
-        <CeEntry>[CeEntry(code: '00001a', title: 'Zeta, Saint', note: '')],
+        <CeEntry>[
+          const CeEntry(code: '00001a', title: 'Zeta, Saint', note: ''),
+        ],
       );
       expect(selection.matches, isEmpty);
       expect(
@@ -460,7 +462,7 @@ void main() {
           },
         ],
         entries: <CeEntry>[
-          CeEntry(
+          const CeEntry(
             code: '0c0f1a',
             title: 'Confseed I',
             note: 'The first Confseed, converted at the praetorium, d. 249',
@@ -793,7 +795,7 @@ void main() {
           },
         ],
         entries: <CeEntry>[
-          CeEntry(
+          const CeEntry(
             code: '11601d',
             title: 'Pelagia',
             note: 'Discusses four saints of this name',
@@ -822,7 +824,7 @@ void main() {
           },
         ],
         entries: <CeEntry>[
-          CeEntry(
+          const CeEntry(
             code: '10596a',
             title: 'Moses',
             note: 'Hebrew liberator, leader, lawgiver, prophet, and historian',
@@ -861,12 +863,12 @@ void main() {
           },
         ],
         entries: <CeEntry>[
-          CeEntry(
+          const CeEntry(
             code: '03144a',
             title: 'Caius',
             note: 'Third-century Christian author',
           ),
-          CeEntry(
+          const CeEntry(
             code: '01229a',
             title: 'Anacletus, Pope Saint',
             note: 'Third pope, a martyr',
@@ -899,12 +901,12 @@ void main() {
           },
         ],
         entries: <CeEntry>[
-          CeEntry(
+          const CeEntry(
             code: '03782a',
             title: 'Corbinian',
             note: 'Bishop of Freising, in Bavaria',
           ),
-          CeEntry(
+          const CeEntry(
             code: '10596a',
             title: 'Moses',
             note: 'Hebrew liberator, leader, lawgiver, prophet',

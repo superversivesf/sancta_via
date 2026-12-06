@@ -49,7 +49,7 @@ const String kJohnPaulExtractJson =
     'in prayer, and the courage with which he bore the wounds of the '
     'assassination attempt to the end of his life, forgiving the man who '
     'shot him and later visiting him in prison to offer him pardon and '
-    "that carries his name, and at the shrine in Krakow that guards his "
+    'that carries his name, and at the shrine in Krakow that guards his '
     'relics and his teachings for pilgrims from all over the world. The '
     'veneration of the saint grew steadily after his death, and the '
     'documents of his beatification and canonization were read in the '

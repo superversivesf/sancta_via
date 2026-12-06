@@ -23,8 +23,8 @@ class UnifiedSettingsScreen extends ConsumerWidget {
   final List<NotificationOption>? customNotifications;
 
   const UnifiedSettingsScreen({
-    super.key,
     required this.appInfo,
+    super.key,
     this.appSpecificSettings,
     this.customNotifications,
   });
@@ -115,12 +115,12 @@ class ExampleBibleAppSettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // App-specific info
-    final appInfo = AppInfo(
+    final appInfo = const AppInfo(
       appName: 'Bible Reading App',
       version: '1.0.0',
       description:
           'A Catholic Bible reading app with liturgical calendar integration for daily spiritual reading.',
-      icon: const Icon(Icons.book, size: 48),
+      icon: Icon(Icons.book, size: 48),
     );
 
     // App-specific settings section
@@ -166,7 +166,7 @@ class ExampleBibleAppSettingsScreen extends ConsumerWidget {
       customNotifications: [
         CatholicNotificationOptions.liturgicalCalendar(),
         // Custom notification for this app
-        NotificationOption(
+        const NotificationOption(
           title: 'Daily Reading Reminders',
           subtitle: 'Notifications for daily Bible readings',
           icon: Icons.schedule_outlined,
@@ -182,12 +182,12 @@ class ExamplePrayerAppSettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final appInfo = AppInfo(
+    final appInfo = const AppInfo(
       appName: 'Prayer Companion',
       version: '1.0.0',
       description:
           'Traditional and contemporary Catholic prayers with liturgical calendar integration.',
-      icon: const Icon(Icons.church, size: 48),
+      icon: Icon(Icons.church, size: 48),
     );
 
     final prayerSpecificSettings = Column(

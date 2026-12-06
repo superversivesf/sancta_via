@@ -47,7 +47,7 @@ import 'dart:io';
 
 import 'package:archive/archive.dart';
 
-import '../../../lib/src/utils/bible_structure_validator.dart';
+import 'package:bible_data/src/utils/bible_structure_validator.dart';
 import '../lib/usfm_parser.dart';
 
 const String _bookNamesRelativePath = 'tools/build_bibles/book_names.json';

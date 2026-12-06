@@ -23,7 +23,7 @@
 /// final maryFeasts = LiturgicalCalendarService.searchCelebrations('Mary');
 /// final adventDays = LiturgicalCalendarService.getDaysForSeason(2025, 'Advent');
 /// ```
-library sancta_via_liturgical_calendar;
+library;
 
 // Models
 export 'src/models/liturgical_celebration.dart';

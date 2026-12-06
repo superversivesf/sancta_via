@@ -28,9 +28,7 @@ void main() {
 
     registerFallbackValue(FakeNotificationDetails());
     registerFallbackValue(FakeTZDateTime());
-    registerFallbackValue(
-      UILocalNotificationDateInterpretation.absoluteTime,
-    );
+    registerFallbackValue(UILocalNotificationDateInterpretation.absoluteTime);
     registerFallbackValue(AndroidScheduleMode.inexactAllowWhileIdle);
     registerFallbackValue('fallback');
     registerFallbackValue(0);
@@ -41,9 +39,9 @@ void main() {
     fakePlugin = MockFlutterLocalNotificationsPlugin();
     capturedDate = null;
 
-    when(() => fakePlugin.pendingNotificationRequests()).thenAnswer(
-      (_) async => [],
-    );
+    when(
+      () => fakePlugin.pendingNotificationRequests(),
+    ).thenAnswer((_) async => []);
 
     when(
       () => fakePlugin.zonedSchedule(

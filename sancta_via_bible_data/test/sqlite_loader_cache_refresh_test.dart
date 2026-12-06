@@ -44,7 +44,7 @@ void main() {
             'language TEXT, book_count INTEGER, verse_count INTEGER)',
           );
           await created.execute(
-            "INSERT INTO translations (id, name, abbreviation, language, "
+            'INSERT INTO translations (id, name, abbreviation, language, '
             "book_count, verse_count) VALUES ('$translationId', "
             "'Fake $translationId', '${translationId.toUpperCase()}', "
             "'en', 73, 100)",

@@ -54,7 +54,7 @@ const Map<String, String> phasePrompts = <String, String>{
       'Ask the Holy Spirit for light to know yourself: your misery and '
       'your capacity for grace.',
   'mary':
-      "Ask the Holy Spirit for a true knowledge of Mary: who she is in "
+      'Ask the Holy Spirit for a true knowledge of Mary: who she is in '
       "God's plan and in your soul.",
   'jesus':
       'Ask the Holy Spirit for the knowledge of Jesus Christ crucified, '

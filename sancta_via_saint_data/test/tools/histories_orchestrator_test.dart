@@ -461,10 +461,12 @@ void main() {
     );
 
     test('a thrown model call becomes an error entry, not a crash', () async {
-      final ModelRunner failing =
-          ({required String model, required String prompt}) async {
-            throw const ModelRunnerException('opencode exited 1');
-          };
+      Future<String> failing({
+        required String model,
+        required String prompt,
+      }) async {
+        throw const ModelRunnerException('opencode exited 1');
+      }
 
       final List<EntryOutcome> outcomes = await orchestratorFor(
         failing,

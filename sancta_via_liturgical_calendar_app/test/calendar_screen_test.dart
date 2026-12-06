@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/screens/calendar/calendar_screen.dart';
-import '../lib/providers/calendar_providers.dart' as local_providers;
+import 'package:liturgical_calendar_app/screens/calendar/calendar_screen.dart';
+import 'package:liturgical_calendar_app/providers/calendar_providers.dart'
+    as local_providers;
 import 'package:sancta_via_liturgical_calendar/sancta_via_liturgical_calendar.dart';
 import 'package:intl/intl.dart';
 import 'package:mocktail/mocktail.dart';

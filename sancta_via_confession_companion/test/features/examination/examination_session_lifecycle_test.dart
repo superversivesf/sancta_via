@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:confession_companion/features/examination/data/examinations.dart';
 import 'package:confession_companion/features/examination/models/examination_session_model.dart';
-import 'package:confession_companion/features/examination/providers/examination_session_provider.dart';
 import 'package:confession_companion/features/examination/providers/examination_provider.dart'
     as exam_provider;
 import 'package:confession_companion/features/examination/repositories/examination_repository.dart';

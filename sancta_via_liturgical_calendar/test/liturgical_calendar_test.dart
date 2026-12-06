@@ -236,11 +236,11 @@ void main() {
 
   group('LiturgicalDayData', () {
     test('should parse date correctly', () {
-      final dayData = LiturgicalDayData(
+      final dayData = const LiturgicalDayData(
         date: '2025-12-25',
         season: 'Christmas',
         seasonKey: 'christmas',
-        celebration: const LiturgicalCelebration(
+        celebration: LiturgicalCelebration(
           key: 'christmas',
           name: 'Christmas',
           type: 'SOLEMNITY',
@@ -251,14 +251,14 @@ void main() {
           prioritized: true,
           titles: [],
         ),
-        liturgicalYear: const LiturgicalYearInfo(
+        liturgicalYear: LiturgicalYearInfo(
           year: 2025,
           cycle: LiturgicalCycle(key: 1, value: 'C'),
           week: 52,
           day: 4,
           weekOfSeason: 1,
         ),
-        psalterWeek: const PsalterWeek(key: 1, value: 'Week I'),
+        psalterWeek: PsalterWeek(key: 1, value: 'Week I'),
       );
 
       expect(dayData.dateTime, equals(DateTime(2025, 12, 25)));
@@ -268,11 +268,11 @@ void main() {
     });
 
     test('should identify celebration types correctly', () {
-      final solemnity = LiturgicalDayData(
+      final solemnity = const LiturgicalDayData(
         date: '2025-12-25',
         season: 'Christmas',
         seasonKey: 'christmas',
-        celebration: const LiturgicalCelebration(
+        celebration: LiturgicalCelebration(
           key: 'christmas',
           name: 'Christmas',
           type: 'SOLEMNITY',
@@ -283,14 +283,14 @@ void main() {
           prioritized: true,
           titles: [],
         ),
-        liturgicalYear: const LiturgicalYearInfo(
+        liturgicalYear: LiturgicalYearInfo(
           year: 2025,
           cycle: LiturgicalCycle(key: 1, value: 'C'),
           week: 52,
           day: 4,
           weekOfSeason: 1,
         ),
-        psalterWeek: const PsalterWeek(key: 1, value: 'Week I'),
+        psalterWeek: PsalterWeek(key: 1, value: 'Week I'),
       );
 
       expect(solemnity.isSolemnity, isTrue);

@@ -562,7 +562,7 @@ List<CeEntry> parseCeIndex(String html) {
 /// surname-reorder partition), whitespace collapsed.
 String _normalizeBase(String raw) {
   String base = foldText(decodeEntities(stripTags(raw.toLowerCase())));
-  base = base.replaceAll(RegExp(r"[^a-z0-9,]"), ' ');
+  base = base.replaceAll(RegExp(r'[^a-z0-9,]'), ' ');
   base = base.replaceAll(RegExp(r'\s*,\s*'), ',');
   base = _collapseWhitespace(base);
   base = base.replaceAll(RegExp(r'^[\s,]+|[\s,]+$'), '');

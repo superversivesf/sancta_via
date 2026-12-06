@@ -94,7 +94,7 @@ class NotificationOption {
 class NotificationOptionTile extends StatelessWidget {
   final NotificationOption option;
 
-  const NotificationOptionTile({super.key, required this.option});
+  const NotificationOptionTile({required this.option, super.key});
 
   @override
   Widget build(BuildContext context) {

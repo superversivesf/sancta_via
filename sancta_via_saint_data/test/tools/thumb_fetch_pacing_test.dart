@@ -284,7 +284,7 @@ void main() {
       await expectLater(
         fetchAndProcessOne(
           client,
-          ImageTarget(
+          const ImageTarget(
             'stub-dead',
             'http://127.0.0.1:1/img.jpg', // port 1: nothing listens there
           ),

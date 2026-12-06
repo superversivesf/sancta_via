@@ -25,7 +25,7 @@ class Bible {
     final booksValue = json['books'];
 
     if (booksValue == null) {
-      throw FormatException('Bible books is null in JSON');
+      throw const FormatException('Bible books is null in JSON');
     }
 
     // Extract translation info from metadata or top-level

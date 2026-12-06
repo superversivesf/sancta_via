@@ -4,18 +4,21 @@
 /// the current liturgical calendar for the day, as requested.
 ///
 /// Run with: dart run example/current_day_example.dart
+library;
 
 import 'package:flutter/material.dart';
 import 'package:sancta_via_liturgical_calendar_riverpod/sancta_via_liturgical_calendar_riverpod.dart';
 
 void main() {
-  runApp(ProviderScope(child: LiturgicalCalendarApp()));
+  runApp(const ProviderScope(child: LiturgicalCalendarApp()));
 }
 
 class LiturgicalCalendarApp extends StatelessWidget {
+  const LiturgicalCalendarApp({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       title: 'Current Liturgical Day Example',
       home: CurrentDayDemo(),
     );
@@ -24,6 +27,8 @@ class LiturgicalCalendarApp extends StatelessWidget {
 
 /// Main widget demonstrating the currentLiturgicalDayProvider
 class CurrentDayDemo extends ConsumerWidget {
+  const CurrentDayDemo({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // ⭐ MAIN FEATURE: Provider that returns current liturgical calendar for the day
@@ -34,14 +39,14 @@ class CurrentDayDemo extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Current Liturgical Day'),
+        title: const Text('Current Liturgical Day'),
         backgroundColor: liturgicalColor,
         foregroundColor: _getContrastingColor(liturgicalColor),
       ),
       body: currentDay == null
-          ? Center(child: Text('No liturgical data available'))
+          ? const Center(child: Text('No liturgical data available'))
           : SingleChildScrollView(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -66,7 +71,7 @@ class CurrentDayDemo extends ConsumerWidget {
                         ),
                       ),
                       child: Padding(
-                        padding: EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -77,7 +82,7 @@ class CurrentDayDemo extends ConsumerWidget {
                                   color: liturgicalColor,
                                   size: 32,
                                 ),
-                                SizedBox(width: 12),
+                                const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -102,14 +107,14 @@ class CurrentDayDemo extends ConsumerWidget {
                                   ),
                                 ),
                                 if (currentDay.celebration.prioritized)
-                                  Icon(
+                                  const Icon(
                                     Icons.star,
                                     color: Colors.amber,
                                     size: 24,
                                   ),
                               ],
                             ),
-                            SizedBox(height: 16),
+                            const SizedBox(height: 16),
                             _buildInfoRow('Date', liturgicalInfo['date']!),
                             _buildInfoRow('Rank', liturgicalInfo['rank']!),
                             _buildInfoRow('Color', liturgicalInfo['color']!),
@@ -127,14 +132,14 @@ class CurrentDayDemo extends ConsumerWidget {
                     ),
                   ),
 
-                  SizedBox(height: 24),
+                  const SizedBox(height: 24),
 
                   // Additional provider examples
-                  Text(
+                  const Text(
                     'Additional Provider Examples',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  SizedBox(height: 12),
+                  const SizedBox(height: 12),
 
                   _buildProviderExample(
                     'Current Season',
@@ -154,21 +159,21 @@ class CurrentDayDemo extends ConsumerWidget {
                   ),
 
                   // Upcoming feasts example
-                  SizedBox(height: 24),
-                  Text(
+                  const SizedBox(height: 24),
+                  const Text(
                     'Upcoming Feasts (Next 7 Days)',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  SizedBox(height: 12),
+                  const SizedBox(height: 12),
                   _buildUpcomingFeasts(ref),
 
                   // Direct service usage example
-                  SizedBox(height: 24),
-                  Text(
+                  const SizedBox(height: 24),
+                  const Text(
                     'Direct Service Usage (No Provider)',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  SizedBox(height: 12),
+                  const SizedBox(height: 12),
                   _buildDirectServiceExample(),
                 ],
               ),
@@ -178,7 +183,7 @@ class CurrentDayDemo extends ConsumerWidget {
 
   Widget _buildInfoRow(String label, String value) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -186,7 +191,7 @@ class CurrentDayDemo extends ConsumerWidget {
             width: 120,
             child: Text(
               '$label:',
-              style: TextStyle(fontWeight: FontWeight.w500),
+              style: const TextStyle(fontWeight: FontWeight.w500),
             ),
           ),
           Expanded(
@@ -202,7 +207,7 @@ class CurrentDayDemo extends ConsumerWidget {
       child: ListTile(
         title: Text(title),
         subtitle: Text(value),
-        leading: Icon(Icons.code),
+        leading: const Icon(Icons.code),
       ),
     );
   }
@@ -211,7 +216,7 @@ class CurrentDayDemo extends ConsumerWidget {
     final upcomingFeasts = ref.watch(upcomingFeastsProvider(7));
 
     if (upcomingFeasts.isEmpty) {
-      return Card(
+      return const Card(
         child: Padding(
           padding: EdgeInsets.all(16),
           child: Text('No upcoming feasts in the next 7 days'),
@@ -228,7 +233,7 @@ class CurrentDayDemo extends ConsumerWidget {
           child: ListTile(
             title: Text(feast.celebration.name),
             subtitle: Text('${feast.season} • ${feast.celebration.rank}'),
-            trailing: Text('${daysUntil} days'),
+            trailing: Text('$daysUntil days'),
             leading: CircleAvatar(
               backgroundColor: _getLiturgicalColor(feast.celebration.color),
               child: Text(
@@ -259,27 +264,27 @@ class CurrentDayDemo extends ConsumerWidget {
 
     return Card(
       child: Padding(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            const Text(
               'Direct Service Calls:',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             Text('getCurrentDay(): ${currentDay?.celebration.name ?? "null"}'),
             Text(
               'Christmas 2025: ${christmas2025?.celebration.name ?? "not found"}',
             ),
             Text('Easter search results: ${easterSearchResults.length} found'),
-            SizedBox(height: 12),
-            Text(
+            const SizedBox(height: 12),
+            const Text(
               'Code Example:',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
             Container(
-              padding: EdgeInsets.all(8),
+              padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: Colors.grey[100],
                 borderRadius: BorderRadius.circular(4),
@@ -294,7 +299,7 @@ final christmas = LiturgicalCalendarService.getDayForDate(
 final results = LiturgicalCalendarService.searchCelebrations('Easter');
                 '''
                     .trim(),
-                style: TextStyle(fontFamily: 'monospace', fontSize: 12),
+                style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
               ),
             ),
           ],

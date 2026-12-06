@@ -59,7 +59,7 @@ class BookNameNormalizer {
   /// - "II Corinthians" → "2 Corinthians"
   /// - "III John" → "3 John"
   static String toArabicNumerals(String bookName) {
-    String normalized = bookName.trim();
+    final String normalized = bookName.trim();
 
     // Convert Roman numerals to Arabic numerals at the start of book names
     for (final entry in _romanToArabic.entries) {

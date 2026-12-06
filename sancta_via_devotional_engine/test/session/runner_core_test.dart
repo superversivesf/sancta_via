@@ -31,7 +31,7 @@ void main() {
         item: 'communion',
         requiredForCompletion: true,
       ),
-      IntercessionStep(
+      const IntercessionStep(
         id: 'intentions',
         prompt: 'For the intentions of the Holy Father',
       ),
@@ -55,7 +55,10 @@ void main() {
     test('steps is unmodifiable at the consumer surface', () {
       expect(
         () => script.steps.add(
-          IntercessionStep(id: 'late-addition', prompt: 'must not appear'),
+          const IntercessionStep(
+            id: 'late-addition',
+            prompt: 'must not appear',
+          ),
         ),
         throwsUnsupportedError,
         reason: 'steps is backed by an unmodifiable list',
@@ -78,7 +81,7 @@ void main() {
 
       // Mutating the input list after construction must not change steps.
       callerList.add(
-        IntercessionStep(id: 'late-addition', prompt: 'must not appear'),
+        const IntercessionStep(id: 'late-addition', prompt: 'must not appear'),
       );
 
       expect(local.steps.length, equals(1));

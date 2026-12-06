@@ -657,7 +657,7 @@ class _EnrollFlowState extends ConsumerState<_EnrollFlow> {
   Widget _commitmentCard() {
     return const TodaySectionCard(
       title: 'Starting fresh',
-      icon: const Icon(Icons.playlist_add_check),
+      icon: Icon(Icons.playlist_add_check),
       children: <Widget>[
         Padding(
           padding: EdgeInsets.symmetric(vertical: 4),

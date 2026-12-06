@@ -65,7 +65,7 @@
 /// - `nextMajorCelebrationProvider` - Next important celebration
 /// - `liturgicalRemindersProvider` - Upcoming celebration reminders
 ///
-library sancta_via_liturgical_calendar_riverpod;
+library;
 
 // Core liturgical providers
 export 'src/providers/liturgical_providers.dart';

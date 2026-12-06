@@ -29,9 +29,9 @@ class PrayerText {
   PrayerText({
     required this.id,
     required this.text,
-    this.latin,
     required this.source,
     required this.license,
+    this.latin,
   }) {
     final List<String> problems = <String>[];
     if (source.isEmpty) {

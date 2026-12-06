@@ -45,7 +45,7 @@ const List<String> saintsSchemaStatements = <String>[
       '  synonym TEXT NOT NULL\n'
       ')',
   'CREATE INDEX idx_synonyms_synonym ON need_synonyms(synonym)',
-  "CREATE VIRTUAL TABLE saint_fts USING fts4(\n"
+  'CREATE VIRTUAL TABLE saint_fts USING fts4(\n'
       '  slug, name, patronages, bio, prayer,\n'
       "  tokenize = 'unicode61'\n"
       ')',

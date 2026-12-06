@@ -564,7 +564,7 @@ List<String> _validateRecord(
 
     if (!_isValidFeastDay(saint.feastDay)) {
       add(
-        "feastDay ${saint.feastDay} is neither a valid MM-DD date nor "
+        'feastDay ${saint.feastDay} is neither a valid MM-DD date nor '
         "'unknown'",
       );
     }

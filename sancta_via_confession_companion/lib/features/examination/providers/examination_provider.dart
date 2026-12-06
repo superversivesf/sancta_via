@@ -3,7 +3,6 @@ import '../models/examination_model.dart';
 import '../models/examination_session_model.dart';
 import '../models/confession_item_model.dart';
 import '../models/examination_response_status.dart';
-import '../repositories/examination_repository.dart';
 import 'examination_session_provider.dart';
 import '../../../providers/confession_app_settings_provider.dart';
 import '../../../utils/logger.dart';

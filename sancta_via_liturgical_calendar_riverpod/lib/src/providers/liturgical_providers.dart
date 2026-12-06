@@ -28,7 +28,7 @@ final currentLiturgicalDayProvider = Provider<LiturgicalDayData?>((ref) {
   return dateAsync.when(
     data: (date) => LiturgicalCalendarService.getDayForDate(date),
     loading: () => LiturgicalCalendarService.getCurrentDay(),
-    error: (_, __) => LiturgicalCalendarService.getCurrentDay(),
+    error: (_, _) => LiturgicalCalendarService.getCurrentDay(),
   );
 });
 

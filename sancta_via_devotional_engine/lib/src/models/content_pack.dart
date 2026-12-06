@@ -149,13 +149,13 @@ class ContentPack {
   /// [ContentPack.fromJson]'s accumulated [ContentValidationException]
   /// instead.
   ContentPack({
-    ScheduleSpec? schedule,
-    List<ScheduleSpec>? schedules,
     required this.id,
     required this.title,
     required this.family,
-    this.description,
     required this.session,
+    ScheduleSpec? schedule,
+    List<ScheduleSpec>? schedules,
+    this.description,
     Map<String, PrayerText> content = const <String, PrayerText>{},
     Map<String, dynamic> reminders = const <String, dynamic>{},
     List<Map<String, dynamic>> variants = const <Map<String, dynamic>>[],
@@ -1185,8 +1185,8 @@ Map<String, dynamic> _scheduleSpecToJson(ScheduleSpec spec) {
         'type': 'fixedDate',
         'month': month,
         'day': day,
-        if (untilMonth != null) 'untilMonth': untilMonth,
-        if (untilDay != null) 'untilDay': untilDay,
+        'untilMonth': ?untilMonth,
+        'untilDay': ?untilDay,
       },
     EasterOffsetSpec(:final int startOffset, :final int lengthDays) =>
       <String, dynamic>{
@@ -1216,7 +1216,7 @@ Map<String, dynamic> _scheduleSpecToJson(ScheduleSpec spec) {
         'type': 'timeOfDay',
         'hour': hour,
         'minute': minute,
-        if (baseLabel != null) 'baseLabel': baseLabel,
+        'baseLabel': ?baseLabel,
         if (variants.isNotEmpty)
           'variants': <Map<String, dynamic>>[
             for (final SeasonVariant variant in variants)
@@ -1285,7 +1285,7 @@ Map<String, dynamic> _stepToJson(SessionStep step) {
       <String, dynamic>{
         'type': 'prayer',
         'id': id,
-        if (title != null) 'title': title,
+        'title': ?title,
         'contentRef': text.id,
       },
     VerseStep(
@@ -1298,7 +1298,7 @@ Map<String, dynamic> _stepToJson(SessionStep step) {
       <String, dynamic>{
         'type': 'verse',
         'id': id,
-        if (title != null) 'title': title,
+        'title': ?title,
         'versicle': versicle,
         'response': response,
         if (closing != null) 'closingRef': closing.id,
@@ -1312,7 +1312,7 @@ Map<String, dynamic> _stepToJson(SessionStep step) {
       <String, dynamic>{
         'type': 'reflection',
         'id': id,
-        if (title != null) 'title': title,
+        'title': ?title,
         if (text != null) 'textRef': text.id,
         'durationSeconds': duration.inSeconds,
       },
@@ -1325,7 +1325,7 @@ Map<String, dynamic> _stepToJson(SessionStep step) {
       <String, dynamic>{
         'type': 'checkpoint',
         'id': id,
-        if (title != null) 'title': title,
+        'title': ?title,
         'item': item,
         'requiredForCompletion': requiredForCompletion,
       },
@@ -1337,7 +1337,7 @@ Map<String, dynamic> _stepToJson(SessionStep step) {
       <String, dynamic>{
         'type': 'intercession',
         'id': id,
-        if (title != null) 'title': title,
+        'title': ?title,
         'prompt': prompt,
       },
     BeadGroupStep(
@@ -1351,9 +1351,9 @@ Map<String, dynamic> _stepToJson(SessionStep step) {
       <String, dynamic>{
         'type': 'beadGroup',
         'id': id,
-        if (title != null) 'title': title,
-        if (mysteryTitle != null) 'mysteryTitle': mysteryTitle,
-        if (mysteryFruit != null) 'mysteryFruit': mysteryFruit,
+        'title': ?title,
+        'mysteryTitle': ?mysteryTitle,
+        'mysteryFruit': ?mysteryFruit,
         'hailMaryCount': hailMaryCount,
         'includeFatimaPrayer': includeFatimaPrayer,
       },
@@ -1366,7 +1366,7 @@ Map<String, dynamic> _stepToJson(SessionStep step) {
       <String, dynamic>{
         'type': 'repetition',
         'id': id,
-        if (title != null) 'title': title,
+        'title': ?title,
         'contentRef': text.id,
         'count': count,
       },
@@ -1380,7 +1380,7 @@ Map<String, dynamic> _stepToJson(SessionStep step) {
       <String, dynamic>{
         'type': 'litany',
         'id': id,
-        if (title != null) 'title': title,
+        'title': ?title,
         'invocations': List<String>.of(invocations),
         'response': response,
         'groupedResponse': groupedResponse,

@@ -24,6 +24,7 @@
 ///   the pinned list exactly (missing, extra, and absent-chapter variants all
 ///   flagged); the contiguous 1..N rule does not apply there. Text-content
 ///   rules (empty text, backslash marker leak) still apply to every verse.
+library;
 
 /// Validates the structure and content of one or more rebuilt Bible
 /// translations against a parsed `expected_structure.json` manifest.

@@ -187,7 +187,7 @@ void main() {
     test('toManifestArticles emits exactly the pinned keys and values', () {
       final List<Map<String, dynamic>> rows = toManifestArticles(
         articles: <ScrapeResult>[
-          ScrapeResult(
+          const ScrapeResult(
             slug: 'boebl',
             ceCode: '01026b',
             url: 'https://www.newadvent.org/cathen/01026b.htm',

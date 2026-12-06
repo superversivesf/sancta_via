@@ -2,7 +2,7 @@
 // plan Task 1): the pinned source-class registry.
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../lib/src/utils/history_source.dart';
+import 'package:saint_data/src/utils/history_source.dart';
 
 void main() {
   group('sourceClasses registry', () {

@@ -11,7 +11,7 @@
 /// - Support for verse ranges
 /// - Standardized book name mapping
 /// - Memory-efficient caching
-library bible_data;
+library;
 
 export 'src/models/bible_translation.dart';
 export 'src/models/bible_book.dart';

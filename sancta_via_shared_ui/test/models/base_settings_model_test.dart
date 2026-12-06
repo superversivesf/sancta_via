@@ -65,7 +65,7 @@ void main() {
     });
 
     test('fromJson handles missing fields with defaults', () {
-      final model = BaseSettingsModel.fromJson({});
+      final model = BaseSettingsModel.fromJson(const {});
       expect(model.fontSize, equals(18.0));
       expect(model.textScalingMode, equals(TextScalingMode.normal));
       expect(model.defaultLanguage, equals(AppLanguage.english));
@@ -74,27 +74,29 @@ void main() {
 
     test('fromJson clamps fontSize to valid range', () {
       expect(
-        BaseSettingsModel.fromJson({'fontSize': 5}).fontSize,
+        BaseSettingsModel.fromJson(const {'fontSize': 5}).fontSize,
         equals(12.0),
       );
       expect(
-        BaseSettingsModel.fromJson({'fontSize': 100}).fontSize,
+        BaseSettingsModel.fromJson(const {'fontSize': 100}).fontSize,
         equals(32.0),
       );
     });
 
     test('fromJson handles invalid textScalingMode gracefully', () {
-      final model = BaseSettingsModel.fromJson({'textScalingMode': 999});
+      final model = BaseSettingsModel.fromJson(const {'textScalingMode': 999});
       expect(model.textScalingMode, equals(TextScalingMode.normal));
     });
 
     test('fromJson handles invalid language code gracefully', () {
-      final model = BaseSettingsModel.fromJson({'defaultLanguage': 'invalid'});
+      final model = BaseSettingsModel.fromJson(const {
+        'defaultLanguage': 'invalid',
+      });
       expect(model.defaultLanguage, equals(AppLanguage.english));
     });
 
     test('toJson produces correct output', () {
-      final model = BaseSettingsModel(
+      final model = const BaseSettingsModel(
         fontSize: 22.0,
         textScalingMode: TextScalingMode.large,
         defaultLanguage: AppLanguage.spanish,
@@ -114,7 +116,7 @@ void main() {
     });
 
     test('copyWith preserves unchanged fields', () {
-      final original = BaseSettingsModel(
+      final original = const BaseSettingsModel(
         fontSize: 20.0,
         textScalingMode: TextScalingMode.large,
         defaultLanguage: AppLanguage.latin,
@@ -146,7 +148,7 @@ void main() {
     });
 
     test('effectiveTextScaleFactor combines scaling mode and font size', () {
-      final model = BaseSettingsModel(
+      final model = const BaseSettingsModel(
         fontSize: 18.0,
         textScalingMode: TextScalingMode.normal,
       );
@@ -154,7 +156,7 @@ void main() {
     });
 
     test('effectiveTextScaleFactor scales larger font correctly', () {
-      final model = BaseSettingsModel(
+      final model = const BaseSettingsModel(
         fontSize: 24.0,
         textScalingMode: TextScalingMode.large,
       );
@@ -164,34 +166,46 @@ void main() {
 
     test('fontSizeLabel returns correct labels', () {
       expect(
-        BaseSettingsModel(fontSize: 10.0).fontSizeLabel,
+        const BaseSettingsModel(fontSize: 10.0).fontSizeLabel,
         equals('Smallest'),
       );
       expect(
-        BaseSettingsModel(fontSize: 13.0).fontSizeLabel,
+        const BaseSettingsModel(fontSize: 13.0).fontSizeLabel,
         equals('Smaller'),
       );
-      expect(BaseSettingsModel(fontSize: 15.0).fontSizeLabel, equals('Small'));
-      expect(BaseSettingsModel(fontSize: 18.0).fontSizeLabel, equals('Normal'));
-      expect(BaseSettingsModel(fontSize: 20.0).fontSizeLabel, equals('Large'));
-      expect(BaseSettingsModel(fontSize: 22.0).fontSizeLabel, equals('Larger'));
       expect(
-        BaseSettingsModel(fontSize: 28.0).fontSizeLabel,
+        const BaseSettingsModel(fontSize: 15.0).fontSizeLabel,
+        equals('Small'),
+      );
+      expect(
+        const BaseSettingsModel(fontSize: 18.0).fontSizeLabel,
+        equals('Normal'),
+      );
+      expect(
+        const BaseSettingsModel(fontSize: 20.0).fontSizeLabel,
+        equals('Large'),
+      );
+      expect(
+        const BaseSettingsModel(fontSize: 22.0).fontSizeLabel,
+        equals('Larger'),
+      );
+      expect(
+        const BaseSettingsModel(fontSize: 28.0).fontSizeLabel,
         equals('Largest'),
       );
     });
 
     test('equality works correctly', () {
-      final a = BaseSettingsModel(fontSize: 20.0);
-      final b = BaseSettingsModel(fontSize: 20.0);
-      final c = BaseSettingsModel(fontSize: 22.0);
+      final a = const BaseSettingsModel(fontSize: 20.0);
+      final b = const BaseSettingsModel(fontSize: 20.0);
+      final c = const BaseSettingsModel(fontSize: 22.0);
       expect(a, equals(b));
       expect(a, isNot(equals(c)));
     });
 
     test('hashCode is consistent with equality', () {
-      final a = BaseSettingsModel(fontSize: 20.0);
-      final b = BaseSettingsModel(fontSize: 20.0);
+      final a = const BaseSettingsModel(fontSize: 20.0);
+      final b = const BaseSettingsModel(fontSize: 20.0);
       expect(a.hashCode, equals(b.hashCode));
     });
 

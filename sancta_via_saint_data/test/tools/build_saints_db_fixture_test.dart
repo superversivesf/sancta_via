@@ -169,7 +169,7 @@ void main() {
         );
         expect(version.single['user_version'], 2);
         final List<Map<String, Object?>> saints = await db.rawQuery(
-          "SELECT slug, history, history_source FROM saints "
+          'SELECT slug, history, history_source FROM saints '
           'ORDER BY slug',
         );
         final Map<String, Map<String, Object?>> bySlug =

@@ -178,8 +178,7 @@ class SearchStateLoading extends SearchState {
 }
 
 class SearchStateSuccess extends SearchState {
-  const SearchStateSuccess(String query, List<SearchResult> results)
-    : super(query, results);
+  const SearchStateSuccess(String super.query, super.results);
 }
 
 class SearchStateError extends SearchState {

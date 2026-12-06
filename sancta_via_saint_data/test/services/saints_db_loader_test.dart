@@ -15,7 +15,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 /// Reads the committed asset bytes; used as the injected asset loader so
 /// the stamp/refresh tests run without the Flutter asset channel.
-final SaintsAssetBytesLoader _loadCommittedAsset = (String assetPath) =>
+Future<Uint8List> _loadCommittedAsset(String assetPath) =>
     File('${Directory.current.path}/assets/saints.db').readAsBytes();
 
 void main() {

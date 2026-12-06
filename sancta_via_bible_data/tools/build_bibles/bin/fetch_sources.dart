@@ -280,7 +280,7 @@ Future<_FetchResult> _processSource({
   // over the committed join list.
   // Plain source: single logical request; retried on transient transport
   // errors (connection closed/reset/timeouts) before the failure is final.
-  Future<List<int>> _fetchSnapshotBytes() {
+  Future<List<int>> fetchSnapshotBytes() {
     if (joinListName.isNotEmpty) {
       return _downloadJoined(
         id: id,
@@ -316,7 +316,7 @@ Future<_FetchResult> _processSource({
   }
 
   // Download path: first fetch, missing file, or forced --update.
-  final List<int> bytes = await _fetchSnapshotBytes();
+  final List<int> bytes = await fetchSnapshotBytes();
   assetsDir.createSync(recursive: true);
   dest.writeAsBytesSync(bytes);
   final String sha256Hex = _sha256OfBytes(bytes);
@@ -940,7 +940,7 @@ Map<String, (String, int)> _loadBookNamesForScrape(String bookNamesPath) {
   }
   final Object? decoded = jsonDecode(file.readAsStringSync());
   if (decoded is! Map<String, dynamic>) {
-    throw FetchException('book_names.json must be a JSON object');
+    throw const FetchException('book_names.json must be a JSON object');
   }
   final Map<String, (String, int)> result = <String, (String, int)>{};
   decoded.forEach((String key, Object? value) {
@@ -972,7 +972,7 @@ Map<int, String> _parseDrboBookNames(String homepageHtml, String debugLabel) {
     final int bk = int.parse(match.group(1)!);
     final String inner = match.group(2)!;
     final String name = _stripHtmlTags(
-      _drboAsteriskGlyph.allMatches(inner).length == 0
+      _drboAsteriskGlyph.allMatches(inner).isEmpty
           ? inner
           : inner.replaceAll(_drboAsteriskGlyph, ''),
     ).trim();
@@ -1026,7 +1026,7 @@ Map<int, String> _parseDrboBookNames(String homepageHtml, String debugLabel) {
       ? cpdv['chapters']
       : null;
   if (chapters is! Map<String, dynamic>) {
-    throw FetchException(
+    throw const FetchException(
       'expected_structure.json has no translations.cpdv.chapters table',
     );
   }

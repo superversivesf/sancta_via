@@ -95,7 +95,7 @@ class PackValidator {
   ///    content key.
   static List<String> problems(ContentPack pack, int fixtureYear) {
     final List<String> problems = <String>[];
-    final ScheduleContext context = ScheduleContext();
+    final ScheduleContext context = const ScheduleContext();
     for (final ScheduleSpec schedule in pack.schedules) {
       bool anyDue = false;
       for (int month = 1; month <= 12 && !anyDue; month++) {

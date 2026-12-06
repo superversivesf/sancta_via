@@ -7,7 +7,7 @@ void main() {
 }
 
 class LiturgicalCalendarApp extends ConsumerWidget {
-  const LiturgicalCalendarApp({Key? key}) : super(key: key);
+  const LiturgicalCalendarApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -23,7 +23,7 @@ class LiturgicalCalendarApp extends ConsumerWidget {
 }
 
 class LiturgicalHomePage extends ConsumerWidget {
-  const LiturgicalHomePage({Key? key}) : super(key: key);
+  const LiturgicalHomePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -65,7 +65,7 @@ class LiturgicalHomePage extends ConsumerWidget {
 
 /// Widget showing current liturgical day information
 class CurrentDayCard extends ConsumerWidget {
-  const CurrentDayCard({Key? key}) : super(key: key);
+  const CurrentDayCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -151,7 +151,7 @@ class CurrentDayCard extends ConsumerWidget {
 
 /// Widget showing upcoming celebrations
 class UpcomingCelebrationsCard extends ConsumerWidget {
-  const UpcomingCelebrationsCard({Key? key}) : super(key: key);
+  const UpcomingCelebrationsCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -228,7 +228,7 @@ class UpcomingCelebrationsCard extends ConsumerWidget {
 
 /// Widget showing this week's liturgical days
 class ThisWeekCard extends ConsumerWidget {
-  const ThisWeekCard({Key? key}) : super(key: key);
+  const ThisWeekCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -314,7 +314,7 @@ class ThisWeekCard extends ConsumerWidget {
 
 /// Widget for searching celebrations
 class SearchCard extends ConsumerStatefulWidget {
-  const SearchCard({Key? key}) : super(key: key);
+  const SearchCard({super.key});
 
   @override
   ConsumerState<SearchCard> createState() => _SearchCardState();
@@ -405,7 +405,7 @@ class _SearchCardState extends ConsumerState<SearchCard> {
 
 /// Widget showing liturgical analytics
 class AnalyticsCard extends ConsumerWidget {
-  const AnalyticsCard({Key? key}) : super(key: key);
+  const AnalyticsCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -539,7 +539,7 @@ class AnalyticsCard extends ConsumerWidget {
 
 /// Floating action button showing liturgical notifications
 class NotificationFab extends ConsumerWidget {
-  const NotificationFab({Key? key}) : super(key: key);
+  const NotificationFab({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -3,7 +3,7 @@
 /// This package provides the saint models, feast-day keys, search
 /// normalization, and the shared [SaintLogger]; the database store and
 /// search APIs grow in later tasks.
-library saint_data;
+library;
 
 export 'src/db/saints_schema.dart';
 export 'src/models/saint.dart';

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Privacy Policy screen component for Sancta Via apps
@@ -9,8 +8,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
   final DateTime? lastUpdated;
 
   const PrivacyPolicyScreen({
-    super.key,
     required this.appName,
+    super.key,
     this.supportEmail = 'support@superversive.net',
     this.lastUpdated,
   });
@@ -41,7 +40,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
             Text(
               'Last updated: ${_formatDate(lastUpdatedDate)}',
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurface.withOpacity(0.7),
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
               ),
             ),
             const SizedBox(height: 24),
@@ -149,7 +148,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
 class PrivacyPolicyDialog extends StatelessWidget {
   final String appName;
 
-  const PrivacyPolicyDialog({super.key, required this.appName});
+  const PrivacyPolicyDialog({required this.appName, super.key});
 
   @override
   Widget build(BuildContext context) {

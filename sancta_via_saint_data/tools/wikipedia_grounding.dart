@@ -242,7 +242,7 @@ Future<ScrapeOutcome> runScrape({
   List<String> onlySlugs = const <String>[],
   Map<String, String> titleOverrides = const <String, String>{},
 }) async {
-  final String outDir = '${packageRootForTest}/${groundingDirFor('wikipedia')}';
+  final String outDir = '$packageRootForTest/${groundingDirFor('wikipedia')}';
   Directory(outDir).createSync(recursive: true);
   final File manifestFile = File('$outDir/manifest.json');
   final Map<String, dynamic> manifest = manifestFile.existsSync()
