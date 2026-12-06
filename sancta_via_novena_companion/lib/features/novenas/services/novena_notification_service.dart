@@ -1,12 +1,15 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+
 import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:meta/meta.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz;
-import '../models/novena.dart';
+import 'package:timezone/timezone.dart' as tz;
+
 import '../../../utils/logger.dart';
+import '../models/novena.dart';
 
 /// Navigation callback type for handling notification taps
 typedef NotificationNavigationCallback = void Function(String payload);
@@ -19,11 +22,20 @@ typedef CompletionCheckCallback = bool Function(int day);
 class NovenaNotificationService {
   static final NovenaNotificationService _instance =
       NovenaNotificationService._internal();
-  factory NovenaNotificationService() => _instance;
-  NovenaNotificationService._internal();
 
-  final FlutterLocalNotificationsPlugin _plugin =
-      FlutterLocalNotificationsPlugin();
+  factory NovenaNotificationService({
+    FlutterLocalNotificationsPlugin? notifications,
+  }) {
+    if (notifications != null) {
+      return NovenaNotificationService._internal(plugin: notifications);
+    }
+    return _instance;
+  }
+
+  NovenaNotificationService._internal({FlutterLocalNotificationsPlugin? plugin})
+    : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+
+  final FlutterLocalNotificationsPlugin _plugin;
 
   bool _isInitialized = false;
   bool _hasPermission = false;
@@ -52,6 +64,12 @@ class NovenaNotificationService {
   /// Set completion check callback to verify if days are complete
   void setCompletionCheckCallback(CompletionCheckCallback callback) {
     _completionCheckCallback = callback;
+  }
+
+  @visibleForTesting
+  void setReadyForTest() {
+    _isInitialized = true;
+    _hasPermission = true;
   }
 
   /// Initialize the notification service
@@ -515,7 +533,7 @@ class NovenaNotificationService {
   ) async {
     try {
       final dayDate = activeNovena.startDate.add(Duration(days: day - 1));
-      final reminderTime = DateTime(
+      var reminderTime = DateTime(
         dayDate.year,
         dayDate.month,
         dayDate.day,
@@ -523,11 +541,23 @@ class NovenaNotificationService {
         activeNovena.reminderTime.minute,
       );
 
-      // Skip if the time is in the past
+      // If the scheduled time is in the past, advance to the next future
+      // occurrence rather than silently dropping the notification entirely.
+      // This keeps daily prayer reminders resilient to short device-offline
+      // gaps or an initial past-due reminderTime on first schedule.
       if (reminderTime.isBefore(DateTime.now())) {
-        return DayScheduleResult.skipped(
-          'Day $day reminder time is in the past',
-        );
+        var nextOccurrence = reminderTime;
+        var attempts = 0;
+        while (nextOccurrence.isBefore(DateTime.now()) && attempts < 30) {
+          nextOccurrence = nextOccurrence.add(const Duration(days: 1));
+          attempts++;
+        }
+        if (nextOccurrence.isBefore(DateTime.now())) {
+          return DayScheduleResult.skipped(
+            'Day $day reminder time is in the past',
+          );
+        }
+        reminderTime = nextOccurrence;
       }
 
       int scheduledCount = 0;
@@ -788,6 +818,9 @@ class NovenaNotificationService {
       );
     }
   }
+
+  /// Alias for [cancelAllNovenaNotifications] (stable test API).
+  Future<void> cancelAll() => cancelAllNovenaNotifications();
 
   /// Handle notification tap
   void _onNotificationTapped(NotificationResponse response) {

@@ -1,10 +1,65 @@
 import '../models/novena.dart';
-import '../../../utils/logger.dart';
 import '../../../services/database/novena_database_service.dart';
+import '../../../utils/logger.dart';
 
 /// Repository for accessing novena data from SQLite database
 class NovenaRepository {
-  final NovenaDatabaseService _databaseService = NovenaDatabaseService();
+  static final NovenaRepository _instance = NovenaRepository._internal();
+  static NovenaRepository get instance => _instance;
+
+  final NovenaDatabaseService _databaseService;
+
+  List<NovenaMetadata>? _cachedNovenas;
+
+  NovenaRepository({NovenaDatabaseService? database})
+    : _databaseService = database ?? NovenaDatabaseService();
+
+  NovenaRepository._internal({NovenaDatabaseService? database})
+    : _databaseService = database ?? NovenaDatabaseService();
+
+  /// Get all novenas (metadata) with caching and safe empty fallback.
+  ///
+  /// Returns empty list on first launch before any schedule or on error,
+  /// never throws.
+  Future<List<NovenaMetadata>> getNovenas() async {
+    if (_cachedNovenas != null) {
+      return _cachedNovenas!;
+    }
+    try {
+      final metadata = await loadNovenaMetadata();
+      _cachedNovenas = metadata;
+      return metadata;
+    } catch (e, stackTrace) {
+      AppLogger.error('Failed to get novenas', e, stackTrace, 'NOVENA_REPO');
+      return [];
+    }
+  }
+
+  /// Get a novena by id, returning null for missing id without throw.
+  Future<Novena?> getNovenaById(String novenaId) async {
+    try {
+      final data = await _databaseService.getNovenaById(novenaId);
+      if (data == null) {
+        AppLogger.warning('Novena not found: $novenaId', 'NOVENA_REPO');
+        return null;
+      }
+      return Novena.fromJson(data);
+    } catch (e, stackTrace) {
+      AppLogger.error(
+        'Failed to get novena "$novenaId"',
+        e,
+        stackTrace,
+        'NOVENA_REPO',
+      );
+      return null;
+    }
+  }
+
+  /// Clear cached novenas (useful for testing or data refresh).
+  void clearCache() {
+    _cachedNovenas = null;
+    AppLogger.debug('Cleared novena cache', 'NOVENA_REPO');
+  }
 
   /// Load novena metadata from database
   Future<List<NovenaMetadata>> loadNovenaMetadata() async {
