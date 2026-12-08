@@ -965,6 +965,142 @@ void main() {
       expect(progressed.lastFulfilled, DateTime(2026, 12, 5));
       expect(await _snapshot(database, 'five_first_saturdays'), isNull);
     });
+
+    test('a pre-upgrade snapshot without a completion id is finalized without '
+        're-writing a landed completion', () async {
+      final ContentPack saturdays = _assetPack('five_first_saturdays');
+      final _FakeProgramRepository repository = _FakeProgramRepository(
+        packs: <ContentPack>[saturdays],
+      );
+      final DevotionalsDatabase database = _inMemoryDatabase();
+
+      SessionState walked = SessionRunner.forState(saturdays.session);
+      while (!walked.isComplete) {
+        final SessionStep step = saturdays.session.steps[walked.stepIndex];
+        if (step is BeadGroupStep) {
+          walked = SessionRunner.record(walked, step.hailMaryCount);
+        }
+        walked = SessionRunner.completeCurrent(
+          walked,
+          script: saturdays.session,
+        );
+      }
+      // The OLD (pre-upgrade) version wrote the completion and died
+      // before clearing the snapshot. Old writes carry
+      // lastCompletionId == null, so a resumed retry can never recognize
+      // them through an id — the upgrade path must not retry at all.
+      final ProgressState alreadyWritten = ProgressState(
+        packId: 'five_first_saturdays',
+        fulfilledOrdinals: 1,
+        lastFulfilled: DateTime(2026, 12, 5),
+        completedItemsByDay: const <String, String>{
+          'communion:2026-12-05': 'done',
+        },
+        badges: <BadgeRecord>[
+          BadgeRecord(title: saturdays.title, date: DateTime(2026, 12, 5)),
+        ],
+      );
+      repository.progress['five_first_saturdays'] = alreadyWritten;
+      await database.setMeta(
+        'active_session_five_first_saturdays',
+        jsonEncode(<String, dynamic>{
+          'packId': 'five_first_saturdays',
+          'day': '2026-12-05',
+          'dayIndex': null,
+          'variant': <String, dynamic>{},
+          'session': walked.toJson(),
+          'checkpoints': <String, bool>{'communion': true},
+          'checkpointDates': <String, String>{'communion': '2026-12-05'},
+          'reflectionEndsAt': null,
+          'tokens': <String, String>{},
+        }),
+      );
+
+      final SessionPlayerController controller = SessionPlayerController(
+        repository: repository,
+        database: database,
+        clock: () => DateTime(2026, 12, 5, 20),
+        resumePackId: 'five_first_saturdays',
+      );
+      await controller.ready;
+
+      expect(controller.state.status, SessionPlayerStatus.finalized);
+      expect(
+        await _snapshot(database, 'five_first_saturdays'),
+        isNull,
+        reason: 'the legacy snapshot is cleared on resume',
+      );
+      expect(
+        repository.saves,
+        isEmpty,
+        reason: 'a landed pre-upgrade completion must never be written again',
+      );
+      final ProgressState progressed =
+          await repository.progressFor('five_first_saturdays') as ProgressState;
+      expect(
+        progressed.fulfilledOrdinals,
+        1,
+        reason: 'no second ordinal may be appended over the legacy write',
+      );
+    });
+
+    test('a pre-upgrade snapshot whose write never landed is finalized without '
+        'inventing the completion back', () async {
+      final ContentPack saturdays = _assetPack('five_first_saturdays');
+      final _FakeProgramRepository repository = _FakeProgramRepository(
+        packs: <ContentPack>[saturdays],
+      );
+      final DevotionalsDatabase database = _inMemoryDatabase();
+
+      SessionState walked = SessionRunner.forState(saturdays.session);
+      while (!walked.isComplete) {
+        final SessionStep step = saturdays.session.steps[walked.stepIndex];
+        if (step is BeadGroupStep) {
+          walked = SessionRunner.record(walked, step.hailMaryCount);
+        }
+        walked = SessionRunner.completeCurrent(
+          walked,
+          script: saturdays.session,
+        );
+      }
+      // The old version died BETWEEN the finished snapshot and its write:
+      // no progress on disk at all. The old at-most-once contract loses
+      // this completion deliberately — double-counting is the worse harm.
+      await database.setMeta(
+        'active_session_five_first_saturdays',
+        jsonEncode(<String, dynamic>{
+          'packId': 'five_first_saturdays',
+          'day': '2026-12-05',
+          'dayIndex': null,
+          'variant': <String, dynamic>{},
+          'session': walked.toJson(),
+          'checkpoints': <String, bool>{'communion': true},
+          'checkpointDates': <String, String>{'communion': '2026-12-05'},
+          'reflectionEndsAt': null,
+          'tokens': <String, String>{},
+        }),
+      );
+
+      final SessionPlayerController controller = SessionPlayerController(
+        repository: repository,
+        database: database,
+        clock: () => DateTime(2026, 12, 5, 20),
+        resumePackId: 'five_first_saturdays',
+      );
+      await controller.ready;
+
+      expect(controller.state.status, SessionPlayerStatus.finalized);
+      expect(
+        repository.saves,
+        isEmpty,
+        reason: 'the legacy path must not write the lost completion back',
+      );
+      expect(
+        await _snapshot(database, 'five_first_saturdays'),
+        isNull,
+        reason: 'the legacy snapshot is cleared on resume',
+      );
+    });
   });
 
   group('SessionPlayerController.tickReflection', () {

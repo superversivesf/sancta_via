@@ -90,19 +90,37 @@
 // the PERSISTED tokens/variant (same day, same text) so the substitution gate
 // re-runs and resumed text is byte-identical to the start snapshot.
 //
-// **Completion is at-most-once.** The snapshot is a cache of the walk, not
-// the source of truth (the written `ProgressState` is), so snapshot
-// write/clear failures are logged and swallowed rather than failing the
-// prayer session. The finalize order is: persist the finished snapshot, then
-// write the completion, then clear the snapshot. If the app dies inside that
-// last window, a complete, gate-satisfied snapshot survives beside its
-// written completion; resuming such a snapshot publishes it as FINALIZED and
-// clears it WITHOUT calling the completion writer — a later checkpoint
-// toggle can then never append a second ordinal/badge. The deliberate
-// trade-off is at-most-once: a crash between the finished snapshot and the
-// completion write (the narrower window) resumes as finalized and does not
-// re-write the completion; double-counting a finished devotion is the worse
-// harm, and the day can be reopened from the Today surface.
+// ## Completion contract and resume safety
+//
+// The finalize order is: persist the finished snapshot, then write the
+// completion, then clear the snapshot. Three recovery paths guard the
+// windows between those steps:
+//
+// * **New-version snapshots carry a completion id** (a fresh id at session
+//   start, persisted with every snapshot write). Resuming such a snapshot
+//   that already walks complete routes its finalization through the
+//   IDEMPOTENT id again (`ProgressService.persistCompletion`): a write the
+//   crash already landed is a logged no-op, a write it never landed happens
+//   now, and a storage failure publishes the error state with the retry
+//   control enabled — the snapshot survives beside its id in both cases.
+// * **Pre-upgrade snapshots carry no id** (the older version never
+//   persisted one). Their old-version writes carry
+//   `lastCompletionId == null`, so NO synthetic id could ever match them:
+//   a retry after such a resume could double-count a landed completion.
+//   The upgrade path therefore honors the old at-most-once contract
+//   instead: an id-less snapshot that resumes complete is published
+//   FINALIZED and cleared WITHOUT calling the writer. A completion the old
+//   version never landed is deliberately lost there (the day can be
+//   re-prayed; a fabricated second ordinal is the worse harm). An id-less
+//   snapshot that resumes INCOMPLETE walks normally and writes once when
+//   its walk finishes.
+// * **Runtime write failures** keep the complete snapshot and publish
+//   [SessionPlayerStatus.error]; the retry control (disabled while a write
+//   is in flight) re-runs `_finalize` through the same id. Completion
+//   writes are serialized per pack inside `ProgressService`, so two rapid
+//   retries can never interleave the check-then-write pair. The snapshot,
+//   as a cache of the walk, is always the loser: its write/clear failures
+//   are logged and swallowed rather than failing the prayer session.
 //
 // ## Dates
 //
@@ -323,8 +341,12 @@ class _ActiveSession {
   final DateTime day;
   final int? dayIndex;
 
-  /// The idempotency key for this session's completion write.
-  final String completionId;
+  /// The idempotency key for this session's completion write. Null for a
+  /// snapshot resumed from a PRE-UPGRADE persisted state: the writer must
+  /// then never be called for an already-complete walk (the synthetic id
+  /// it would need was never persisted). A legacy snapshot that resumes
+  /// INCOMPLETE writes naturally when its walk finishes.
+  final String? completionId;
 
   final Map<String, dynamic> variant;
   final Map<String, String> tokens;
@@ -385,7 +407,9 @@ class _SavedSession {
 
   final DateTime day;
   final int? dayIndex;
-  final String completionId;
+
+  /// The persisted completion id, or null for a pre-upgrade snapshot.
+  final String? completionId;
   final Map<String, dynamic> variant;
   final SessionState session;
   final Map<String, bool> checkpoints;
@@ -407,9 +431,10 @@ class _SavedSession {
     final Object? variantJson = json['variant'];
     final Object? reflection = json['reflectionEndsAt'];
     final String day = json['day'] as String;
-    final String completionId =
-        json['completionId'] as String? ??
-        'legacy:${json['packId'] ?? 'unknown'}:$day';
+    // Null means a PRE-UPGRADE snapshot: the old version persisted no
+    // completion id, so a resumed retry can never recognize its writes
+    // (they carry lastCompletionId == null) and must not attempt one.
+    final String? completionId = json['completionId'] as String?;
     return _SavedSession(
       day: DateTime.parse(day),
       dayIndex: json['dayIndex'] as int?,
@@ -572,6 +597,25 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
               pack,
               resumed.checkpoints,
             ).isEmpty) {
+          if (saved.completionId == null) {
+            // PRE-UPGRADE snapshot: the old version persisted no completion
+            // id, so the idempotency check can never recognize its writes
+            // (they carry lastCompletionId == null). Retrying here would
+            // double-count a landed completion. Honor the old at-most-once
+            // contract instead: publish FINALIZED and clear the snapshot
+            // WITHOUT calling the writer — a write the old version never
+            // landed is acknowledged lost (the day can be re-prayed; a
+            // fabricated second ordinal is the worse harm).
+            _publish(SessionPlayerStatus.finalized);
+            _active = null;
+            await _clearActive(pack.id);
+            AppLogger.info(
+              'Resumed the completed PRE-UPGRADE session of "${pack.id}" — '
+                  'finalized without re-writing progress',
+              'SESSION',
+            );
+            return;
+          }
           // A complete snapshot is not proof that its progress write landed
           // (the app may have died before or during it). Retry through the
           // idempotent completion id: a landed write is a no-op, a missing
@@ -758,9 +802,11 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
   /// `startSession` that lands while the completion write is in flight
   /// invalidates this call's publish (the walk it finalizes is the one it
   /// captured) — narrowing the interleave window to the write itself.
-  /// Completion is at-most-once: [persistCompletion] treats the active
-  /// session's completion id as an idempotency key, so a retry after a crash
-  /// cannot append a second ordinal or badge.
+  /// The write is idempotent where an id exists: [persistCompletion] treats
+  /// the active session's completion id as an idempotency key, so a retry
+  /// after a crash cannot append a second ordinal or badge. Snapshots
+  /// resumed from a PRE-UPGRADE state carry no id and finalize here without
+  /// calling the writer at all (see the library docs).
   Future<void> _finalize() async {
     final _ActiveSession? active = _active;
     if (active == null) {
