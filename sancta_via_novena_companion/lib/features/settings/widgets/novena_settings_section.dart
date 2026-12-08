@@ -39,30 +39,7 @@ class NovenaSettingsSection extends ConsumerWidget {
           onTap: () => _showTimePickerDialog(context, ref, settingsService),
         ),
         const SizedBox(height: 4),
-
-        // Show completion celebrations
-        SwitchListTile(
-          secondary: const Icon(Icons.celebration),
-          title: const Text('Completion Celebrations'),
-          subtitle: const Text('Show celebrations when completing novena days'),
-          value: settings.showCompletionCelebrations,
-          onChanged: (value) => _toggleCompletionCelebrations(
-            context,
-            ref,
-            settingsService,
-            value,
-          ),
-        ),
         const SizedBox(height: 4),
-
-        // Allow multiple novenas (future feature)
-        SwitchListTile(
-          secondary: const Icon(Icons.layers),
-          title: const Text('Multiple Novenas'),
-          subtitle: const Text('Allow multiple active novenas (coming soon)'),
-          value: settings.allowMultipleNovenas,
-          onChanged: null, // Disabled for now
-        ),
       ],
     );
   }
@@ -96,33 +73,6 @@ class NovenaSettingsSection extends ConsumerWidget {
             operation: 'updating reminder time',
           );
         }
-      }
-    }
-  }
-
-  Future<void> _toggleCompletionCelebrations(
-    BuildContext context,
-    WidgetRef ref,
-    SettingsService settingsService,
-    bool value,
-  ) async {
-    try {
-      await settingsService.toggleCompletionCelebrations(value);
-      if (context.mounted) {
-        SettingsErrorHandler.showSuccess(
-          context,
-          value
-              ? 'Completion celebrations enabled'
-              : 'Completion celebrations disabled',
-        );
-      }
-    } catch (e) {
-      if (context.mounted) {
-        SettingsErrorHandler.handleError(
-          context,
-          e as Exception,
-          operation: 'toggling completion celebrations',
-        );
       }
     }
   }

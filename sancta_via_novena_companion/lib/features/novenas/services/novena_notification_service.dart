@@ -17,6 +17,10 @@ typedef NotificationNavigationCallback = void Function(String payload);
 /// Completion check callback - returns true if the specified day is complete
 typedef CompletionCheckCallback = bool Function(int day);
 
+/// Settings gate — true when reminders are allowed. Wired to the base
+/// master switch AND the novena notifications toggle (consult 2026-12-09).
+typedef NotificationsAllowedCallback = bool Function();
+
 /// Notification service specifically for novena reminders and updates
 /// Enhanced with better permission handling and debugging capabilities
 class NovenaNotificationService {
@@ -43,6 +47,19 @@ class NovenaNotificationService {
   String? _lastError;
   NotificationNavigationCallback? _navigationCallback;
   CompletionCheckCallback? _completionCheckCallback;
+
+  /// Settings gate: null means the legacy always-allowed behaviour. When
+  /// set, both scheduling entry points consult it BEFORE touching the
+  /// plugin, and a disallowed schedule cancels any already-scheduled
+  /// reminders (the settings toggles must control real reminders).
+  NotificationsAllowedCallback? _notificationsAllowed;
+
+  /// Wire the settings gate (base master + novena toggle).
+  void setNotificationsGate(NotificationsAllowedCallback? gate) {
+    _notificationsAllowed = gate;
+  }
+
+  bool get _allowed => _notificationsAllowed?.call() ?? true;
 
   // Notification ID scheme for novenas
   static const int _baseReminderIdDaily = 2000; // 2000-2008 for daily reminders
@@ -405,6 +422,15 @@ class NovenaNotificationService {
         'Notification service not ready',
       );
     }
+    // Settings gate: when reminders are disallowed, nothing is scheduled
+    // and anything already scheduled is cancelled (the toggles must
+    // control real reminders, not just future ones).
+    if (!_allowed) {
+      await cancelAllNovenaNotifications();
+      return NotificationScheduleResult.failure(
+        'Novena notifications disabled by settings',
+      );
+    }
 
     try {
       AppLogger.debug(
@@ -481,6 +507,11 @@ class NovenaNotificationService {
     int completedDay,
   ) async {
     if (!isReady) return;
+    // Settings gate: same policy as scheduling.
+    if (!_allowed) {
+      await cancelAllNovenaNotifications();
+      return;
+    }
 
     try {
       AppLogger.debug(

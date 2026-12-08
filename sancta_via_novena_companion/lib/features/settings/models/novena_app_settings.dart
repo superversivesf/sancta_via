@@ -17,18 +17,14 @@ class NovenaAppSettings {
   final int dailyReminderTime;
 
   /// Whether to show completion celebrations
-  final bool showCompletionCelebrations;
 
   /// Whether to allow multiple active novenas (future feature)
-  final bool allowMultipleNovenas;
 
   const NovenaAppSettings({
     required this.baseSettings,
     this.hasPinCode = false,
     this.novenaNotificationsEnabled = false,
     this.dailyReminderTime = 480, // 8:00 AM (8 * 60 minutes)
-    this.showCompletionCelebrations = true,
-    this.allowMultipleNovenas = false,
   });
 
   /// Create default Novena app settings
@@ -63,12 +59,6 @@ class NovenaAppSettings {
       final AppLanguage language = AppLanguage.english;
       bool showLiturgicalColors = true;
 
-      // Map old color scheme style to show liturgical colors
-      if (json['colorSchemeStyle'] != null) {
-        // 0 = vibrant, 1 = muted - both should show liturgical colors
-        showLiturgicalColors = true;
-      }
-
       baseSettings = BaseSettingsModel(
         fontSize: fontSize,
         defaultLanguage: language,
@@ -83,9 +73,6 @@ class NovenaAppSettings {
       novenaNotificationsEnabled:
           json['novenaNotificationsEnabled'] as bool? ?? false,
       dailyReminderTime: json['dailyReminderTime'] as int? ?? 480,
-      showCompletionCelebrations:
-          json['showCompletionCelebrations'] as bool? ?? true,
-      allowMultipleNovenas: json['allowMultipleNovenas'] as bool? ?? false,
     );
   }
 
@@ -96,8 +83,6 @@ class NovenaAppSettings {
       'hasPinCode': hasPinCode,
       'novenaNotificationsEnabled': novenaNotificationsEnabled,
       'dailyReminderTime': dailyReminderTime,
-      'showCompletionCelebrations': showCompletionCelebrations,
-      'allowMultipleNovenas': allowMultipleNovenas,
     };
   }
 
@@ -107,8 +92,6 @@ class NovenaAppSettings {
     bool? hasPinCode,
     bool? novenaNotificationsEnabled,
     int? dailyReminderTime,
-    bool? showCompletionCelebrations,
-    bool? allowMultipleNovenas,
   }) {
     return NovenaAppSettings(
       baseSettings: baseSettings ?? this.baseSettings,
@@ -116,9 +99,6 @@ class NovenaAppSettings {
       novenaNotificationsEnabled:
           novenaNotificationsEnabled ?? this.novenaNotificationsEnabled,
       dailyReminderTime: dailyReminderTime ?? this.dailyReminderTime,
-      showCompletionCelebrations:
-          showCompletionCelebrations ?? this.showCompletionCelebrations,
-      allowMultipleNovenas: allowMultipleNovenas ?? this.allowMultipleNovenas,
     );
   }
 
@@ -157,9 +137,7 @@ class NovenaAppSettings {
         other.baseSettings == baseSettings &&
         other.hasPinCode == hasPinCode &&
         other.novenaNotificationsEnabled == novenaNotificationsEnabled &&
-        other.dailyReminderTime == dailyReminderTime &&
-        other.showCompletionCelebrations == showCompletionCelebrations &&
-        other.allowMultipleNovenas == allowMultipleNovenas;
+        other.dailyReminderTime == dailyReminderTime;
   }
 
   @override
@@ -169,8 +147,6 @@ class NovenaAppSettings {
       hasPinCode,
       novenaNotificationsEnabled,
       dailyReminderTime,
-      showCompletionCelebrations,
-      allowMultipleNovenas,
     );
   }
 
@@ -181,8 +157,6 @@ class NovenaAppSettings {
         'hasPinCode: $hasPinCode, '
         'novenaNotificationsEnabled: $novenaNotificationsEnabled, '
         'dailyReminderTime: $dailyReminderTime, '
-        'showCompletionCelebrations: $showCompletionCelebrations, '
-        'allowMultipleNovenas: $allowMultipleNovenas'
         ')';
   }
 }
