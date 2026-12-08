@@ -22,8 +22,10 @@ scripts:
     description: Check formatting without modifying files (CI gate).
 
   test:
-    run: melos exec --order-dependents --fail-fast --dir-exists=test -- flutter test && dart test
-    description: Run tests in all packages that have a test directory (fail-fast, dependency order).
+    # Eight concurrent Flutter suites starve process/DB-heavy tests past their
+    # 30s default timeout; two workers keep the release gate deterministic.
+    run: melos exec --order-dependents --fail-fast --dir-exists=test --concurrency 2 -- flutter test && dart test
+    description: Run tests in all packages that have a test directory (fail-fast, dependency order, bounded concurrency).
 
   build:android:
     run: melos exec --dir-exists=android --fail-fast -- flutter build apk
