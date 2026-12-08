@@ -7,10 +7,20 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sancta_via_liturgical_calendar_riverpod/sancta_via_liturgical_calendar_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:novena_companion/main.dart';
 
+import 'helpers/platform_mocks.dart';
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues(const {});
+    installNovenaPlatformMocks(TestDefaultBinaryMessengerBinding.instance);
+  });
+
   testWidgets('App starts correctly', (WidgetTester tester) async {
     // Override the periodic date stream from the shared liturgical calendar
     // package with a synchronous single-value stream so no lingering Timer
