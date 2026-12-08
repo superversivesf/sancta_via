@@ -78,6 +78,8 @@
 // its own, so this service does it once, before both.
 library;
 
+import 'dart:async';
+
 import 'package:sancta_via_devotional_engine/sancta_via_devotional_engine.dart';
 import 'package:sancta_via_devotional_engine_riverpod/sancta_via_devotional_engine_riverpod.dart'
     show ProgramRepository;
@@ -148,6 +150,31 @@ class ProgressService {
 
   /// The store the service reads progress from and writes it to.
   final ProgramRepository repository;
+
+  /// Per-pack write chains. `persistCompletion` is check-then-write, so two
+  /// retries in flight must not both read the pre-completion state.
+  static final Map<String, Future<void>> _completionWrites =
+      <String, Future<void>>{};
+
+  /// Serializes [action] with other completion writes for [packId].
+  Future<void> _serializeCompletion(
+    String packId,
+    Future<void> Function() action,
+  ) async {
+    final Future<void> previous =
+        _completionWrites[packId] ?? Future<void>.value();
+    final Completer<void> gate = Completer<void>();
+    _completionWrites[packId] = gate.future;
+    await previous;
+    try {
+      await action();
+    } finally {
+      gate.complete();
+      if (identical(_completionWrites[packId], gate.future)) {
+        _completionWrites.remove(packId);
+      }
+    }
+  }
 
   /// The missed-day verdict for [state] when [today] is its next due date,
   /// under the pack's missed-day [policy] (`'strict'` or `'permissive'`).
@@ -393,6 +420,25 @@ class ProgressService {
   /// admit an anchor (the engine's own "ignore completions after today"
   /// convention, which the grace-window service leaves to its callers).
   Future<void> persistCompletion({
+    required ContentPack pack,
+    required ProgressState progress,
+    required Map<String, String> completedItemsByDay,
+    required DateTime today,
+    String? completionId,
+  }) {
+    return _serializeCompletion(
+      pack.id,
+      () => _persistCompletion(
+        pack: pack,
+        progress: progress,
+        completedItemsByDay: completedItemsByDay,
+        today: today,
+        completionId: completionId,
+      ),
+    );
+  }
+
+  Future<void> _persistCompletion({
     required ContentPack pack,
     required ProgressState progress,
     required Map<String, String> completedItemsByDay,

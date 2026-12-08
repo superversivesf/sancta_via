@@ -31,6 +31,7 @@
 // 8. the total-consecration player shows the Latin toggle block on a
 //    parallel-carrying prayer and lands on the phase-banner summary;
 // 9. `parseSessionForDate` accepts only strict `yyyy-MM-dd` query values.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -62,6 +63,7 @@ class _FakeProgramRepository implements ProgramRepository {
   final Map<String, ProgressState> progress = <String, ProgressState>{};
   final List<ProgressState> saves = <ProgressState>[];
   bool failNextSave = false;
+  Completer<void>? saveGate;
 
   @override
   Future<List<ContentPack>> loadPacks() async => packs;
@@ -77,6 +79,10 @@ class _FakeProgramRepository implements ProgramRepository {
     if (failNextSave) {
       failNextSave = false;
       throw StateError('simulated storage failure');
+    }
+    final Completer<void>? gate = saveGate;
+    if (gate != null) {
+      await gate.future;
     }
     progress[s.packId] = s;
     saves.add(s);
@@ -400,6 +406,47 @@ void main() {
     expect(find.text('Retry saving completion'), findsOneWidget);
 
     await _tap(tester, find.text('Retry saving completion'));
+    await _drain(tester);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('session_completion_summary')), findsOneWidget);
+    expect(harness.repository.saves, hasLength(1));
+  });
+
+  testWidgets('the retry control is disabled while a completion is in flight', (
+    WidgetTester tester,
+  ) async {
+    final _PlayerHarness harness = await _pumpPlayer(
+      tester,
+      packId: 'angelus',
+      packs: <ContentPack>[_assetPack('angelus')],
+      startForDate: DateTime(2026, 12, 5),
+      openWithForDate: DateTime(2026, 12, 5),
+    );
+
+    for (int i = 0; i < 3; i++) {
+      await _tap(tester, find.byKey(Key('session_step_angelus-v${i + 1}')));
+    }
+    harness.repository.failNextSave = true;
+    await _tap(tester, find.byKey(const Key('session_step_angelus-collect')));
+    await _drain(tester);
+    await _drain(tester);
+    expect(find.text('Retry saving completion'), findsOneWidget);
+
+    harness.repository.saveGate = Completer<void>();
+    await _tap(tester, find.text('Retry saving completion'));
+    await tester.pump();
+
+    final ElevatedButton retry = tester.widget<ElevatedButton>(
+      find.ancestor(
+        of: find.text('Saving completion…'),
+        matching: find.byType(ElevatedButton),
+      ),
+    );
+    expect(retry.onPressed, isNull);
+
+    await tester.tap(find.text('Saving completion…'), warnIfMissed: false);
+    harness.repository.saveGate!.complete();
     await _drain(tester);
     await tester.pumpAndSettle();
 

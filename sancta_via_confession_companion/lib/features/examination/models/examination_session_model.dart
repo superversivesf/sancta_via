@@ -8,6 +8,10 @@ class ExaminationSession {
   final String examinationId;
   final DateTime createdAt;
 
+  /// When the examination was completed and archived. Null for active or
+  /// legacy records; retention falls back to [createdAt] for those.
+  final DateTime? completedAt;
+
   final Map<String, ExaminationResponseStatus>
   itemResponses; // Track status of each item
   final Map<String, String> notes; // User notes for specific items
@@ -24,6 +28,7 @@ class ExaminationSession {
     Map<String, ExaminationResponseStatus>? itemResponses,
     Map<String, String>? notes,
     DateTime? createdAt,
+    this.completedAt,
     this.currentCategoryId,
     this.currentItemId,
     this.isCompleted = false,
@@ -31,6 +36,10 @@ class ExaminationSession {
        itemResponses = itemResponses ?? {},
        notes = notes ?? {},
        createdAt = createdAt ?? DateTime.now();
+
+  /// The timestamp retention and history ordering use. Legacy records without
+  /// a completion timestamp fall back to their start time.
+  DateTime get retentionDate => completedAt ?? createdAt;
 
   // Calculate progress as percentage
   double getProgress(ExaminationModel examination) {
@@ -118,6 +127,9 @@ class ExaminationSession {
       id: json['id'] as String,
       examinationId: json['examinationId'] as String,
       createdAt: DateTime.parse(json['createdAt'] as String),
+      completedAt: json['completedAt'] != null
+          ? DateTime.parse(json['completedAt'] as String)
+          : null,
       itemResponses: convertedResponses,
       notes: Map<String, String>.from(json['notes'] as Map),
       currentCategoryId: json['currentCategoryId'] as String?,
@@ -138,6 +150,7 @@ class ExaminationSession {
       'id': id,
       'examinationId': examinationId,
       'createdAt': createdAt.toIso8601String(),
+      'completedAt': completedAt?.toIso8601String(),
       'itemResponses': serializedResponses,
       'notes': notes,
       'currentCategoryId': currentCategoryId,
@@ -151,6 +164,7 @@ class ExaminationSession {
     String? id,
     String? examinationId,
     DateTime? createdAt,
+    DateTime? completedAt,
     Map<String, ExaminationResponseStatus>? itemResponses,
     Map<String, String>? notes,
     String? currentCategoryId,
@@ -161,6 +175,7 @@ class ExaminationSession {
       id: id ?? this.id,
       examinationId: examinationId ?? this.examinationId,
       createdAt: createdAt ?? this.createdAt,
+      completedAt: completedAt ?? this.completedAt,
       itemResponses: itemResponses ?? Map.from(this.itemResponses),
       notes: notes ?? Map.from(this.notes),
       currentCategoryId: currentCategoryId ?? this.currentCategoryId,

@@ -196,5 +196,54 @@ void main() {
 
       expect(notifier.state, same(previewManager));
     });
+
+    test(
+      'createPlan stamps the selected translation over start defaults',
+      () async {
+        final notifier = ReadingPlanManagerNotifier(
+          chapterCounts: () =>
+              BibleChapterCatalog.forTranslation(BibleTranslation.drc),
+        );
+        addTearDown(notifier.dispose);
+        await Future<void>.delayed(Duration.zero);
+
+        final books = BookCollection.history.bookNames;
+        await notifier.createPlan(
+          ReadingPlan(
+            id: 'history',
+            name: 'History',
+            collection: BookCollection.history,
+            progress: ReadingProgress.start(BookCollection.history),
+            createdAt: DateTime(2026),
+          ),
+        );
+
+        final stored = notifier.state.plans.single.progress;
+        expect(stored.chapterCounts['Esther'], 16);
+        expect(stored.books, books);
+      },
+    );
+  });
+
+  group('ReadingProgress legacy migration', () {
+    test('canonicalizes legacy book names and chapter-count keys', () {
+      final progress = ReadingProgress.fromJson(<String, dynamic>{
+        'currentBook': 'Song of Songs',
+        'currentChapter': 2,
+        'bookIndex': 4,
+        'books': <String>[
+          'Job',
+          'Psalms',
+          'Proverbs',
+          'Ecclesiastes',
+          'Song of Songs',
+        ],
+        'chapterCounts': <String, int>{'Song of Songs': 8},
+      });
+
+      expect(progress.currentBook, 'Song of Solomon');
+      expect(progress.books.last, 'Song of Solomon');
+      expect(progress.chapterCounts, <String, int>{'Song of Solomon': 8});
+    });
   });
 }

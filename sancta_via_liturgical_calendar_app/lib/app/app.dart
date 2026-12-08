@@ -105,19 +105,10 @@ class _LiturgicalCalendarAppState extends ConsumerState<LiturgicalCalendarApp>
       themeMode: themeMode,
       routerConfig: appRouter,
       debugShowCheckedModeBanner: false,
-      // Apply user's font size setting to all text throughout the app
-      builder: (context, child) {
-        return MediaQuery.withClampedTextScaling(
-          minScaleFactor: 0.8,
-          maxScaleFactor: 2.0,
-          child: MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(textScale)),
-            child: child!,
-          ),
-        );
-      },
+      // Compose the platform accessibility scale with the user's font size
+      // setting once for the whole app.
+      builder: (context, child) =>
+          textScaleClampedBuilder(textScale, context, child),
     );
   }
 }

@@ -254,7 +254,10 @@ class ExaminationRepository {
 
     try {
       if (saveToHistory) {
-        final completedSession = session.copyWith(isCompleted: true);
+        final completedSession = session.copyWith(
+          isCompleted: true,
+          completedAt: DateTime.now(),
+        );
         final completedSessions = await getCompletedSessions(
           historyRetentionDays: historyRetentionDays,
         );
@@ -310,15 +313,18 @@ class ExaminationRepository {
         }
       }
 
-      // Sort by most recent first
-      completedSessions.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      // Sort by most recent completion first. Legacy records fall back to
+      // their start time via [ExaminationSession.retentionDate].
+      completedSessions.sort(
+        (a, b) => b.retentionDate.compareTo(a.retentionDate),
+      );
 
       if (historyRetentionDays != null) {
         final cutoff = DateTime.now().subtract(
           Duration(days: historyRetentionDays),
         );
         final retained = completedSessions
-            .where((session) => !session.createdAt.isBefore(cutoff))
+            .where((session) => !session.retentionDate.isBefore(cutoff))
             .toList();
         if (retained.length != completedSessions.length) {
           await SecureStorageService.saveCompletedExaminations(

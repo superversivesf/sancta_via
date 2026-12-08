@@ -57,22 +57,14 @@ class PrayerSettingsScreen extends ConsumerWidget {
                 // ═══════════════════════════════════════
                 _buildScaledSectionHeader(context, ref, 'Appearance'),
 
-                // Theme mode selection (wrapped for consistent scaling)
-                _wrapWithTextScaling(context, ref, const ThemeModeSelector()),
+                // Theme mode selection
+                const ThemeModeSelector(),
 
-                // Color intensity selection (wrapped for consistent scaling)
-                _wrapWithTextScaling(
-                  context,
-                  ref,
-                  const ColorIntensitySelector(),
-                ),
+                // Color intensity selection
+                const ColorIntensitySelector(),
 
-                // Liturgical color preview (wrapped for consistent scaling)
-                _wrapWithTextScaling(
-                  context,
-                  ref,
-                  const LiturgicalColorPreview(),
-                ),
+                // Liturgical color preview
+                const LiturgicalColorPreview(),
 
                 const Divider(),
 
@@ -85,12 +77,8 @@ class PrayerSettingsScreen extends ConsumerWidget {
                   'Language & Localization',
                 ),
 
-                _wrapWithTextScaling(
-                  context,
-                  ref,
-                  const LanguageSelector(
-                    subtitle: 'Choose language for prayers and interface',
-                  ),
+                const LanguageSelector(
+                  subtitle: 'Choose language for prayers and interface',
                 ),
 
                 const Divider(),
@@ -105,30 +93,26 @@ class PrayerSettingsScreen extends ConsumerWidget {
                 // ═══════════════════════════════════════
                 // NOTIFICATIONS SECTION (with consistent text scaling)
                 // ═══════════════════════════════════════
-                _wrapWithTextScaling(
-                  context,
-                  ref,
-                  NotificationsSettings(
-                    subtitle: 'Prayer reminders and liturgical notifications',
-                    customOptions: [
-                      CatholicNotificationOptions.prayerReminders(
-                        enabled: false, // TODO: Connect to actual notifications
-                        onChanged: (enabled) {
-                          _showComingSoon(context, 'Prayer reminders');
-                        },
-                      ),
-                      CatholicNotificationOptions.liturgicalCalendar(
-                        enabled:
-                            false, // TODO: Connect to liturgical notifications
-                        onChanged: (enabled) {
-                          _showComingSoon(
-                            context,
-                            'Liturgical calendar notifications',
-                          );
-                        },
-                      ),
-                    ],
-                  ),
+                NotificationsSettings(
+                  subtitle: 'Prayer reminders and liturgical notifications',
+                  customOptions: [
+                    CatholicNotificationOptions.prayerReminders(
+                      enabled: false, // TODO: Connect to actual notifications
+                      onChanged: (enabled) {
+                        _showComingSoon(context, 'Prayer reminders');
+                      },
+                    ),
+                    CatholicNotificationOptions.liturgicalCalendar(
+                      enabled:
+                          false, // TODO: Connect to liturgical notifications
+                      onChanged: (enabled) {
+                        _showComingSoon(
+                          context,
+                          'Liturgical calendar notifications',
+                        );
+                      },
+                    ),
+                  ],
                 ),
 
                 const Divider(),
@@ -136,11 +120,7 @@ class PrayerSettingsScreen extends ConsumerWidget {
                 // ═══════════════════════════════════════
                 // ABOUT SECTION (with consistent text scaling)
                 // ═══════════════════════════════════════
-                _wrapWithTextScaling(
-                  context,
-                  ref,
-                  AppInfoSection(appInfo: appInfo),
-                ),
+                AppInfoSection(appInfo: appInfo),
               ],
             ),
           ),
@@ -474,23 +454,6 @@ class PrayerSettingsScreen extends ConsumerWidget {
               color: Theme.of(context).colorScheme.primary,
             ),
       ),
-    );
-  }
-
-  /// Helper method to wrap shared UI components with consistent text scaling
-  Widget _wrapWithTextScaling(
-    BuildContext context,
-    WidgetRef ref,
-    Widget child,
-  ) {
-    final textScaling = ref.watch(textScaleProvider);
-    final scaleFactor = textScaling.scaleFactor;
-
-    return MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(textScaler: TextScaler.linear(scaleFactor)),
-      child: child,
     );
   }
 

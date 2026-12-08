@@ -27,6 +27,7 @@ class ExaminationQuestionsScreen extends ConsumerStatefulWidget {
 class _ExaminationQuestionsScreenState
     extends ConsumerState<ExaminationQuestionsScreen> {
   String? _currentItemId;
+  bool _initScheduled = false;
   final TextEditingController _noteController = TextEditingController();
 
   @override
@@ -38,6 +39,21 @@ class _ExaminationQuestionsScreenState
       final session = ref.read(examinationSessionProvider);
       if (session != null) {
         _initCurrentItem(session);
+      }
+    });
+  }
+
+  /// Schedules initialization once per frame while the restored session (or
+  /// its examination) is still arriving. Calling this from build lets the
+  /// loaded-data path retry without a separate listener for every provider
+  /// ordering.
+  void _scheduleInit(ExaminationSession sessionState) {
+    if (_currentItemId != null || _initScheduled) return;
+    _initScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _initScheduled = false;
+      if (mounted && _currentItemId == null) {
+        _initCurrentItem(sessionState);
       }
     });
   }
@@ -117,6 +133,13 @@ class _ExaminationQuestionsScreenState
     final examinationAsync = ref.watch(
       examinationByIdProvider(sessionState.examinationId),
     );
+
+    // Retry initialization from the loaded-data path too: the session and
+    // examination can resolve in either order, and a one-shot post-frame
+    // callback may have run while the examination was still loading.
+    if (_currentItemId == null) {
+      _scheduleInit(sessionState);
+    }
 
     return Scaffold(
       appBar: AppBar(

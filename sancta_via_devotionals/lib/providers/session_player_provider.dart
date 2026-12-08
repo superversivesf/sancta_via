@@ -236,6 +236,10 @@ class SessionPlayerState {
   /// Why loading failed, when [status] is [SessionPlayerStatus.error].
   final String? errorMessage;
 
+  /// Whether the completion write is in flight. The retry control uses this
+  /// to prevent a second tap from starting a concurrent finalization.
+  final bool isFinalizing;
+
   /// The required checkpoint items still missing, in script order (Task 9's
   /// `missingRequiredItems`, surfaced for the player).
   final List<String> missingRequiredItems;
@@ -254,6 +258,7 @@ class SessionPlayerState {
     this.day,
     this.status = SessionPlayerStatus.idle,
     this.errorMessage,
+    this.isFinalizing = false,
     this.missingRequiredItems = const <String>[],
   });
 
@@ -499,6 +504,11 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
   /// Bumped by every [startSession]; an async load that lost the race must
   /// not publish.
   int _generation = 0;
+
+  /// The generation whose completion write is in flight, if any. Tying the
+  /// guard to the generation means an old write cannot block or clear a new
+  /// session's finalization.
+  int? _finalizingGeneration;
 
   /// Tail of the serialized persist chain.
   Future<void>? _writeQueue;
@@ -757,6 +767,15 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
       return;
     }
     final int generation = _generation;
+    if (_finalizingGeneration == generation) {
+      return;
+    }
+    _finalizingGeneration = generation;
+    if (state.status == SessionPlayerStatus.error) {
+      // The retry button is on screen: rebuild it disabled while the write is
+      // in flight so a second tap cannot enter here.
+      _publish(state.status, errorMessage: state.errorMessage);
+    }
     try {
       final SessionState walked = await progress.completeSession(
         state: active.session,
@@ -767,6 +786,7 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
         completionId: active.completionId,
       );
       if (!mounted || generation != _generation) {
+        _clearFinalizing(generation);
         return;
       }
       active.session = walked;
@@ -775,6 +795,7 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
         active.checkpoints,
       );
       if (walked.isComplete && missing.isEmpty) {
+        _clearFinalizing(generation);
         _publish(SessionPlayerStatus.finalized);
         _active = null;
         await _clearActive(active.pack.id);
@@ -785,6 +806,7 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
         );
         _notifyCompleted();
       } else {
+        _clearFinalizing(generation);
         _publish(SessionPlayerStatus.active);
         await _persistActive();
         AppLogger.info(
@@ -796,6 +818,7 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
     } catch (e, stackTrace) {
       // Keep the walked snapshot: the user can retry now, and the next app
       // launch retries through the same idempotent completion id.
+      _clearFinalizing(generation);
       AppLogger.error(
         'Failed to finalize the session of "${active.pack.id}"',
         e,
@@ -810,6 +833,12 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
               'retry when storage is available.',
         );
       }
+    }
+  }
+
+  void _clearFinalizing(int generation) {
+    if (_finalizingGeneration == generation) {
+      _finalizingGeneration = null;
     }
   }
 
@@ -1189,6 +1218,7 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
       day: active.day,
       status: status,
       errorMessage: errorMessage,
+      isFinalizing: _finalizingGeneration == _generation,
       missingRequiredItems: ProgressService.missingRequiredItems(
         active.pack,
         active.checkpoints,

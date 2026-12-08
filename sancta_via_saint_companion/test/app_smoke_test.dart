@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:saint_companion/app/app.dart';
 import 'package:saint_companion/config/routes.dart';
 import 'package:sancta_via_liturgical_calendar_riverpod/sancta_via_liturgical_calendar_riverpod.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 
 void main() {
   testWidgets('SaintCompanionApp renders MaterialApp with Saints home header', (
@@ -60,5 +61,31 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Back to Home'));
     await tester.pumpAndSettle();
     expect(find.text('Saints'), findsWidgets);
+  });
+
+  testWidgets('app scaling composes with the platform text scale', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: <Override>[
+          currentLiturgicalDayProvider.overrideWith(
+            (ref) =>
+                LiturgicalCalendarService.getDayForDate(DateTime(2026, 11, 12)),
+          ),
+          effectiveTextScaleProvider.overrideWith((ref) => 1.2),
+        ],
+        child: const SaintCompanionApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final scale = MediaQuery.of(
+      tester.element(find.byType(Scaffold).first),
+    ).textScaler.scale(1);
+    expect(scale, closeTo(1.8, 0.0001));
   });
 }

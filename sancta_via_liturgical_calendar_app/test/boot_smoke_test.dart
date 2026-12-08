@@ -8,13 +8,17 @@ import 'package:liturgical_calendar_app/config/routes.dart';
 import 'package:liturgical_calendar_app/providers/calendar_providers.dart'
     as local_providers;
 import 'package:sancta_via_liturgical_calendar_riverpod/sancta_via_liturgical_calendar_riverpod.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues(const {});
   });
 
-  Widget appUnderTest({DateTime? selected}) {
+  Widget appUnderTest({
+    DateTime? selected,
+    List<Override> extraOverrides = const <Override>[],
+  }) {
     return ProviderScope(
       overrides: <Override>[
         // Root liturgical provider: fixed day, no periodic timer in the
@@ -31,6 +35,7 @@ void main() {
         local_providers.displayedMonthProvider.overrideWith(
           (ref) => DateTime(2026, 11, 1),
         ),
+        ...extraOverrides,
       ],
       child: const LiturgicalCalendarApp(),
     );
@@ -105,5 +110,29 @@ void main() {
     appRouter.go('/day/not-a-date');
     await tester.pumpAndSettle();
     expect(find.byType(MaterialApp), findsOneWidget);
+  });
+
+  testWidgets('app scaling composes with the platform text scale', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1600, 1200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+    await tester.pumpWidget(
+      appUnderTest(
+        extraOverrides: <Override>[
+          effectiveTextScaleProvider.overrideWith((ref) => 1.2),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final scale = MediaQuery.of(
+      tester.element(find.byType(Scaffold).first),
+    ).textScaler.scale(1);
+    expect(scale, closeTo(1.8, 0.0001));
   });
 }

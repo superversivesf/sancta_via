@@ -59,4 +59,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(MaterialApp), findsOneWidget);
   });
+
+  testWidgets('settings controls keep the platform text scale', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+    await tester.pumpWidget(appUnderTest());
+    await tester.pumpAndSettle();
+    appRouter.go('/settings');
+    await tester.pump();
+    for (var i = 0; i < 24; i++) {
+      await tester.pump(const Duration(milliseconds: 250));
+    }
+
+    final scale = MediaQuery.of(
+      tester.element(find.text('Theme Mode')),
+    ).textScaler.scale(1);
+    expect(scale, closeTo(1.5, 0.0001));
+  });
 }

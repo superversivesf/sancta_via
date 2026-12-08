@@ -49,6 +49,24 @@ class _FakeProgramRepository implements ProgramRepository {
   }
 }
 
+/// A store with enough latency on both sides of the idempotency check that
+/// two unserialized completions can both observe the old progress.
+class _SlowProgressRepository extends _FakeProgramRepository {
+  _SlowProgressRepository({required super.packs});
+
+  @override
+  Future<ProgressState?> progressFor(String packId) async {
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    return super.progressFor(packId);
+  }
+
+  @override
+  Future<void> saveProgress(ProgressState s) async {
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    await super.saveProgress(s);
+  }
+}
+
 /// The Five First Saturdays shape from the engine's own fixture: First
 /// Saturdays of the month, a ±8-day confession grace window, and a session
 /// whose `confession` checkpoint is NOT required for completion (it may land
@@ -768,6 +786,30 @@ void main() {
         'session-1',
       );
     });
+
+    test(
+      'concurrent retries with one completion id write exactly once',
+      () async {
+        final ContentPack pack = _routinePack();
+        final _SlowProgressRepository repository = _SlowProgressRepository(
+          packs: <ContentPack>[pack],
+        );
+        final ProgressService service = ProgressService(repository: repository);
+        final ProgressState initial = ProgressState(packId: pack.id);
+
+        Future<void> complete() => service.persistCompletion(
+          pack: pack,
+          progress: initial,
+          completedItemsByDay: const <String, String>{},
+          today: DateTime(2026, 12, 5),
+          completionId: 'session-1',
+        );
+
+        await Future.wait<void>(<Future<void>>[complete(), complete()]);
+
+        expect(repository.saves, hasLength(1));
+      },
+    );
 
     test(
       'a window item gates its anchor through the grace-window service',

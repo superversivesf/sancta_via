@@ -9,6 +9,7 @@ import 'package:confession_companion/features/examination/providers/examination_
     as exam_provider;
 import 'package:confession_companion/features/examination/repositories/examination_repository.dart';
 import 'package:confession_companion/features/examination/views/examination_questions_screen.dart';
+import 'package:confession_companion/previews/widget_previews.dart';
 import 'package:confession_companion/providers/confession_app_settings_provider.dart';
 import 'package:sancta_via_liturgical_calendar_riverpod/sancta_via_liturgical_calendar_riverpod.dart';
 
@@ -83,6 +84,12 @@ void main() {
           repository: repository,
           examinationId: exam.id,
           categoryId: categoryId,
+          extraOverrides: <Override>[
+            exam_provider.examinationByIdProvider.overrideWith((ref, id) async {
+              await Future<void>.delayed(const Duration(milliseconds: 500));
+              return exam;
+            }),
+          ],
         ),
       );
 
@@ -98,8 +105,20 @@ void main() {
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
+      // The examination asset loads through a real platform future; let it
+      // finish outside fake-async before asserting the restored content.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 500)),
+      );
+      await tester.pump();
 
       expect(tester.takeException(), isNull);
+      expect(
+        find.text(exam.categories.first.items.first.text),
+        findsOneWidget,
+        reason: 'the restored session must reach its first question',
+      );
+      expect(find.bySemanticsLabel('Loading examination'), findsNothing);
     },
   );
 
@@ -150,6 +169,18 @@ void main() {
     await tester.pump();
     expect(find.bySemanticsLabel('Loading examination'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('question preview renders the actual question', (tester) async {
+    final exam = sampleExaminations.first;
+
+    await tester.pumpWidget(examinationQuestionsPreview());
+    await tester.pump();
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    expect(find.text(exam.categories.first.items.first.text), findsOneWidget);
   });
 
   test(

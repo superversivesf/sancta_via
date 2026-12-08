@@ -120,7 +120,10 @@ final confessionItemsProvider = Provider<List<ConfessionItem>>((ref) {
 final completedSessionProvider =
     FutureProvider.family<ExaminationSession?, String>((ref, id) async {
       final repository = ref.watch(examinationRepositoryProvider);
-      final sessions = await repository.getCompletedSessions();
+      final retentionDays = ref.watch(historyRetentionDaysProvider);
+      final sessions = await repository.getCompletedSessions(
+        historyRetentionDays: retentionDays,
+      );
 
       final matchingSessions = sessions.where((s) => s.id == id).toList();
       return matchingSessions.isNotEmpty ? matchingSessions.first : null;

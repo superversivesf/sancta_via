@@ -3,6 +3,16 @@ import 'package:bible_data/bible_data.dart';
 /// Maximum number of simultaneous reading plans allowed
 const int maxSimultaneousPlans = 5;
 
+/// The canonical display name used by [BookCollection] and the chapter catalog.
+///
+/// Older plans may have persisted the Vulgate-style `Song of Songs` label (and
+/// Roman-numeral book prefixes). Normalizing on load keeps their progress and
+/// chapter-count snapshots on the same keys as newly created plans.
+String _canonicalBookName(String raw) {
+  final String display = BookNameNormalizer.toDisplayFormat(raw);
+  return display == 'Song of Songs' ? 'Song of Solomon' : display;
+}
+
 enum BookCollection {
   wholeBible,
   newTestament,
@@ -69,7 +79,7 @@ enum BookCollection {
       case BookCollection.minorProphets:
         return 'The twelve minor prophets: Hosea through Malachi';
       case BookCollection.wisdom:
-        return 'Job, Psalms, Proverbs, Ecclesiastes, and Song of Songs';
+        return 'Job, Psalms, Proverbs, Ecclesiastes, and Song of Solomon';
       case BookCollection.history:
         return 'Historical books from Joshua through Esther';
     }
@@ -306,9 +316,10 @@ class ReadingProgress {
       books: books,
       isCompleted: false,
       lastReadDate: null,
-      chapterCounts:
-          chapterCounts ??
-          BibleChapterCatalog.forTranslation(BibleTranslation.cpdv),
+      // Leave the snapshot empty unless the caller supplied one. The manager
+      // stamps the user's selected translation when it creates the plan; a
+      // non-empty default here would make every translation look like CPDV.
+      chapterCounts: chapterCounts ?? const <String, int>{},
     );
   }
 
@@ -359,15 +370,18 @@ class ReadingProgress {
     final chapterCounts = rawCounts is Map
         ? <String, int>{
             for (final entry in rawCounts.entries)
-              entry.key as String: entry.value as int,
+              _canonicalBookName(entry.key as String): entry.value as int,
           }
         : BibleChapterCatalog.forTranslation(BibleTranslation.cpdv);
 
     return ReadingProgress(
-      currentBook: json['currentBook'],
+      currentBook: _canonicalBookName(json['currentBook'] as String),
       currentChapter: json['currentChapter'],
       bookIndex: json['bookIndex'],
-      books: List<String>.from(json['books']),
+      books: <String>[
+        for (final book in List<String>.from(json['books']))
+          _canonicalBookName(book),
+      ],
       isCompleted: json['isCompleted'] ?? false,
       lastReadDate: json['lastReadDate'] != null
           ? DateTime.parse(json['lastReadDate'])
