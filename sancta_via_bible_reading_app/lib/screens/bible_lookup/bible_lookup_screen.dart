@@ -316,6 +316,7 @@ class _BibleLookupScreenState extends ConsumerState<BibleLookupScreen>
     Color? themeColor,
   ) {
     final textScaling = ref.watch(textScaleProvider);
+    final textScale = MediaQuery.textScalerOf(context).scale(1.0);
 
     return ListView.builder(
       padding: const EdgeInsets.all(16),
@@ -344,10 +345,13 @@ class _BibleLookupScreenState extends ConsumerState<BibleLookupScreen>
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                childAspectRatio:
-                    3.2, // Increased aspect ratio to make cards shorter
+                // A fixed aspect ratio makes narrow phone tiles too short
+                // for a two-line book name plus its chapter count once the
+                // accessibility scale grows. Give every tile a height that
+                // scales with the text instead of its width.
+                mainAxisExtent: 60 * textScale,
                 crossAxisSpacing: 8,
                 mainAxisSpacing: 8,
               ),
