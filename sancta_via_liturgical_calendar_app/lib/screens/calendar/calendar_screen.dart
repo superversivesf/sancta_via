@@ -107,10 +107,14 @@ class CalendarScreen extends ConsumerWidget {
                   DateTime(displayedMonth.year, displayedMonth.month - 1, 1);
             },
           ),
-          Text(
-            DateFormat('MMMM yyyy').format(displayedMonth),
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.bold,
+          Flexible(
+            child: Text(
+              DateFormat('MMMM yyyy').format(displayedMonth),
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+              softWrap: false,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
           IconButton(
@@ -287,25 +291,28 @@ class CalendarScreen extends ConsumerWidget {
                 ]
               : null,
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              dayNumber.toString(),
-              style: theme.textTheme.bodyMedium?.copyWith(
-                fontWeight: isToday || isSelected
-                    ? FontWeight.bold
-                    : FontWeight.normal,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                dayNumber.toString(),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: isToday || isSelected
+                      ? FontWeight.bold
+                      : FontWeight.normal,
+                ),
               ),
-            ),
-            if (liturgicalDay != null &&
-                _isSignificantCelebration(liturgicalDay))
-              Icon(
-                _getCelebrationIcon(liturgicalDay),
-                size: 12,
-                color: theme.colorScheme.primary,
-              ),
-          ],
+              if (liturgicalDay != null &&
+                  _isSignificantCelebration(liturgicalDay))
+                Icon(
+                  _getCelebrationIcon(liturgicalDay),
+                  size: 12,
+                  color: theme.colorScheme.primary,
+                ),
+            ],
+          ),
         ),
       ),
     );

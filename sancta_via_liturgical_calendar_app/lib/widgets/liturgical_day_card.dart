@@ -47,10 +47,14 @@ class LiturgicalDayCard extends ConsumerWidget {
               children: [
                 CircleAvatar(backgroundColor: liturgicalColor, radius: 8),
                 const SizedBox(width: 8),
-                Text(
-                  DateFormat('EEEE, MMMM d, yyyy').format(selectedDate),
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
+                Flexible(
+                  child: Text(
+                    DateFormat('EEEE, MMMM d, yyyy').format(selectedDate),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 const Spacer(),
