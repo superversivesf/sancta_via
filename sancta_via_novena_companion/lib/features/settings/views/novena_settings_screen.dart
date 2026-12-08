@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 
 import '../providers/novena_app_settings_provider.dart';
-import '../widgets/novena_settings_section.dart';
 import '../services/settings_error_handler.dart';
+import '../widgets/novena_settings_section.dart';
+import '../../novenas/providers/novena_notification_provider.dart'
+    show novenaNotificationServiceProvider;
 
 /// Clean, focused settings screen using modular components
 class NovenaSettingsScreen extends ConsumerWidget {
@@ -62,7 +64,9 @@ class NovenaSettingsScreen extends ConsumerWidget {
     );
   }
 
-  /// Toggle novena notifications with error handling
+  /// Toggle novena notifications with error handling. Turning reminders
+  /// OFF also cancels anything already scheduled (the gate only stops
+  /// FUTURE scheduling — consult 2026-12-09 builder check WRONG 6).
   Future<void> _toggleNovenaNotifications(
     BuildContext context,
     WidgetRef ref,
@@ -72,6 +76,16 @@ class NovenaSettingsScreen extends ConsumerWidget {
       await ref
           .read(novenaAppSettingsProvider.notifier)
           .updateNovenaNotificationsEnabled(enabled);
+      final notificationService = ref.read(novenaNotificationServiceProvider);
+      // Re-arm the gate now that the store may have flipped.
+      notificationService.setNotificationsGate(
+        () =>
+            ref.read(baseSettingsProvider).notificationsEnabled &&
+            ref.read(novenaAppSettingsProvider).novenaNotificationsEnabled,
+      );
+      if (!enabled) {
+        await notificationService.cancelAllNovenaNotifications();
+      }
       if (context.mounted) {
         SettingsErrorHandler.showSuccess(
           context,

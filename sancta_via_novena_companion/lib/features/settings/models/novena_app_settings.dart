@@ -55,9 +55,8 @@ class NovenaAppSettings {
         }
       }
 
-      // Handle color scheme style migration
       final AppLanguage language = AppLanguage.english;
-      bool showLiturgicalColors = true;
+      final bool showLiturgicalColors = true;
 
       baseSettings = BaseSettingsModel(
         fontSize: fontSize,
