@@ -5,7 +5,6 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../providers/confession_app_settings_provider.dart';
 import '../../providers/text_scaling_provider.dart';
-import '../../widgets/font_size_slider.dart' as local_widgets;
 import '../../config/constants.dart';
 
 /// Unified settings screen for Confession Companion using standardized components
@@ -42,23 +41,7 @@ class ConfessionSettingsScreen extends ConsumerWidget {
         return UnifiedSettingsScreen(
           appInfo: appInfo,
           appSpecificSettings: confessionSpecificSettings,
-          customNotifications: [
-            CatholicNotificationOptions.examinations(
-              enabled: ref.watch(confessionNotificationsEnabledProvider),
-              onChanged: (enabled) {
-                ref
-                    .read(confessionAppSettingsProvider.notifier)
-                    .setNotificationsEnabled(enabled);
-              },
-            ),
-            CatholicNotificationOptions.liturgicalCalendar(
-              enabled:
-                  false, // TODO: Implement liturgical calendar notifications
-              onChanged: (enabled) {
-                _showComingSoon(context, 'Liturgical calendar notifications');
-              },
-            ),
-          ],
+          customNotifications: const [],
         );
       },
     );
@@ -70,128 +53,6 @@ class ConfessionSettingsScreen extends ConsumerWidget {
 
     return Column(
       children: [
-        // ═══════════════════════════════════════
-        // EXAMINATION SETTINGS SECTION
-        // ═══════════════════════════════════════
-        const SettingsSectionHeader(title: 'Examination Settings'),
-
-        // Default Language (reusing from unified system but with examination context)
-        Consumer(
-          builder: (context, ref, child) {
-            return ListTile(
-              leading: const Icon(Icons.language),
-              title: Text(
-                'Default Language',
-                style: textScaling.scaledTitleMedium(context),
-              ),
-              subtitle: Text(
-                'Choose examination language preference',
-                style: textScaling.scaledBodyMedium(context),
-              ),
-              trailing: DropdownButton<AppLanguage>(
-                value: settings.defaultLanguage,
-                onChanged: (AppLanguage? newValue) {
-                  if (newValue != null) {
-                    ref
-                        .read(confessionAppSettingsProvider.notifier)
-                        .setDefaultLanguage(newValue);
-                  }
-                },
-                items:
-                    [
-                      AppLanguage.english,
-                      AppLanguage.latin,
-                      AppLanguage.spanish,
-                    ].map((AppLanguage language) {
-                      return DropdownMenuItem(
-                        value: language,
-                        child: Text(language.displayName),
-                      );
-                    }).toList(),
-              ),
-            );
-          },
-        ),
-
-        // Guided Mode
-        Consumer(
-          builder: (context, ref, child) {
-            return SwitchListTile(
-              secondary: const Icon(Icons.quiz),
-              title: Text(
-                'Guided Mode',
-                style: textScaling.scaledTitleMedium(context),
-              ),
-              subtitle: Text(
-                'Step-by-step guidance through examinations',
-                style: textScaling.scaledBodyMedium(context),
-              ),
-              value: settings.useGuidedMode,
-              onChanged: (bool value) {
-                ref
-                    .read(confessionAppSettingsProvider.notifier)
-                    .setUseGuidedMode(value);
-              },
-            );
-          },
-        ),
-
-        // Show Progress
-        Consumer(
-          builder: (context, ref, child) {
-            return SwitchListTile(
-              secondary: const Icon(Icons.timeline),
-              title: Text(
-                'Show Progress',
-                style: textScaling.scaledTitleMedium(context),
-              ),
-              subtitle: Text(
-                'Display completion progress during examinations',
-                style: textScaling.scaledBodyMedium(context),
-              ),
-              value: settings.showProgress,
-              onChanged: (bool value) {
-                ref
-                    .read(confessionAppSettingsProvider.notifier)
-                    .setShowProgress(value);
-              },
-            );
-          },
-        ),
-
-        const Divider(),
-
-        // ═══════════════════════════════════════
-        // FONT SIZE SECTION (Custom Implementation)
-        // ═══════════════════════════════════════
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const Icon(Icons.text_fields),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Text(
-                      'Font Size',
-                      style: textScaling
-                          .scaledTitleMedium(context)
-                          .copyWith(fontWeight: FontWeight.w500),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              const local_widgets.FontSizeSlider(), // Use existing custom slider
-            ],
-          ),
-        ),
-
-        const Divider(),
-
         // ═══════════════════════════════════════
         // DATA & PRIVACY SECTION
         // ═══════════════════════════════════════
@@ -253,81 +114,6 @@ class ConfessionSettingsScreen extends ConsumerWidget {
               );
             },
           ),
-
-        // Sync Settings (placeholder)
-        Consumer(
-          builder: (context, ref, child) {
-            return ListTile(
-              leading: const Icon(Icons.sync),
-              title: Text(
-                'Sync Settings',
-                style: textScaling.scaledTitleMedium(context),
-              ),
-              subtitle: Text(
-                'Backup and sync your preferences',
-                style: textScaling.scaledBodyMedium(context),
-              ),
-              onTap: () {
-                _showComingSoon(context, 'Settings sync');
-              },
-            );
-          },
-        ),
-
-        const Divider(),
-
-        // ═══════════════════════════════════════
-        // EXAMINATION EXPERIENCE SECTION
-        // ═══════════════════════════════════════
-        const SettingsSectionHeader(title: 'Examination Experience'),
-
-        // Favorite Examinations (placeholder for future feature)
-        Consumer(
-          builder: (context, ref, child) {
-            final favoriteCount = settings.favoriteExaminationIds.length;
-            return ListTile(
-              leading: const Icon(Icons.favorite),
-              title: Text(
-                'Favorite Examinations',
-                style: textScaling.scaledTitleMedium(context),
-              ),
-              subtitle: Text(
-                favoriteCount > 0
-                    ? '$favoriteCount examination${favoriteCount == 1 ? '' : 's'} favorited'
-                    : 'No favorite examinations yet',
-                style: textScaling.scaledBodyMedium(context),
-              ),
-              trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-              onTap: () {
-                _showComingSoon(context, 'Favorite examinations management');
-              },
-            );
-          },
-        ),
-
-        // Default Examination
-        Consumer(
-          builder: (context, ref, child) {
-            final defaultExam = settings.defaultExaminationId;
-            return ListTile(
-              leading: const Icon(Icons.home),
-              title: Text(
-                'Default Examination',
-                style: textScaling.scaledTitleMedium(context),
-              ),
-              subtitle: Text(
-                defaultExam ?? 'None selected',
-                style: textScaling.scaledBodyMedium(context),
-              ),
-              trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-              onTap: () {
-                _showComingSoon(context, 'Default examination selection');
-              },
-            );
-          },
-        ),
-
-        const Divider(),
       ],
     );
   }

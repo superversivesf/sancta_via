@@ -15,7 +15,6 @@ class ConfessionAppSettings {
   final bool showProgress;
 
   /// Whether to use guided examination mode
-  final bool useGuidedMode;
 
   /// Whether to save examination history
   final bool saveExaminationHistory;
@@ -27,7 +26,6 @@ class ConfessionAppSettings {
     required this.baseSettings,
     required this.examinationPreferences,
     this.showProgress = true,
-    this.useGuidedMode = false,
     this.saveExaminationHistory = true,
     this.historyRetentionDays = 30,
   });
@@ -101,7 +99,6 @@ class ConfessionAppSettings {
       baseSettings: baseSettings,
       examinationPreferences: examinationPrefs,
       showProgress: json['showProgress'] as bool? ?? true,
-      useGuidedMode: json['useGuidedMode'] as bool? ?? false,
       saveExaminationHistory: json['saveExaminationHistory'] as bool? ?? true,
       historyRetentionDays: json['historyRetentionDays'] as int? ?? 30,
     );
@@ -113,7 +110,6 @@ class ConfessionAppSettings {
       'baseSettings': baseSettings.toJson(),
       'examinationPreferences': examinationPreferences.toJson(),
       'showProgress': showProgress,
-      'useGuidedMode': useGuidedMode,
       'saveExaminationHistory': saveExaminationHistory,
       'historyRetentionDays': historyRetentionDays,
     };
@@ -124,7 +120,6 @@ class ConfessionAppSettings {
     BaseSettingsModel? baseSettings,
     ExaminationPreferences? examinationPreferences,
     bool? showProgress,
-    bool? useGuidedMode,
     bool? saveExaminationHistory,
     int? historyRetentionDays,
   }) {
@@ -133,7 +128,6 @@ class ConfessionAppSettings {
       examinationPreferences:
           examinationPreferences ?? this.examinationPreferences,
       showProgress: showProgress ?? this.showProgress,
-      useGuidedMode: useGuidedMode ?? this.useGuidedMode,
       saveExaminationHistory:
           saveExaminationHistory ?? this.saveExaminationHistory,
       historyRetentionDays: historyRetentionDays ?? this.historyRetentionDays,
@@ -175,7 +169,6 @@ class ConfessionAppSettings {
         other.baseSettings == baseSettings &&
         other.examinationPreferences == examinationPreferences &&
         other.showProgress == showProgress &&
-        other.useGuidedMode == useGuidedMode &&
         other.saveExaminationHistory == saveExaminationHistory &&
         other.historyRetentionDays == historyRetentionDays;
   }
@@ -186,7 +179,6 @@ class ConfessionAppSettings {
       baseSettings,
       examinationPreferences,
       showProgress,
-      useGuidedMode,
       saveExaminationHistory,
       historyRetentionDays,
     );
@@ -198,7 +190,6 @@ class ConfessionAppSettings {
         'baseSettings: $baseSettings, '
         'examinationPreferences: $examinationPreferences, '
         'showProgress: $showProgress, '
-        'useGuidedMode: $useGuidedMode, '
         'saveExaminationHistory: $saveExaminationHistory, '
         'historyRetentionDays: $historyRetentionDays'
         ')';

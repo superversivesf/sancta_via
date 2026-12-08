@@ -12,7 +12,6 @@ class AppConstants {
   // Storage keys
   static const String examinationPreferencesKey = 'examination_preferences';
   static const String settingsKey = 'app_settings';
-  static const String themeKey = 'theme_settings';
 
   // Asset paths
   static const String examinationsMetadataFile = 'examinations_metadata.json';

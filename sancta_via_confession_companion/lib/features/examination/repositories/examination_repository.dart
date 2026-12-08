@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:io';
 
 import '../models/examination_model.dart';
@@ -50,7 +49,6 @@ class ExaminationMetadata {
 class ExaminationRepository {
   static const String _examinationsFolder = 'examinations';
   static const String _metadataFileName = AppConstants.examinationsMetadataFile;
-  static const String _versionKey = 'examinations_version';
 
   // Get metadata for all available examinations
   Future<List<ExaminationMetadata>> getExaminationsMetadata() async {
@@ -88,17 +86,10 @@ class ExaminationRepository {
     final List<dynamic> examinationsJson = jsonData['examinations'];
 
     // Save version for future updates
-    _saveCurrentVersion(jsonData['version']);
 
     return examinationsJson
         .map((json) => ExaminationMetadata.fromJson(json))
         .toList();
-  }
-
-  // Save current version to SharedPreferences
-  Future<void> _saveCurrentVersion(String version) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_versionKey, version);
   }
 
   // Get all available examinations (full data)

@@ -5,7 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart' hide AppLogger;
 
 import '../models/confession_app_settings.dart';
-import '../features/examination/models/user_preferences_model.dart';
 import '../config/constants.dart';
 import '../utils/logger.dart';
 
@@ -196,10 +195,6 @@ class ConfessionAppSettingsNotifier
   }
 
   /// Update text scaling mode (delegates to base settings)
-  Future<void> setTextScalingMode(TextScalingMode mode) async {
-    await _ref.read(baseSettingsProvider.notifier).setTextScalingMode(mode);
-  }
-
   /// Update default language (delegates to base settings)
   Future<void> setDefaultLanguage(AppLanguage language) async {
     await _ref.read(baseSettingsProvider.notifier).setDefaultLanguage(language);
@@ -281,15 +276,6 @@ class ConfessionAppSettingsNotifier
   }
 
   /// Update guided mode
-  Future<void> setUseGuidedMode(bool useGuided) async {
-    state = state.copyWith(useGuidedMode: useGuided);
-    await _saveSettings();
-    AppLogger.debug(
-      'Use guided mode updated to: $useGuided',
-      'CONFESSION_SETTINGS',
-    );
-  }
-
   /// Update examination history saving
   Future<void> setSaveExaminationHistory(bool save) async {
     state = state.copyWith(saveExaminationHistory: save);
@@ -322,25 +308,13 @@ final confessionAppSettingsProvider =
 /// Convenience providers for backward compatibility and easy access
 
 /// Provider for text scale factor - backward compatibility with TextScaling class
-final textScaleFactorProvider = Provider<double>((ref) {
-  return ref.watch(confessionAppSettingsProvider).textScale;
-});
-
 /// Provider for default language - convenience access
-final confessionDefaultLanguageProvider = Provider<AppLanguage>((ref) {
-  return ref.watch(confessionAppSettingsProvider).defaultLanguage;
-});
-
 /// Provider for notifications enabled - convenience access
 final confessionNotificationsEnabledProvider = Provider<bool>((ref) {
   return ref.watch(confessionAppSettingsProvider).notificationsEnabled;
 });
 
 /// Provider for font size - convenience access
-final confessionFontSizeProvider = Provider<double>((ref) {
-  return ref.watch(confessionAppSettingsProvider).fontSize;
-});
-
 /// Provider for effective text scale factor
 final confessionEffectiveTextScaleProvider = Provider<double>((ref) {
   return ref.watch(confessionAppSettingsProvider).effectiveTextScaleFactor;
@@ -349,20 +323,8 @@ final confessionEffectiveTextScaleProvider = Provider<double>((ref) {
 /// Examination-specific providers
 
 /// Provider for favorite examination ids (raw ids; UI should use favoriteExaminationsProvider from examination_provider for models)
-final favoriteExaminationIdsProvider = Provider<List<String>>((ref) {
-  return ref.watch(confessionAppSettingsProvider).favoriteExaminationIds;
-});
-
 /// Provider for default examination id (raw id)
-final defaultExaminationIdProvider = Provider<String?>((ref) {
-  return ref.watch(confessionAppSettingsProvider).defaultExaminationId;
-});
-
 /// Provider for examination preferences
-final examinationPreferencesProvider = Provider<ExaminationPreferences>((ref) {
-  return ref.watch(confessionAppSettingsProvider).examinationPreferences;
-});
-
 /// App-specific feature providers
 
 /// Provider for progress visibility
@@ -371,10 +333,6 @@ final showProgressProvider = Provider<bool>((ref) {
 });
 
 /// Provider for guided mode
-final useGuidedModeProvider = Provider<bool>((ref) {
-  return ref.watch(confessionAppSettingsProvider).useGuidedMode;
-});
-
 /// Provider for examination history saving
 final saveExaminationHistoryProvider = Provider<bool>((ref) {
   return ref.watch(confessionAppSettingsProvider).saveExaminationHistory;

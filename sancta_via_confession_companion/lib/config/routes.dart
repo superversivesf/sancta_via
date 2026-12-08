@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../screens/home/home_screen.dart';
-import '../screens/settings/settings_screen.dart';
+import '../screens/settings/confession_settings_screen.dart';
 import '../features/examination/views/examination_list_screen.dart';
 import '../features/examination/views/examination_intro_screen.dart';
 import '../features/examination/views/examination_questions_screen.dart';
@@ -83,7 +83,7 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/settings',
       name: 'settings',
-      builder: (context, state) => const SettingsScreen(),
+      builder: (context, state) => const ConfessionSettingsScreen(),
     ),
   ],
 
