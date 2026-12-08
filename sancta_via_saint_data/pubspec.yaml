@@ -1,6 +1,7 @@
 name: saint_data
 description: Saint dataset, SQLite store, and search for Sancta Via apps
 publish_to: 'none'
+resolution: workspace
 version: 0.1.0
 environment:
   sdk: ^3.9.2

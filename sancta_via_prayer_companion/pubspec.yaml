@@ -1,6 +1,7 @@
 name: prayer_companion
 description: "Catholic prayer companion app with extensive collection of traditional prayers and devotions"
 publish_to: 'none'
+resolution: workspace
 
 # App Store Information
 app_store:

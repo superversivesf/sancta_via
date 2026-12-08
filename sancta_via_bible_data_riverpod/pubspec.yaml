@@ -17,6 +17,7 @@ topics:
 funding:
   - https://github.com/sponsors/superversive-ca
 
+resolution: workspace
 environment:
   sdk: ^3.9.2
   flutter: ">=3.9.2"

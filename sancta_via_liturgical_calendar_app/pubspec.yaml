@@ -1,6 +1,7 @@
 name: liturgical_calendar_app
 description: A focused Catholic liturgical calendar app with beautiful interface and detailed feast information
 publish_to: 'none'
+resolution: workspace
 
 # App Store Information
 app_store:

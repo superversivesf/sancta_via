@@ -1,6 +1,7 @@
 name: novena_companion
 description: "Catholic novena companion app with traditional nine-day prayer devotions and liturgical integration"
 publish_to: 'none'
+resolution: workspace
 
 # App Store Information
 app_store:

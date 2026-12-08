@@ -1,6 +1,7 @@
 name: saint_companion
 description: A focused Catholic saints companion app with searchable saint profiles, categories, favorites, and feast-day celebrations
 publish_to: 'none'
+resolution: workspace
 
 # App Store Information
 app_store:

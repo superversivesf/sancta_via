@@ -1,6 +1,7 @@
 name: bible_reading_app
 description: "Catholic Bible reading app with liturgical integration and multiple Bible translations"
 publish_to: 'none'
+resolution: workspace
 
 # App Store Information
 app_store:

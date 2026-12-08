@@ -1,6 +1,7 @@
 name: sancta_via_devotionals
 description: 'Offline Catholic devotionals: Today pipeline, guided prayer sessions, and commitment trackers'
 publish_to: 'none'
+resolution: workspace
 
 # Version: major.minor.patch+build
 version: 1.0.16+8
