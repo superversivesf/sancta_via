@@ -27,12 +27,13 @@ dev_dependencies:
   melos: ^8.10.2
   test: ^1.25.0
 
-# flutter_launcher_icons ^0.14.4 pins cli_util ^0.4.1 while melos 8 needs
-# >=0.5.0 — the ranges do not overlap. cli_util 0.5 is additive over 0.4
-# (the deprecated getSdkPath was kept), so the workspace root resolves the
-# shared 0.5.x line for both.
+# flutter_launcher_icons ^0.14.4 pins cli_util ^0.4.1 while the shared
+# workspace resolve needs a newer line for melos 8 (>=0.5.0) and coverage
+# 1.16 (dartExecutable). cli_util 0.6 keeps every pre-0.6 API (sdkPath /
+# getSdkPath remain, the deprecated getSdkPath only), so the root resolves
+# one 0.6.x line for all three.
 dependency_overrides:
-  cli_util: ^0.5.2
+  cli_util: ^0.6.2
   # One shared workspace resolve would otherwise upgrade the sqlite family
   # to versions whose FFI library lacks FTS4 (the saint_data schema uses
   # it). These are the versions the per-package locks were green with.
