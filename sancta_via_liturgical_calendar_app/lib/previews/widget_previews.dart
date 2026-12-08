@@ -13,10 +13,16 @@ List<LiturgicalDayData> _previewFeasts() {
     DateTime(2027, 1, 1),
     DateTime(2027, 3, 25),
   ];
-  return <LiturgicalDayData>[
-    for (final date in dates)
-      ?LiturgicalCalendarService.getDayForDate(date)
-  ];
+  final List<LiturgicalDayData> feasts = <LiturgicalDayData>[];
+  for (final DateTime date in dates) {
+    final LiturgicalDayData? day = LiturgicalCalendarService.getDayForDate(
+      date,
+    );
+    if (day != null) {
+      feasts.add(day);
+    }
+  }
+  return feasts;
 }
 
 @Preview(name: 'Upcoming feasts', group: 'Calendar', size: Size(420, 300))
