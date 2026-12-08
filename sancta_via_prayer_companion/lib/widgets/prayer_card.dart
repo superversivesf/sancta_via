@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/prayer.dart';
 import '../providers/prayer_app_settings_provider.dart';
-import '../providers/prayer_providers.dart';
 import '../providers/text_scaling_provider.dart';
 
 class PrayerCard extends ConsumerWidget {

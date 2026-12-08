@@ -256,9 +256,6 @@ final bibleAppSettingsProvider =
 /// Convenience providers for backward compatibility and easy access
 
 /// Provider for font size - backward compatibility
-final fontSizeProvider = Provider<double>((ref) {
-  return ref.watch(bibleAppSettingsProvider).fontSize;
-});
 
 /// Provider for Bible translation - backward compatibility
 final appSelectedBibleTranslationProvider = Provider<BibleTranslation>((ref) {

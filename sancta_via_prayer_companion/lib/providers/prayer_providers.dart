@@ -5,10 +5,8 @@ import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 import '../models/prayer.dart';
 import '../models/prayer_category.dart';
 import '../models/prayer_category_group.dart';
-import '../models/prayer_app_settings.dart';
 import '../repositories/prayer_repository.dart';
 import '../services/prayer_of_the_day_service.dart';
-import '../widgets/enhanced_prayer_text.dart';
 import 'prayer_app_settings_provider.dart';
 
 // NEW UNIFIED SYSTEM: Re-export new providers for direct use

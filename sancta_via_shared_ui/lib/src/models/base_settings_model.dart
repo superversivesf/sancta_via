@@ -42,22 +42,16 @@ class BaseSettingsModel {
   final bool notificationsEnabled;
 
   /// Whether to show liturgical color indicators
-  final bool showLiturgicalColors;
 
   /// Whether to enable haptic feedback
-  final bool hapticFeedbackEnabled;
 
   /// Whether to reduce motion for accessibility
-  final bool reduceMotion;
 
   const BaseSettingsModel({
     this.fontSize = 18.0,
     this.textScalingMode = TextScalingMode.normal,
     this.defaultLanguage = AppLanguage.english,
     this.notificationsEnabled = false,
-    this.showLiturgicalColors = true,
-    this.hapticFeedbackEnabled = true,
-    this.reduceMotion = false,
   });
 
   /// Create default settings
@@ -103,9 +97,6 @@ class BaseSettingsModel {
       textScalingMode: textScaling,
       defaultLanguage: language,
       notificationsEnabled: json['notificationsEnabled'] as bool? ?? false,
-      showLiturgicalColors: json['showLiturgicalColors'] as bool? ?? true,
-      hapticFeedbackEnabled: json['hapticFeedbackEnabled'] as bool? ?? true,
-      reduceMotion: json['reduceMotion'] as bool? ?? false,
     );
   }
 
@@ -116,9 +107,6 @@ class BaseSettingsModel {
       'textScalingMode': textScalingMode.index,
       'defaultLanguage': defaultLanguage.code,
       'notificationsEnabled': notificationsEnabled,
-      'showLiturgicalColors': showLiturgicalColors,
-      'hapticFeedbackEnabled': hapticFeedbackEnabled,
-      'reduceMotion': reduceMotion,
     };
   }
 
@@ -128,19 +116,12 @@ class BaseSettingsModel {
     TextScalingMode? textScalingMode,
     AppLanguage? defaultLanguage,
     bool? notificationsEnabled,
-    bool? showLiturgicalColors,
-    bool? hapticFeedbackEnabled,
-    bool? reduceMotion,
   }) {
     return BaseSettingsModel(
       fontSize: fontSize ?? this.fontSize,
       textScalingMode: textScalingMode ?? this.textScalingMode,
       defaultLanguage: defaultLanguage ?? this.defaultLanguage,
       notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
-      showLiturgicalColors: showLiturgicalColors ?? this.showLiturgicalColors,
-      hapticFeedbackEnabled:
-          hapticFeedbackEnabled ?? this.hapticFeedbackEnabled,
-      reduceMotion: reduceMotion ?? this.reduceMotion,
     );
   }
 
@@ -174,9 +155,7 @@ class BaseSettingsModel {
         other.textScalingMode == textScalingMode &&
         other.defaultLanguage == defaultLanguage &&
         other.notificationsEnabled == notificationsEnabled &&
-        other.showLiturgicalColors == showLiturgicalColors &&
-        other.hapticFeedbackEnabled == hapticFeedbackEnabled &&
-        other.reduceMotion == reduceMotion;
+        true;
   }
 
   @override
@@ -186,9 +165,6 @@ class BaseSettingsModel {
       textScalingMode,
       defaultLanguage,
       notificationsEnabled,
-      showLiturgicalColors,
-      hapticFeedbackEnabled,
-      reduceMotion,
     );
   }
 
@@ -198,10 +174,7 @@ class BaseSettingsModel {
         'fontSize: $fontSize, '
         'textScalingMode: $textScalingMode, '
         'defaultLanguage: $defaultLanguage, '
-        'notificationsEnabled: $notificationsEnabled, '
-        'showLiturgicalColors: $showLiturgicalColors, '
-        'hapticFeedbackEnabled: $hapticFeedbackEnabled, '
-        'reduceMotion: $reduceMotion'
+        'notificationsEnabled: $notificationsEnabled'
         ')';
   }
 }

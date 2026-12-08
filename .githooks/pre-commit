@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/usr/bin/env zsh
 # Rejects commits with unformatted Dart files — the same gate CI enforces
 # (dart format --output=none --set-exit-if-changed). Enable once per clone:
 #
@@ -10,11 +10,10 @@ if [ -z "$staged" ]; then
   exit 0
 fi
 
-# shellcheck disable=SC2086
 if ! dart format --output=none --set-exit-if-changed $staged; then
-  echo ""
+  echo "" >&2
   echo "✖ Staged Dart files are not formatted. Run:" >&2
-  echo "    dart format ${staged //$'\n'/ }" >&2
+  echo "    dart format" >&2
   echo "  …then stage them and commit again." >&2
   exit 1
 fi

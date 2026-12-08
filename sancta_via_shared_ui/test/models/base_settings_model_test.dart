@@ -39,9 +39,6 @@ void main() {
       expect(model.textScalingMode, equals(TextScalingMode.normal));
       expect(model.defaultLanguage, equals(AppLanguage.english));
       expect(model.notificationsEnabled, isFalse);
-      expect(model.showLiturgicalColors, isTrue);
-      expect(model.hapticFeedbackEnabled, isTrue);
-      expect(model.reduceMotion, isFalse);
     });
 
     test('fromJson parses valid JSON correctly', () {
@@ -50,18 +47,12 @@ void main() {
         'textScalingMode': 2,
         'defaultLanguage': 'la',
         'notificationsEnabled': true,
-        'showLiturgicalColors': false,
-        'hapticFeedbackEnabled': false,
-        'reduceMotion': true,
       };
       final model = BaseSettingsModel.fromJson(json);
       expect(model.fontSize, equals(20.0));
       expect(model.textScalingMode, equals(TextScalingMode.large));
       expect(model.defaultLanguage, equals(AppLanguage.latin));
       expect(model.notificationsEnabled, isTrue);
-      expect(model.showLiturgicalColors, isFalse);
-      expect(model.hapticFeedbackEnabled, isFalse);
-      expect(model.reduceMotion, isTrue);
     });
 
     test('fromJson handles missing fields with defaults', () {
@@ -101,18 +92,12 @@ void main() {
         textScalingMode: TextScalingMode.large,
         defaultLanguage: AppLanguage.spanish,
         notificationsEnabled: true,
-        showLiturgicalColors: false,
-        hapticFeedbackEnabled: false,
-        reduceMotion: true,
       );
       final json = model.toJson();
       expect(json['fontSize'], equals(22.0));
       expect(json['textScalingMode'], equals(2));
       expect(json['defaultLanguage'], equals('es'));
       expect(json['notificationsEnabled'], isTrue);
-      expect(json['showLiturgicalColors'], isFalse);
-      expect(json['hapticFeedbackEnabled'], isFalse);
-      expect(json['reduceMotion'], isTrue);
     });
 
     test('copyWith preserves unchanged fields', () {
@@ -134,17 +119,11 @@ void main() {
         textScalingMode: TextScalingMode.extraLarge,
         defaultLanguage: AppLanguage.spanish,
         notificationsEnabled: true,
-        showLiturgicalColors: false,
-        hapticFeedbackEnabled: false,
-        reduceMotion: true,
       );
       expect(copy.fontSize, equals(24.0));
       expect(copy.textScalingMode, equals(TextScalingMode.extraLarge));
       expect(copy.defaultLanguage, equals(AppLanguage.spanish));
       expect(copy.notificationsEnabled, isTrue);
-      expect(copy.showLiturgicalColors, isFalse);
-      expect(copy.hapticFeedbackEnabled, isFalse);
-      expect(copy.reduceMotion, isTrue);
     });
 
     test('effectiveTextScaleFactor combines scaling mode and font size', () {

@@ -69,24 +69,6 @@ class BaseSettingsNotifier extends StateNotifier<BaseSettingsModel> {
     await _saveSettings();
   }
 
-  /// Update liturgical colors visibility
-  Future<void> setShowLiturgicalColors(bool show) async {
-    state = state.copyWith(showLiturgicalColors: show);
-    await _saveSettings();
-  }
-
-  /// Update haptic feedback
-  Future<void> setHapticFeedbackEnabled(bool enabled) async {
-    state = state.copyWith(hapticFeedbackEnabled: enabled);
-    await _saveSettings();
-  }
-
-  /// Update reduce motion setting
-  Future<void> setReduceMotion(bool reduce) async {
-    state = state.copyWith(reduceMotion: reduce);
-    await _saveSettings();
-  }
-
   /// Reset all settings to defaults
   Future<void> resetToDefaults() async {
     state = BaseSettingsModel.defaults();
@@ -135,18 +117,6 @@ final defaultLanguageProvider = Provider<AppLanguage>((ref) {
 
 final notificationsEnabledProvider = Provider<bool>((ref) {
   return ref.watch(baseSettingsProvider).notificationsEnabled;
-});
-
-final showLiturgicalColorsProvider = Provider<bool>((ref) {
-  return ref.watch(baseSettingsProvider).showLiturgicalColors;
-});
-
-final hapticFeedbackEnabledProvider = Provider<bool>((ref) {
-  return ref.watch(baseSettingsProvider).hapticFeedbackEnabled;
-});
-
-final reduceMotionProvider = Provider<bool>((ref) {
-  return ref.watch(baseSettingsProvider).reduceMotion;
 });
 
 /// Combined text scale factor provider

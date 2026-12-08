@@ -52,7 +52,7 @@ melos:
       description: Link all packages and install dependencies.
 
     analyze:
-      run: melos exec --order-dependents --fail-fast -- flutter analyze --no-fatal-infos .
+      run: melos exec --order-dependents --fail-fast --concurrency 1 -- flutter analyze --no-fatal-infos .
       description: Run static analysis on all packages (fail-fast, dependency order).
 
     format:

@@ -56,13 +56,9 @@ class NovenaAppSettings {
       }
 
       final AppLanguage language = AppLanguage.english;
-      final bool showLiturgicalColors = true;
-
       baseSettings = BaseSettingsModel(
         fontSize: fontSize,
         defaultLanguage: language,
-        showLiturgicalColors: showLiturgicalColors,
-        // Other base settings use defaults for migration
       );
     }
 
@@ -111,9 +107,6 @@ class NovenaAppSettings {
   TextScalingMode get textScalingMode => baseSettings.textScalingMode;
   AppLanguage get defaultLanguage => baseSettings.defaultLanguage;
   bool get notificationsEnabled => baseSettings.notificationsEnabled;
-  bool get showLiturgicalColors => baseSettings.showLiturgicalColors;
-  bool get hapticFeedbackEnabled => baseSettings.hapticFeedbackEnabled;
-  bool get reduceMotion => baseSettings.reduceMotion;
   double get effectiveTextScaleFactor => baseSettings.effectiveTextScaleFactor;
 
   /// Get daily reminder time as TimeOfDay

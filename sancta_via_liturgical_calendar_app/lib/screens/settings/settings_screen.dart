@@ -113,33 +113,7 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   Widget _buildCalendarSpecificSettings(BuildContext context, WidgetRef ref) {
-    return Column(
-      children: [
-        // ═══════════════════════════════════════
-        // CALENDAR SETTINGS SECTION
-        // ═══════════════════════════════════════
-        const SettingsSectionHeader(title: 'Calendar Settings'),
-
-        // Calendar view preferences (future feature)
-        ListTile(
-          leading: const Icon(Icons.calendar_view_month),
-          title: const Text('Default View'),
-          subtitle: const Text('Month view (more options coming soon)'),
-          onTap: () => _showComingSoon(context, 'Calendar view options'),
-        ),
-
-        // Show/hide optional memorials (future feature)
-        const SwitchListTile(
-          secondary: Icon(Icons.visibility),
-          title: Text('Show Optional Memorials'),
-          subtitle: Text('Display optional memorial celebrations'),
-          value: true, // Default for now
-          onChanged: null, // Disabled for now
-        ),
-
-        const Divider(),
-      ],
-    );
+    return Column(children: []);
   }
 
   void _showComingSoon(BuildContext context, String feature) {
