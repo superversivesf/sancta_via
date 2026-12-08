@@ -13,7 +13,7 @@
 ///   chapters (skip rules, not dropped verses).
 ///
 /// Both USFM snapshots go through the shared rich parser
-/// (`../lib/usfm_parser.dart`) — the same parser `validate_sources.dart`
+/// (`../usfm_parser/usfm_parser.dart`) — the same parser `validate_sources.dart`
 /// counts with — so note-only verse markers (footnote/cross-ref bodies only,
 /// single or composite) produce NO verse, header lines never leak into verse
 /// text, and word attributes are dropped. CPDV verse text is used verbatim
@@ -42,13 +42,15 @@
 /// dart tools/build_bibles/bin/build_json.dart
 /// ```
 
+library;
+
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:archive/archive.dart';
 
 import 'package:bible_data/src/utils/bible_structure_validator.dart';
-import '../lib/usfm_parser.dart';
+import '../usfm_parser/usfm_parser.dart';
 
 const String _bookNamesRelativePath = 'tools/build_bibles/book_names.json';
 const String _expectedStructureRelativePath =

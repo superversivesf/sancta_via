@@ -5,7 +5,6 @@ import 'package:bible_reading_app/models/reading_plan.dart';
 import 'package:bible_reading_app/providers/reading_plan_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {

@@ -66,8 +66,7 @@ int fnv1a32(List<int> bytes, [int hash = _fnv1aBasis]) {
 }
 
 /// Computes the version stamp of bundled database asset bytes:
-/// `v1:<length>:<FNV-1a 32-bit digest over the first and last
-/// [_sampleSize] bytes>` (the entire asset when it is at most
+/// `v1:<length>:<fnv1a32(first,last-[_sampleSize]bytes)>` (the entire asset when it is at most
 /// [_sampleSize * 2] bytes). Byte length plus a sampled digest
 /// distinguishes changed app-shipped database assets without pulling a
 /// hashing package into the runtime dependency set.
@@ -223,8 +222,7 @@ Future<void> _ensureStampFresh({
 }) async {
   final File dbFile = File(dbPath);
   final File stampFile = File('$dbPath.stamp');
-  final String? storedStamp =
-      (await dbFile.exists() && await stampFile.exists())
+  final String? storedStamp = (dbFile.existsSync() && stampFile.existsSync())
       ? await stampFile.readAsString()
       : null;
 

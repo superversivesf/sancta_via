@@ -255,7 +255,7 @@ Future<ScrapeOutcome> runScrape({
   final List<String> written = <String>[];
   final http.Client client = clientFactory();
   // The production body extraction (used via fetchText's default).
-  String Function(String) extract = extractPlainText;
+  final String Function(String) extract = extractPlainText;
 
   // Pre-request pacing for EVERY scraped slug after the first — success,
   // failure, and resume all take the polite path (final-review #13). The

@@ -27,19 +27,19 @@ environment:
 dependencies:
   flutter: 
     sdk: flutter
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
   sancta_via_liturgical_calendar:
     path: ../sancta_via_liturgical_calendar
   sancta_via_shared_ui:
     path: ../sancta_via_shared_ui
-  flutter_riverpod: ^2.6.1
-  riverpod_annotation: ^2.6.1
 
 dev_dependencies:
-  flutter_test:
-    sdk: flutter
-  flutter_lints: ^6.0.0
   cider: ^0.2.8
   fake_async: ^1.3.1
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
 
 flutter:
   # No assets needed - liturgical data is embedded!

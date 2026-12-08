@@ -59,8 +59,7 @@ class DatabaseAssetCache {
   }
 
   /// Computes the version stamp of bundled database asset bytes:
-  /// `v1:<length>:<FNV-1a 32-bit digest over the first and last
-  /// [_sampleSize] bytes>`.
+  /// `v1:<length>:<fnv1a32(first,last-[_sampleSize])-bytes>`.
   static String computeStamp(Uint8List bytes) {
     int hash;
     if (bytes.length <= _sampleSize * 2) {
@@ -97,7 +96,7 @@ class DatabaseAssetCache {
       final Uint8List bytes = await loadAssetBytes(databaseAssetPath);
       final String stamp = computeStamp(bytes);
       final String? storedStamp =
-          (await dbFile.exists() && await stampFile.exists())
+          (dbFile.existsSync() && stampFile.existsSync())
           ? await stampFile.readAsString()
           : null;
 

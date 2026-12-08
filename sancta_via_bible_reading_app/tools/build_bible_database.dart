@@ -52,7 +52,7 @@ void main() async {
   }
 
   // Show final file size
-  final dbStats = await dbFile.stat();
+  final dbStats = dbFile.statSync();
   final dbSizeMB = (dbStats.size / (1024 * 1024)).toStringAsFixed(1);
   print('💾 Final database size: ${dbSizeMB}MB');
   print('🎉 Bible database build complete!');

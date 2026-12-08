@@ -15,7 +15,7 @@ List<LiturgicalDayData> _previewFeasts() {
   ];
   return <LiturgicalDayData>[
     for (final date in dates)
-      if (LiturgicalCalendarService.getDayForDate(date) case final day?) day,
+      ?LiturgicalCalendarService.getDayForDate(date)
   ];
 }
 

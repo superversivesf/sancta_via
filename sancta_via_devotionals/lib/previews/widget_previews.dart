@@ -11,7 +11,7 @@ Future<void> _noopString(String value) async {}
 Future<void> _noopDate(String item, DateTime date) async {}
 Future<void> _noopDuration(Duration duration) async {}
 
-final SessionStepActions _previewActions = SessionStepActions(
+const SessionStepActions _previewActions = SessionStepActions(
   onAdvance: _noop,
   onRecord: _noopInt,
   onToggleCheckpoint: _noopString,

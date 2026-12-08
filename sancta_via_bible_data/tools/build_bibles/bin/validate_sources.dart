@@ -7,7 +7,7 @@
 /// - validates that every source book key resolves to exactly the 73-book
 ///   canonical DB vocabulary, and vice versa (per-source bijection);
 /// - counts REAL verses per chapter for each translation with the shared
-///   USFM parser (`../lib/usfm_parser.dart`, also used by `build_json.dart`):
+///   USFM parser (`../usfm_parser/usfm_parser.dart`, also used by `build_json.dart`):
 ///   note-only verse markers (footnote/cross-ref bodies only, including
 ///   composite labels such as `\v 15-16`) produce no verse, and header lines
 ///   (`\d`/`\s\d` acrostics, section titles) never append to verse text.
@@ -43,12 +43,14 @@
 /// dart tools/build_bibles/bin/validate_sources.dart
 /// ```
 
+library;
+
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:archive/archive.dart';
 
-import '../lib/usfm_parser.dart';
+import '../usfm_parser/usfm_parser.dart';
 
 const String _bookNamesRelativePath = 'tools/build_bibles/book_names.json';
 const String _sourcesRelativeDir = 'assets/sources';
@@ -755,7 +757,7 @@ bool _isContiguousFromOne(List<int> numbers) {
 }
 
 /// Renders the manifest value:
-/// `{"translations": {"<id>": {"order": …, "chapters": …,
+/// The manifest shape: `{"translations": {id: {"order": n, "chapters": n,
 ///  "verseNumbers"?: {book: {chapter: [verses]}}, "referenceVerses": …}}}`,
 /// emitting `verseNumbers` only for translations that have gap chapters
 /// (engwebc only, in practice — drc and CPDV are gap-free hard stops).

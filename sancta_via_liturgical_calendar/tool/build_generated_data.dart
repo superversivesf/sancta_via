@@ -18,7 +18,7 @@ void main(List<String> args) async {
   print('🛠️  Script directory: ${scriptDir.path}');
 
   // Check if the romcal integration directory exists
-  if (!await scriptDir.exists()) {
+  if (!scriptDir.existsSync()) {
     print(
       '❌ Error: RomCal integration directory not found at ${scriptDir.path}',
     );
@@ -66,12 +66,12 @@ void main(List<String> args) async {
       final generatedDir = Directory(
         '${originalDir.path}/lib/src/data/generated',
       );
-      if (await generatedDir.exists()) {
+      if (generatedDir.existsSync()) {
         final files = await generatedDir.list().toList();
         print('\n📁 Generated files:');
         for (final file in files) {
           if (file is File && file.path.endsWith('.dart')) {
-            final stat = await file.stat();
+            final stat = file.statSync();
             final sizeKb = (stat.size / 1024).toStringAsFixed(1);
             print('   📄 ${file.uri.pathSegments.last} (${sizeKb}KB)');
           }

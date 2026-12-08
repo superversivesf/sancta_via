@@ -1,7 +1,6 @@
 import 'package:bible_reading_app/providers/book_provider.dart';
 import 'package:bible_reading_app/screens/chapter_selection/chapter_selection_screen.dart';
 import 'package:bible_reading_app/screens/verse_selection/verse_selection_screen.dart';
-import 'package:bible_data/bible_data.dart';
 import 'package:bible_data_riverpod/bible_data_riverpod.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';

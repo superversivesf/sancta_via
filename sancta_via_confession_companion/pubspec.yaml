@@ -29,41 +29,45 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
-  flutter:
-    sdk: flutter
-
-  # Sancta Via packages - LOCAL DEVELOPMENT VERSIONS
-  sancta_via_shared_ui:
-    path: ../sancta_via_shared_ui
-  sancta_via_liturgical_calendar:
-    path: ../sancta_via_liturgical_calendar
-  sancta_via_liturgical_calendar_riverpod:
-    path: ../sancta_via_liturgical_calendar_riverpod
-
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
 
+  flutter:
+    sdk: flutter
+
   # State Management
   flutter_riverpod: ^2.6.1
+
+  # Storage
+  flutter_secure_storage: ^9.2.4
 
   # Navigation
   go_router: ^15.1.2
 
-  # Storage
-  shared_preferences: ^2.5.3
-  flutter_secure_storage: ^9.2.4
-  path_provider: ^2.1.5
-
   # Utils
   intl: ^0.20.2
-  uuid: ^4.5.1
   package_info_plus: ^8.3.0
+  path_provider: ^2.1.5
+
+  # Sancta Via packages - LOCAL DEVELOPMENT VERSIONS
+  sancta_via_liturgical_calendar:
+    path: ../sancta_via_liturgical_calendar
+  sancta_via_liturgical_calendar_riverpod:
+    path: ../sancta_via_liturgical_calendar_riverpod
+  sancta_via_shared_ui:
+    path: ../sancta_via_shared_ui
+
+  # Storage
+  shared_preferences: ^2.5.3
+
+  # Utils
+  uuid: ^4.5.1
 
 dev_dependencies:
+  cider: ^0.2.8
+
   flutter_launcher_icons: ^0.14.4
-  flutter_test:
-    sdk: flutter
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -71,7 +75,9 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
-  cider: ^0.2.8
+
+  flutter_test:
+    sdk: flutter
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

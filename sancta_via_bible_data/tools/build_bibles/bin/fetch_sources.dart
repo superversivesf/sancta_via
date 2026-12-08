@@ -85,6 +85,8 @@
 /// dart tools/build_bibles/bin/fetch_sources.dart --smoke
 /// ```
 
+library;
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';

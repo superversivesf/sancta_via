@@ -6,7 +6,6 @@ import 'package:confession_companion/features/examination/providers/examination_
 import 'package:confession_companion/features/examination/repositories/examination_repository.dart';
 import 'package:confession_companion/features/examination/views/examination_summary_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sancta_via_liturgical_calendar_riverpod/sancta_via_liturgical_calendar_riverpod.dart';

@@ -98,12 +98,12 @@ class CurrentDayCard extends ConsumerWidget {
             const SizedBox(height: 12),
 
             if (currentDay != null) ...[
-              _InfoRow('Celebration', liturgicalInfo['celebration']!, color),
-              _InfoRow('Season', liturgicalInfo['season']!, color),
-              _InfoRow('Rank', liturgicalInfo['rank']!, color),
-              _InfoRow('Color', liturgicalInfo['color']!, color),
-              _InfoRow('Cycle', liturgicalInfo['cycle']!, color),
-              _InfoRow('Psalter Week', liturgicalInfo['psalterWeek']!, color),
+              _infoRow('Celebration', liturgicalInfo['celebration']!, color),
+              _infoRow('Season', liturgicalInfo['season']!, color),
+              _infoRow('Rank', liturgicalInfo['rank']!, color),
+              _infoRow('Color', liturgicalInfo['color']!, color),
+              _infoRow('Cycle', liturgicalInfo['cycle']!, color),
+              _infoRow('Psalter Week', liturgicalInfo['psalterWeek']!, color),
 
               if (currentDay.celebration.prioritized)
                 Container(
@@ -129,7 +129,7 @@ class CurrentDayCard extends ConsumerWidget {
     );
   }
 
-  Widget _InfoRow(String label, String value, Color color) {
+  Widget _infoRow(String label, String value, Color color) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Row(
@@ -491,13 +491,13 @@ class AnalyticsCard extends ConsumerWidget {
             Row(
               children: [
                 Expanded(
-                  child: _StatItem(
+                  child: _statItem(
                     'Total Years',
                     '${globalStats['totalYears']}',
                   ),
                 ),
                 Expanded(
-                  child: _StatItem('Total Days', '${globalStats['totalDays']}'),
+                  child: _statItem('Total Days', '${globalStats['totalDays']}'),
                 ),
               ],
             ),
@@ -505,13 +505,13 @@ class AnalyticsCard extends ConsumerWidget {
             Row(
               children: [
                 Expanded(
-                  child: _StatItem(
+                  child: _statItem(
                     'Prioritized',
                     '${globalStats['totalPrioritizedCelebrations']}',
                   ),
                 ),
                 Expanded(
-                  child: _StatItem(
+                  child: _statItem(
                     'This Year',
                     '${yearAnalytics['prioritizedCount']}',
                   ),
@@ -524,7 +524,7 @@ class AnalyticsCard extends ConsumerWidget {
     );
   }
 
-  Widget _StatItem(String label, String value) {
+  Widget _statItem(String label, String value) {
     return Column(
       children: [
         Text(

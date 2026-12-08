@@ -96,7 +96,7 @@ class PrayerSettingsScreen extends ConsumerWidget {
                 // Placeholder notification toggles removed (consult P1-4):
                 // the shared master toggle above is the real, persisted
                 // control.
-                NotificationsSettings(
+                const NotificationsSettings(
                   subtitle: 'Prayer reminders and liturgical notifications',
                 ),
 

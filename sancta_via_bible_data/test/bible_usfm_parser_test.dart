@@ -1,6 +1,6 @@
 import 'package:test/test.dart';
 
-import '../tools/build_bibles/lib/usfm_parser.dart';
+import '../tools/build_bibles/usfm_parser/usfm_parser.dart';
 
 void main() {
   group('parseUsfmBook', () {

@@ -2,7 +2,6 @@ import 'package:confession_companion/features/examination/data/examinations.dart
 import 'package:confession_companion/features/examination/models/examination_response_status.dart';
 import 'package:confession_companion/features/examination/models/examination_session_model.dart';
 import 'package:confession_companion/features/examination/providers/examination_provider.dart';
-import 'package:confession_companion/features/examination/providers/examination_session_provider.dart';
 import 'package:confession_companion/features/examination/repositories/examination_repository.dart';
 import 'package:confession_companion/features/examination/views/examination_questions_screen.dart';
 import 'package:confession_companion/providers/text_scaling_provider.dart';

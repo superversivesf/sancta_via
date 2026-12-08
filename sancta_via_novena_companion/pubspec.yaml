@@ -54,15 +54,15 @@ dependencies:
   uuid: ^4.5.1
 
 dev_dependencies:
-  cider: ^0.2.8
   # FFI-backed SQLite for widget tests: the novena database initializes on
   # the '/novenas' route, which needs a real (test-safe) sqlite implementation.
-  sqflite_common_ffi: ^2.3.3
+  cider: ^0.2.8
   flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
   mocktail: ^1.0.4
+  sqflite_common_ffi: ^2.3.3
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

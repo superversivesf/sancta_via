@@ -97,7 +97,7 @@ class SqliteBibleLoader implements BibleLoader {
             final dbPath = path.join(documentsPath, 'bibles.db');
             final dbFile = File(dbPath);
 
-            if (await dbFile.exists()) {
+            if (dbFile.existsSync()) {
               await dbFile.delete();
               AppLogger.loader(
                 'Deleted corrupted database file',
@@ -400,7 +400,7 @@ class SqliteBibleLoader implements BibleLoader {
       final dbPath = path.join(documentsPath, 'bibles.db');
       final dbFile = File(dbPath);
 
-      if (await dbFile.exists()) {
+      if (dbFile.existsSync()) {
         await dbFile.delete();
         AppLogger.loader('✅ Database reset successfully');
       }
