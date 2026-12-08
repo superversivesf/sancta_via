@@ -236,3 +236,12 @@ Use the unified `[App]SettingsProvider` (NotifierProvider) which:
 1. `dart format .` — CI enforces `dart format --set-exit-if-changed` — run `melos run format` locally.
 2. `flutter analyze`
 3. `flutter test`
+
+### Format pre-commit hook
+
+A checked-in hook rejects unformatted Dart files at commit time. Enable it
+once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```

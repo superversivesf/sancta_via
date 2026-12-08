@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Rejects commits with unformatted Dart files — the same gate CI enforces
+# (dart format --output=none --set-exit-if-changed). Enable once per clone:
+#
+#   git config core.hooksPath .githooks
+set -euo pipefail
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR -- '*.dart')
+if [ -z "$staged" ]; then
+  exit 0
+fi
+
+# shellcheck disable=SC2086
+if ! dart format --output=none --set-exit-if-changed $staged; then
+  echo ""
+  echo "✖ Staged Dart files are not formatted. Run:" >&2
+  echo "    dart format ${staged //$'\n'/ }" >&2
+  echo "  …then stage them and commit again." >&2
+  exit 1
+fi
