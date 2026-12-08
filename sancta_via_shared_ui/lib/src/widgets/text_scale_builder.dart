@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 /// Builder wrapper for `MaterialApp.builder` that applies the house text-scale
-/// composition: a `MediaQuery.withClampedTextScaling` clamp (0.8–2.0) plus the
-/// app's effective text scale applied to the whole tree.
+/// composition: the platform accessibility scale multiplied by the app's
+/// effective text scale, clamped to 0.8–2.0.
 ///
 /// Used by every console app so large system text (iOS "Larger Text",
 /// Android "Font size") is honored and bounded consistently; three apps
@@ -16,14 +16,14 @@ Widget textScaleClampedBuilder(
   BuildContext context,
   Widget? child,
 ) {
-  return MediaQuery.withClampedTextScaling(
-    minScaleFactor: 0.8,
-    maxScaleFactor: 2.0,
-    child: MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(textScaler: TextScaler.linear(effectiveScale)),
-      child: child!,
-    ),
+  final mediaQuery = MediaQuery.of(context);
+  final platformScale = mediaQuery.textScaler.scale(1.0);
+  final composedScale = (platformScale * effectiveScale)
+      .clamp(0.8, 2.0)
+      .toDouble();
+
+  return MediaQuery(
+    data: mediaQuery.copyWith(textScaler: TextScaler.linear(composedScale)),
+    child: child ?? const SizedBox.shrink(),
   );
 }

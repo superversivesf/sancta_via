@@ -21,7 +21,7 @@ extension BibleTextScaling on TextScaling {
     double lineHeight = 1.6,
   }) {
     final baseStyle = TextStyle(
-      fontSize: baseFontSize,
+      fontSize: 18,
       height: lineHeight,
       color: color ?? Theme.of(context).colorScheme.onSurface,
     );

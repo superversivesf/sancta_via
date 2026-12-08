@@ -12,73 +12,60 @@ class TextScaling {
   const TextScaling({required this.baseFontSize});
 
   /// Scale factor relative to the 18pt baseline, clamped to 0.67–1.5.
+  ///
+  /// The app-level `MediaQuery` scaler owns text scaling. Keep this for
+  /// layout decisions such as icon size and tile density so the preference is
+  /// not applied a second time through `scaled*` styles.
   double get scaleFactor => (baseFontSize / 18.0).clamp(0.67, 1.5);
 
+  TextStyle _themeStyle(TextStyle? style, double fallbackSize) {
+    return style ?? TextStyle(fontSize: fallbackSize);
+  }
+
   TextStyle scaledDisplayLarge(BuildContext context) =>
-      (Theme.of(context).textTheme.displayLarge ??
-              const TextStyle(fontSize: 57))
-          .copyWith(fontSize: 57 * (scaleFactor * 0.9));
+      _themeStyle(Theme.of(context).textTheme.displayLarge, 57);
 
   TextStyle scaledDisplayMedium(BuildContext context) =>
-      (Theme.of(context).textTheme.displayMedium ??
-              const TextStyle(fontSize: 45))
-          .copyWith(fontSize: 45 * (scaleFactor * 0.9));
+      _themeStyle(Theme.of(context).textTheme.displayMedium, 45);
 
   TextStyle scaledDisplaySmall(BuildContext context) =>
-      (Theme.of(context).textTheme.displaySmall ??
-              const TextStyle(fontSize: 36))
-          .copyWith(fontSize: 36 * (scaleFactor * 0.95));
+      _themeStyle(Theme.of(context).textTheme.displaySmall, 36);
 
   TextStyle scaledHeadlineLarge(BuildContext context) =>
-      (Theme.of(context).textTheme.headlineLarge ??
-              const TextStyle(fontSize: 32))
-          .copyWith(fontSize: 32 * scaleFactor);
+      _themeStyle(Theme.of(context).textTheme.headlineLarge, 32);
 
   TextStyle scaledHeadlineMedium(BuildContext context) =>
-      (Theme.of(context).textTheme.headlineMedium ??
-              const TextStyle(fontSize: 28))
-          .copyWith(fontSize: 28 * scaleFactor);
+      _themeStyle(Theme.of(context).textTheme.headlineMedium, 28);
 
   TextStyle scaledHeadlineSmall(BuildContext context) =>
-      (Theme.of(context).textTheme.headlineSmall ??
-              const TextStyle(fontSize: 24))
-          .copyWith(fontSize: 24 * scaleFactor);
+      _themeStyle(Theme.of(context).textTheme.headlineSmall, 24);
 
   TextStyle scaledTitleLarge(BuildContext context) =>
-      (Theme.of(context).textTheme.titleLarge ?? const TextStyle(fontSize: 22))
-          .copyWith(fontSize: 22 * scaleFactor);
+      _themeStyle(Theme.of(context).textTheme.titleLarge, 22);
 
   TextStyle scaledTitleMedium(BuildContext context) =>
-      (Theme.of(context).textTheme.titleMedium ?? const TextStyle(fontSize: 16))
-          .copyWith(fontSize: 16 * scaleFactor);
+      _themeStyle(Theme.of(context).textTheme.titleMedium, 16);
 
   TextStyle scaledTitleSmall(BuildContext context) =>
-      (Theme.of(context).textTheme.titleSmall ?? const TextStyle(fontSize: 14))
-          .copyWith(fontSize: 14 * scaleFactor);
+      _themeStyle(Theme.of(context).textTheme.titleSmall, 14);
 
   TextStyle scaledBodyLarge(BuildContext context) =>
-      (Theme.of(context).textTheme.bodyLarge ?? const TextStyle(fontSize: 16))
-          .copyWith(fontSize: 16 * scaleFactor);
+      _themeStyle(Theme.of(context).textTheme.bodyLarge, 16);
 
   TextStyle scaledBodyMedium(BuildContext context) =>
-      (Theme.of(context).textTheme.bodyMedium ?? const TextStyle(fontSize: 14))
-          .copyWith(fontSize: 14 * scaleFactor);
+      _themeStyle(Theme.of(context).textTheme.bodyMedium, 14);
 
   TextStyle scaledBodySmall(BuildContext context) =>
-      (Theme.of(context).textTheme.bodySmall ?? const TextStyle(fontSize: 12))
-          .copyWith(fontSize: 12 * scaleFactor);
+      _themeStyle(Theme.of(context).textTheme.bodySmall, 12);
 
   TextStyle scaledLabelLarge(BuildContext context) =>
-      (Theme.of(context).textTheme.labelLarge ?? const TextStyle(fontSize: 14))
-          .copyWith(fontSize: 14 * scaleFactor);
+      _themeStyle(Theme.of(context).textTheme.labelLarge, 14);
 
   TextStyle scaledLabelMedium(BuildContext context) =>
-      (Theme.of(context).textTheme.labelMedium ?? const TextStyle(fontSize: 12))
-          .copyWith(fontSize: 12 * scaleFactor);
+      _themeStyle(Theme.of(context).textTheme.labelMedium, 12);
 
   TextStyle scaledLabelSmall(BuildContext context) =>
-      (Theme.of(context).textTheme.labelSmall ?? const TextStyle(fontSize: 11))
-          .copyWith(fontSize: 11 * scaleFactor);
+      _themeStyle(Theme.of(context).textTheme.labelSmall, 11);
 }
 
 /// App-specific extensions live in their apps (bible: scaledBibleText,

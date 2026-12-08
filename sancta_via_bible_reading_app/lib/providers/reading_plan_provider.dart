@@ -44,12 +44,16 @@ final hasReadTodayProvider = Provider<bool>((ref) {
 });
 
 class ReadingPlanManagerNotifier extends StateNotifier<ReadingPlanManager> {
-  ReadingPlanManagerNotifier({Map<String, int> Function()? chapterCounts})
-    : _chapterCounts =
-          chapterCounts ??
-          (() => BibleChapterCatalog.forTranslation(BibleTranslation.cpdv)),
-      super(ReadingPlanManager.empty()) {
-    _loadPlans();
+  ReadingPlanManagerNotifier({
+    Map<String, int> Function()? chapterCounts,
+    bool loadOnStart = true,
+  }) : _chapterCounts =
+           chapterCounts ??
+           (() => BibleChapterCatalog.forTranslation(BibleTranslation.cpdv)),
+       super(ReadingPlanManager.empty()) {
+    if (loadOnStart) {
+      _loadPlans();
+    }
   }
 
   final Map<String, int> Function() _chapterCounts;

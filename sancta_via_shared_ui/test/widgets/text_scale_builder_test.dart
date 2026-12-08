@@ -54,6 +54,58 @@ void main() {
       expect(mediaQuery, isNotNull);
       expect(mediaQuery!.data.textScaler, equals(const TextScaler.linear(1.5)));
     });
+
+    testWidgets('composes the platform scale with the app scale', (
+      tester,
+    ) async {
+      double? effectiveScale;
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
+          child: Builder(
+            builder: (context) => textScaleClampedBuilder(
+              1.2,
+              context,
+              Builder(
+                builder: (innerContext) {
+                  effectiveScale =
+                      MediaQuery.textScalerOf(innerContext).scale(10) / 10;
+                  return const SizedBox.shrink();
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(effectiveScale, closeTo(1.8, 0.0001));
+    });
+
+    testWidgets('clamps the composed scale to the documented maximum', (
+      tester,
+    ) async {
+      double? effectiveScale;
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
+          child: Builder(
+            builder: (context) => textScaleClampedBuilder(
+              1.5,
+              context,
+              Builder(
+                builder: (innerContext) {
+                  effectiveScale =
+                      MediaQuery.textScalerOf(innerContext).scale(10) / 10;
+                  return const SizedBox.shrink();
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(effectiveScale, closeTo(2.0, 0.0001));
+    });
   });
 
   group('SettingsSectionHeader', () {

@@ -34,18 +34,22 @@ class AppTheme {
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
           fontFamily: 'Crimson',
+          package: 'sancta_via_shared_ui',
           fontWeight: FontWeight.bold,
         ),
         headlineMedium: TextStyle(
           fontFamily: 'Crimson',
+          package: 'sancta_via_shared_ui',
           fontWeight: FontWeight.bold,
         ),
         titleLarge: TextStyle(
           fontFamily: 'Crimson',
+          package: 'sancta_via_shared_ui',
           fontWeight: FontWeight.w600,
         ),
         titleMedium: TextStyle(
           fontFamily: 'Crimson',
+          package: 'sancta_via_shared_ui',
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -83,18 +87,22 @@ class AppTheme {
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
           fontFamily: 'Crimson',
+          package: 'sancta_via_shared_ui',
           fontWeight: FontWeight.bold,
         ),
         headlineMedium: TextStyle(
           fontFamily: 'Crimson',
+          package: 'sancta_via_shared_ui',
           fontWeight: FontWeight.bold,
         ),
         titleLarge: TextStyle(
           fontFamily: 'Crimson',
+          package: 'sancta_via_shared_ui',
           fontWeight: FontWeight.w600,
         ),
         titleMedium: TextStyle(
           fontFamily: 'Crimson',
+          package: 'sancta_via_shared_ui',
           fontWeight: FontWeight.w600,
         ),
       ),

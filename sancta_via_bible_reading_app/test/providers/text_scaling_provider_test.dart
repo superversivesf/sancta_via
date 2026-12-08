@@ -1,0 +1,25 @@
+import 'package:bible_reading_app/providers/text_scaling_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  testWidgets('scaledBibleText leaves the app factor to the global scaler', (
+    tester,
+  ) async {
+    late TextStyle style;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) {
+            style = const TextScaling(
+              baseFontSize: 36,
+            ).scaledBibleText(context);
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+
+    expect(style.fontSize, 18);
+  });
+}

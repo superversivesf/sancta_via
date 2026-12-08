@@ -180,5 +180,21 @@ void main() {
         expect(advanced.currentChapter, 16);
       },
     );
+
+    test('loadOnStart false keeps deterministic preview state', () async {
+      final notifier = ReadingPlanManagerNotifier(loadOnStart: false);
+      addTearDown(notifier.dispose);
+      final previewManager = ReadingPlanManager(
+        plans: const <ReadingPlan>[],
+        lastUpdated: DateTime(2026),
+        hasReadAnythingToday: true,
+        lastResetDate: DateTime(2026),
+      );
+
+      notifier.state = previewManager;
+      await Future<void>.delayed(Duration.zero);
+
+      expect(notifier.state, same(previewManager));
+    });
   });
 }

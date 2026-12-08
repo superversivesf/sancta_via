@@ -21,7 +21,7 @@ extension PrayerTextScaling on TextScaling {
     Color? color,
   }) {
     final baseStyle = TextStyle(
-      fontSize: baseFontSize,
+      fontSize: 18,
       height: language == 'Latin' ? 1.8 : 1.6,
       fontStyle: language != 'English' ? FontStyle.italic : FontStyle.normal,
       fontFamily: language == 'Latin' ? 'serif' : null,
