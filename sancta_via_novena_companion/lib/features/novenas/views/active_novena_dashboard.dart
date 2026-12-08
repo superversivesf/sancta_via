@@ -191,11 +191,15 @@ class ActiveNovenaDashboard extends ConsumerWidget {
                     : Theme.of(context).colorScheme.secondary,
               ),
               const SizedBox(width: 8),
-              Text(
-                'Today\'s Prayer',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              Flexible(
+                child: Text(
+                  'Today\'s Prayer',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ],
           ),
@@ -292,26 +296,32 @@ class ActiveNovenaDashboard extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildStatItem(
-                context,
-                'Completed',
-                completedCount.toString(),
-                Icons.check_circle,
-                Theme.of(context).colorScheme.tertiary,
+              Expanded(
+                child: _buildStatItem(
+                  context,
+                  'Completed',
+                  completedCount.toString(),
+                  Icons.check_circle,
+                  Theme.of(context).colorScheme.tertiary,
+                ),
               ),
-              _buildStatItem(
-                context,
-                'Remaining',
-                (9 - completedCount).toString(),
-                Icons.schedule,
-                Theme.of(context).colorScheme.primary,
+              Expanded(
+                child: _buildStatItem(
+                  context,
+                  'Remaining',
+                  (9 - completedCount).toString(),
+                  Icons.schedule,
+                  Theme.of(context).colorScheme.primary,
+                ),
               ),
-              _buildStatItem(
-                context,
-                'Current Day',
-                activeNovena.spiritualDay.toString(),
-                Icons.today,
-                Theme.of(context).colorScheme.secondary,
+              Expanded(
+                child: _buildStatItem(
+                  context,
+                  'Current Day',
+                  activeNovena.spiritualDay.toString(),
+                  Icons.today,
+                  Theme.of(context).colorScheme.secondary,
+                ),
               ),
             ],
           ),
