@@ -231,7 +231,8 @@ class VerseSelectionScreen extends ConsumerWidget {
                         width: 1,
                       ),
                     ),
-                    child: Center(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
                       child: Text(
                         verseNumber.toString(),
                         style: textScaling

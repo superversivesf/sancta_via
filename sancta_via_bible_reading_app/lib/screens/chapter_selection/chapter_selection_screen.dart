@@ -194,7 +194,8 @@ class ChapterSelectionScreen extends ConsumerWidget {
                         width: 1,
                       ),
                     ),
-                    child: Center(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
                       child: Text(
                         chapterNumber.toString(),
                         style: textScaling
