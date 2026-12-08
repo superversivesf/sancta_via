@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:bible_data/bible_data.dart' hide AppLogger;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -7,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../models/reading_plan.dart';
 import '../services/user_message_service.dart';
 import '../utils/logger.dart';
+import 'app_providers.dart';
 
 /// Custom exception for reading plan errors
 class ReadingPlanException implements Exception {
@@ -22,7 +24,11 @@ final readingPlanManagerProvider =
     StateNotifierProvider<ReadingPlanManagerNotifier, ReadingPlanManager>((
       ref,
     ) {
-      return ReadingPlanManagerNotifier();
+      return ReadingPlanManagerNotifier(
+        chapterCounts: () => BibleChapterCatalog.forTranslation(
+          ref.read(appSelectedBibleTranslationProvider),
+        ),
+      );
     });
 
 /// Provider to get all active reading plans (up to 5)
@@ -38,9 +44,15 @@ final hasReadTodayProvider = Provider<bool>((ref) {
 });
 
 class ReadingPlanManagerNotifier extends StateNotifier<ReadingPlanManager> {
-  ReadingPlanManagerNotifier() : super(ReadingPlanManager.empty()) {
+  ReadingPlanManagerNotifier({Map<String, int> Function()? chapterCounts})
+    : _chapterCounts =
+          chapterCounts ??
+          (() => BibleChapterCatalog.forTranslation(BibleTranslation.cpdv)),
+      super(ReadingPlanManager.empty()) {
     _loadPlans();
   }
+
+  final Map<String, int> Function() _chapterCounts;
 
   static const String _storageKey = 'reading_plan_manager_v2';
   static const String _legacyStorageKey =
@@ -160,7 +172,12 @@ class ReadingPlanManagerNotifier extends StateNotifier<ReadingPlanManager> {
   /// Create a new reading plan
   Future<void> createPlan(ReadingPlan plan, {Color? successColor}) async {
     try {
-      state = state.addPlan(plan);
+      final planWithCounts = plan.progress.chapterCounts.isEmpty
+          ? plan.copyWith(
+              progress: plan.progress.copyWith(chapterCounts: _chapterCounts()),
+            )
+          : plan;
+      state = state.addPlan(planWithCounts);
       await _savePlans();
       _showSuccessMessage(
         'Reading plan "${plan.name}" created!',
@@ -350,7 +367,12 @@ class ReadingPlanManagerNotifier extends StateNotifier<ReadingPlanManager> {
   Future<void> resetProgress(String planId, {Color? successColor}) async {
     try {
       final plan = state.plans.firstWhere((p) => p.id == planId);
-      final newProgress = ReadingProgress.start(plan.collection);
+      final newProgress = ReadingProgress.start(
+        plan.collection,
+        chapterCounts: plan.progress.chapterCounts.isNotEmpty
+            ? plan.progress.chapterCounts
+            : _chapterCounts(),
+      );
       final resetPlan = plan.copyWith(progress: newProgress, completedAt: null);
       await updatePlan(resetPlan);
       _showSuccessMessage(
@@ -556,44 +578,18 @@ class ReadingPlanManagerNotifier extends StateNotifier<ReadingPlanManager> {
     }
   }
 
-  /// Map of Bible book names to their chapter counts
-  /// Includes deuterocanonical books for Catholic canon
-  static const Map<String, int> _chapterCounts = {
-    // Old Testament (Protestant canon)
-    'Genesis': 50,
-    'Exodus': 40,
-    'Leviticus': 27,
-    'Numbers': 36,
-    'Deuteronomy': 34,
-    'Joshua': 24, 'Judges': 21, 'Ruth': 4, '1 Samuel': 31, '2 Samuel': 24,
-    '1 Kings': 22, '2 Kings': 25, '1 Chronicles': 29, '2 Chronicles': 36,
-    'Ezra': 10, 'Nehemiah': 13, 'Esther': 10, 'Job': 42, 'Psalms': 150,
-    'Proverbs': 31, 'Ecclesiastes': 12, 'Song of Songs': 8, 'Isaiah': 66,
-    'Jeremiah': 52, 'Lamentations': 5, 'Ezekiel': 48, 'Daniel': 12,
-    'Hosea': 14, 'Joel': 3, 'Amos': 9, 'Obadiah': 1, 'Jonah': 4,
-    'Micah': 7, 'Nahum': 3, 'Habakkuk': 3, 'Zephaniah': 3, 'Haggai': 2,
-    'Zechariah': 14, 'Malachi': 4,
-    // Deuterocanonical books (Catholic canon)
-    'Tobit': 14, 'Judith': 16, 'Wisdom': 19, 'Sirach': 51, 'Baruch': 6,
-    '1 Maccabees': 16, '2 Maccabees': 15,
-    // New Testament
-    'Matthew': 28, 'Mark': 16, 'Luke': 24, 'John': 21, 'Acts': 28,
-    'Romans': 16, '1 Corinthians': 16, '2 Corinthians': 13, 'Galatians': 6,
-    'Ephesians': 6, 'Philippians': 4, 'Colossians': 4, '1 Thessalonians': 5,
-    '2 Thessalonians': 3, '1 Timothy': 6, '2 Timothy': 4, 'Titus': 3,
-    'Philemon': 1, 'Hebrews': 13, 'James': 5, '1 Peter': 5, '2 Peter': 3,
-    '1 John': 5, '2 John': 1, '3 John': 1, 'Jude': 1, 'Revelation of John': 22,
-  };
-
   /// Advance reading progress by one chapter
   ReadingProgress _advanceProgress(ReadingProgress current) {
     var currentChapter = current.currentChapter;
     var bookIndex = current.bookIndex;
     var currentBook = current.currentBook;
 
-    // Get the chapter count for the current book
-    final bookChapterCount =
-        _chapterCounts[currentBook] ?? 30; // Fallback to 30
+    // Get the chapter count captured by the plan (or the current catalog for
+    // legacy plans that predate the snapshot).
+    final counts = current.chapterCounts.isNotEmpty
+        ? current.chapterCounts
+        : _chapterCounts();
+    final bookChapterCount = counts[currentBook] ?? 30;
 
     // Check if we can stay in the current book
     if (currentChapter < bookChapterCount) {

@@ -100,7 +100,7 @@ enum BookCollection {
           'Psalms',
           'Proverbs',
           'Ecclesiastes',
-          'Song of Songs',
+          'Song of Solomon',
           'Wisdom',
           'Sirach',
           'Isaiah', 'Jeremiah', 'Lamentations', 'Baruch', 'Ezekiel', 'Daniel',
@@ -177,7 +177,7 @@ enum BookCollection {
           'Psalms',
           'Proverbs',
           'Ecclesiastes',
-          'Song of Songs',
+          'Song of Solomon',
           'Wisdom',
           'Sirach',
           'Isaiah', 'Jeremiah', 'Lamentations', 'Baruch', 'Ezekiel', 'Daniel',
@@ -244,7 +244,7 @@ enum BookCollection {
           'Psalms',
           'Proverbs',
           'Ecclesiastes',
-          'Song of Songs',
+          'Song of Solomon',
           'Wisdom',
           'Sirach',
         ];
@@ -279,6 +279,11 @@ class ReadingProgress {
   final bool isCompleted;
   final DateTime? lastReadDate;
 
+  /// Canonical book name → chapter count captured when the plan was created.
+  /// Persisting the snapshot keeps progress stable if the app later changes
+  /// its bundled Bible data.
+  final Map<String, int> chapterCounts;
+
   const ReadingProgress({
     required this.currentBook,
     required this.currentChapter,
@@ -286,9 +291,13 @@ class ReadingProgress {
     required this.books,
     this.isCompleted = false,
     this.lastReadDate,
+    this.chapterCounts = const <String, int>{},
   });
 
-  factory ReadingProgress.start(BookCollection collection) {
+  factory ReadingProgress.start(
+    BookCollection collection, {
+    Map<String, int>? chapterCounts,
+  }) {
     final books = collection.bookNames;
     return ReadingProgress(
       currentBook: books.first,
@@ -297,6 +306,9 @@ class ReadingProgress {
       books: books,
       isCompleted: false,
       lastReadDate: null,
+      chapterCounts:
+          chapterCounts ??
+          BibleChapterCatalog.forTranslation(BibleTranslation.cpdv),
     );
   }
 
@@ -307,6 +319,7 @@ class ReadingProgress {
     List<String>? books,
     bool? isCompleted,
     DateTime? lastReadDate,
+    Map<String, int>? chapterCounts,
   }) {
     return ReadingProgress(
       currentBook: currentBook ?? this.currentBook,
@@ -315,6 +328,7 @@ class ReadingProgress {
       books: books ?? this.books,
       isCompleted: isCompleted ?? this.isCompleted,
       lastReadDate: lastReadDate ?? this.lastReadDate,
+      chapterCounts: chapterCounts ?? this.chapterCounts,
     );
   }
 
@@ -336,10 +350,19 @@ class ReadingProgress {
       'books': books,
       'isCompleted': isCompleted,
       'lastReadDate': lastReadDate?.toIso8601String(),
+      'chapterCounts': chapterCounts,
     };
   }
 
   factory ReadingProgress.fromJson(Map<String, dynamic> json) {
+    final rawCounts = json['chapterCounts'];
+    final chapterCounts = rawCounts is Map
+        ? <String, int>{
+            for (final entry in rawCounts.entries)
+              entry.key as String: entry.value as int,
+          }
+        : BibleChapterCatalog.forTranslation(BibleTranslation.cpdv);
+
     return ReadingProgress(
       currentBook: json['currentBook'],
       currentChapter: json['currentChapter'],
@@ -349,6 +372,7 @@ class ReadingProgress {
       lastReadDate: json['lastReadDate'] != null
           ? DateTime.parse(json['lastReadDate'])
           : null,
+      chapterCounts: chapterCounts,
     );
   }
 }
@@ -399,16 +423,35 @@ class ReadingPlan {
   String get nextChapterShortText => progress.nextChapterShortText;
 
   double get progressPercentage {
+    if (progress.isCompleted) return 1.0;
     if (progress.books.isEmpty) return 0.0;
 
-    // Calculate total chapters read vs total chapters in collection
-    // This is a simplified calculation - in a real app you'd want to know exact chapter counts
-    final totalBooks = progress.books.length;
-    final completedBooks = progress.bookIndex;
-    final currentBookProgress =
-        progress.currentChapter / 30.0; // Assume average 30 chapters per book
+    final counts = progress.chapterCounts.isNotEmpty
+        ? progress.chapterCounts
+        : BibleChapterCatalog.forTranslation(BibleTranslation.cpdv);
 
-    return (completedBooks + currentBookProgress) / totalBooks;
+    var totalChapters = 0;
+    for (final book in progress.books) {
+      totalChapters += counts[book] ?? 0;
+    }
+    if (totalChapters == 0) return 0.0;
+
+    var completedChapters = 0;
+    final currentBookIndex = progress.bookIndex.clamp(
+      0,
+      progress.books.length - 1,
+    );
+    for (var index = 0; index < currentBookIndex; index++) {
+      completedChapters += counts[progress.books[index]] ?? 0;
+    }
+
+    final currentBookChapters = counts[progress.currentBook] ?? 0;
+    final completedInCurrentBook = (progress.currentChapter - 1)
+        .clamp(0, currentBookChapters)
+        .toInt();
+    completedChapters += completedInCurrentBook;
+
+    return (completedChapters / totalChapters).clamp(0.0, 1.0);
   }
 
   Map<String, dynamic> toJson() {
