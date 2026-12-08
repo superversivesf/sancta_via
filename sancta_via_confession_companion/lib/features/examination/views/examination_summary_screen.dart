@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../../utils/logger.dart';
 import '../models/confession_item_model.dart';
 import '../providers/examination_provider.dart';
@@ -17,15 +18,11 @@ class ExaminationSummaryScreen extends ConsumerWidget {
     final sessionState = ref.watch(examinationSessionProvider);
     final textScaling = ref.watch(textScaleProvider);
 
-    if (sessionState == null) {
-      AppLogger.examination('Session state is null in summary screen');
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        AppLogger.examination(
-          'Navigating back to first route due to null session',
-        );
-        Navigator.of(context).popUntil((route) => route.isFirst);
-      });
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    if (sessionState == null || sessionState.examinationId != examinationId) {
+      AppLogger.examination(
+        'No matching active session for summary: $examinationId',
+      );
+      return _buildNoSession(context, examinationId);
     }
 
     AppLogger.examination(
@@ -211,6 +208,41 @@ class ExaminationSummaryScreen extends ConsumerWidget {
     );
   }
 
+  Widget _buildNoSession(BuildContext context, String examinationId) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Summary for Confession')),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              const Icon(Icons.info_outline, size: 64),
+              const SizedBox(height: 24),
+              Text(
+                'No active examination',
+                style: Theme.of(context).textTheme.headlineSmall,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'There is no active session for "$examinationId". Start or '
+                'resume an examination before opening its summary.',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 32),
+              ElevatedButton.icon(
+                onPressed: () => context.go('/'),
+                icon: const Icon(Icons.home),
+                label: const Text('Back to Home'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildConfessionItem(BuildContext context, ConfessionItem item) {
     return Consumer(
       builder: (context, ref, child) {
@@ -305,12 +337,11 @@ class ExaminationSummaryScreen extends ConsumerWidget {
                   .read(examinationSessionProvider.notifier)
                   .completeExamination();
 
-              // Navigate back to home - pop multiple times to get back to main screen
+              // Replace the whole examination stack deterministically. The summary
+              // may have been opened directly as a deep link, so counted pops
+              // cannot reliably reach Home.
               if (context.mounted) {
-                AppLogger.examination('Using multiple pops to return home');
-                Navigator.of(context).pop(); // Pop summary screen
-                Navigator.of(context).pop(); // Pop category screen
-                Navigator.of(context).pop(); // Pop intro screen
+                context.go('/');
               }
             },
             child: const Text('Complete'),

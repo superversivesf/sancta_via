@@ -71,7 +71,10 @@ final completedExaminationsProvider = FutureProvider<List<ExaminationSession>>((
   ref,
 ) async {
   final repository = ref.watch(examinationRepositoryProvider);
-  return await repository.getCompletedSessions();
+  final retentionDays = ref.watch(historyRetentionDaysProvider);
+  return await repository.getCompletedSessions(
+    historyRetentionDays: retentionDays,
+  );
 });
 
 // Provider for generating confession items from current session

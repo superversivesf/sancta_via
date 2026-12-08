@@ -24,7 +24,11 @@ class InMemorySessionRepository implements ExaminationRepository {
   }
 
   @override
-  Future<void> completeSession(ExaminationSession session) async {
+  Future<void> completeSession(
+    ExaminationSession session, {
+    bool saveToHistory = true,
+    int? historyRetentionDays,
+  }) async {
     completedIds.add(session.id);
     saved = null;
   }

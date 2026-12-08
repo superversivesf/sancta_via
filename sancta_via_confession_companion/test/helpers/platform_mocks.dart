@@ -26,6 +26,12 @@ void installConfessionPlatformMocks(TestDefaultBinaryMessengerBinding binding) {
   );
 
   final secureStorage = <String, String>{};
+  String keyOf(Object? arguments) {
+    if (arguments is String) return arguments;
+    if (arguments is Map) return arguments['key'] as String? ?? '';
+    return '';
+  }
+
   binding.defaultBinaryMessenger.setMockMethodCallHandler(
     const MethodChannel('plugins.it_nomads.com/flutter_secure_storage'),
     (call) async {
@@ -36,11 +42,11 @@ void installConfessionPlatformMocks(TestDefaultBinaryMessengerBinding binding) {
               args['value'] as String? ?? '';
           return null;
         case 'read':
-          return secureStorage[call.arguments as String? ?? ''];
+          return secureStorage[keyOf(call.arguments)];
         case 'readAll':
           return Map<String, String>.from(secureStorage);
         case 'delete':
-          secureStorage.remove(call.arguments as String? ?? '');
+          secureStorage.remove(keyOf(call.arguments));
           return null;
         case 'deleteAll':
           secureStorage.clear();

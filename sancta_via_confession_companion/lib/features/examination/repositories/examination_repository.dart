@@ -244,41 +244,33 @@ class ExaminationRepository {
     }
   }
 
-  // Complete and archive a session
-  Future<void> completeSession(ExaminationSession session) async {
+  // Complete and optionally archive a session
+  Future<void> completeSession(
+    ExaminationSession session, {
+    bool saveToHistory = true,
+    int? historyRetentionDays,
+  }) async {
     AppLogger.repository('Repository completing session: ${session.id}');
 
     try {
-      // Mark as completed
-      final completedSession = session.copyWith(isCompleted: true);
-
-      // Get previously completed sessions from secure storage
-      final String? existingCompletedData =
-          await SecureStorageService.getCompletedExaminations();
-      List<dynamic> completedSessionsList = [];
-
-      if (existingCompletedData != null) {
-        try {
-          completedSessionsList = jsonDecode(existingCompletedData);
-        } catch (e) {
-          AppLogger.warning(
-            'Failed to parse existing completed sessions, starting fresh',
-            'REPO',
-          );
-          completedSessionsList = [];
-        }
+      if (saveToHistory) {
+        final completedSession = session.copyWith(isCompleted: true);
+        final completedSessions = await getCompletedSessions(
+          historyRetentionDays: historyRetentionDays,
+        );
+        completedSessions.add(completedSession);
+        await SecureStorageService.saveCompletedExaminations(
+          jsonEncode(<Map<String, dynamic>>[
+            for (final completed in completedSessions) completed.toJson(),
+          ]),
+        );
+      } else {
+        AppLogger.repository(
+          'History saving is disabled; leaving no completed record',
+        );
       }
 
-      // Add this session to the list
-      completedSessionsList.add(completedSession.toJson());
-
-      // Save all completed sessions back to secure storage
-      final updatedCompletedData = jsonEncode(completedSessionsList);
-      await SecureStorageService.saveCompletedExaminations(
-        updatedCompletedData,
-      );
-
-      // Clear active session
+      // Clear the active session regardless of the history preference.
       await SecureStorageService.clearActiveExaminationSession();
       AppLogger.repository('Deleted active session from secure storage');
     } catch (e, stackTrace) {
@@ -293,7 +285,9 @@ class ExaminationRepository {
   }
 
   // Get completed sessions from secure storage
-  Future<List<ExaminationSession>> getCompletedSessions() async {
+  Future<List<ExaminationSession>> getCompletedSessions({
+    int? historyRetentionDays,
+  }) async {
     try {
       final completedData =
           await SecureStorageService.getCompletedExaminations();
@@ -318,6 +312,27 @@ class ExaminationRepository {
 
       // Sort by most recent first
       completedSessions.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+
+      if (historyRetentionDays != null) {
+        final cutoff = DateTime.now().subtract(
+          Duration(days: historyRetentionDays),
+        );
+        final retained = completedSessions
+            .where((session) => !session.createdAt.isBefore(cutoff))
+            .toList();
+        if (retained.length != completedSessions.length) {
+          await SecureStorageService.saveCompletedExaminations(
+            jsonEncode(<Map<String, dynamic>>[
+              for (final session in retained) session.toJson(),
+            ]),
+          );
+          AppLogger.repository(
+            'Pruned ${completedSessions.length - retained.length} expired '
+            'sessions (retention $historyRetentionDays days)',
+          );
+        }
+        return retained;
+      }
 
       AppLogger.repository(
         'Loaded ${completedSessions.length} completed sessions',

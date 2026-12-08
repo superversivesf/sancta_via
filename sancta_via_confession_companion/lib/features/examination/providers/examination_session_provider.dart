@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/examination_session_model.dart';
 import '../models/examination_response_status.dart';
 import '../repositories/examination_repository.dart';
+import '../../../providers/confession_app_settings_provider.dart';
 import '../../../utils/logger.dart';
 
 // Re-export the repository provider for convenience
@@ -14,13 +15,25 @@ final examinationSessionProvider =
       ref,
     ) {
       final repository = ref.watch(examinationRepositoryProvider);
-      return ExaminationSessionNotifier(repository);
+      return ExaminationSessionNotifier(
+        repository,
+        shouldSaveHistory: () =>
+            ref.read(confessionAppSettingsProvider).saveExaminationHistory,
+        historyRetentionDays: () =>
+            ref.read(confessionAppSettingsProvider).historyRetentionDays,
+      );
     });
 
 class ExaminationSessionNotifier extends StateNotifier<ExaminationSession?> {
   final ExaminationRepository repository;
+  final bool Function()? shouldSaveHistory;
+  final int Function()? historyRetentionDays;
 
-  ExaminationSessionNotifier(this.repository) : super(null) {
+  ExaminationSessionNotifier(
+    this.repository, {
+    this.shouldSaveHistory,
+    this.historyRetentionDays,
+  }) : super(null) {
     _loadActiveSession();
   }
 
@@ -145,8 +158,12 @@ class ExaminationSessionNotifier extends StateNotifier<ExaminationSession?> {
     try {
       AppLogger.examination('Completing examination session: ${state!.id}');
 
-      // Complete and archive the session
-      await repository.completeSession(state!);
+      // Complete and archive according to the user's history policy.
+      await repository.completeSession(
+        state!,
+        saveToHistory: shouldSaveHistory?.call() ?? true,
+        historyRetentionDays: historyRetentionDays?.call(),
+      );
 
       if (mounted) {
         state = null; // Clear current session

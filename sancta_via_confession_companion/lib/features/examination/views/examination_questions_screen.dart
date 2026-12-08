@@ -6,6 +6,7 @@ import '../models/examination_response_status.dart';
 import '../models/examination_session_model.dart';
 import '../providers/examination_provider.dart';
 import '../providers/examination_session_provider.dart';
+import '../../../providers/confession_app_settings_provider.dart';
 import '../../../providers/text_scaling_provider.dart';
 
 class ExaminationQuestionsScreen extends ConsumerStatefulWidget {
@@ -93,6 +94,7 @@ class _ExaminationQuestionsScreenState
   Widget build(BuildContext context) {
     final sessionState = ref.watch(examinationSessionProvider);
     final textScaling = ref.watch(textScaleProvider);
+    final showProgress = ref.watch(showProgressProvider);
 
     // Subscribe for session arrival/mutations (single listen, outside guard).
     ref.listen<ExaminationSession?>(examinationSessionProvider, (_, next) {
@@ -176,7 +178,10 @@ class _ExaminationQuestionsScreenState
           return Column(
             children: [
               // Progress through this category
-              LinearProgressIndicator(value: (currentIndex + 1) / items.length),
+              if (showProgress)
+                LinearProgressIndicator(
+                  value: (currentIndex + 1) / items.length,
+                ),
 
               Expanded(
                 child: SingleChildScrollView(

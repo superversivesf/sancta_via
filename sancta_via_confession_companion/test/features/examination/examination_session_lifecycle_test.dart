@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -32,6 +33,7 @@ Widget appWithDelayedSession({
   required DelayedRepository repository,
   required String examinationId,
   required String categoryId,
+  List<Override> extraOverrides = const <Override>[],
 }) {
   return ProviderScope(
     overrides: [
@@ -40,6 +42,7 @@ Widget appWithDelayedSession({
             LiturgicalCalendarService.getDayForDate(DateTime(2026, 11, 12)),
       ),
       examinationRepositoryProvider.overrideWith((ref) => repository),
+      ...extraOverrides,
     ],
     child: MaterialApp(
       home: ExaminationQuestionsScreen(
@@ -99,6 +102,35 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('progress visibility follows the setting', (tester) async {
+    final exam = sampleExaminations.first;
+    final categoryId = exam.categories.first.id;
+    final session = ExaminationSession(
+      examinationId: exam.id,
+      currentCategoryId: categoryId,
+      currentItemId: exam.categories.first.items.first.id,
+    );
+
+    await tester.pumpWidget(
+      appWithDelayedSession(
+        repository: DelayedRepository(sessionToReturn: session),
+        examinationId: exam.id,
+        categoryId: categoryId,
+        extraOverrides: <Override>[
+          showProgressProvider.overrideWith((ref) => false),
+        ],
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(milliseconds: 500));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+  });
 
   testWidgets('null session does not throw and shows loading indicator', (
     tester,
