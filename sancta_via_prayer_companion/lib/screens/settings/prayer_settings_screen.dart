@@ -93,26 +93,11 @@ class PrayerSettingsScreen extends ConsumerWidget {
                 // ═══════════════════════════════════════
                 // NOTIFICATIONS SECTION (with consistent text scaling)
                 // ═══════════════════════════════════════
+                // Placeholder notification toggles removed (consult P1-4):
+                // the shared master toggle above is the real, persisted
+                // control.
                 NotificationsSettings(
                   subtitle: 'Prayer reminders and liturgical notifications',
-                  customOptions: [
-                    CatholicNotificationOptions.prayerReminders(
-                      enabled: false, // TODO: Connect to actual notifications
-                      onChanged: (enabled) {
-                        _showComingSoon(context, 'Prayer reminders');
-                      },
-                    ),
-                    CatholicNotificationOptions.liturgicalCalendar(
-                      enabled:
-                          false, // TODO: Connect to liturgical notifications
-                      onChanged: (enabled) {
-                        _showComingSoon(
-                          context,
-                          'Liturgical calendar notifications',
-                        );
-                      },
-                    ),
-                  ],
                 ),
 
                 const Divider(),
