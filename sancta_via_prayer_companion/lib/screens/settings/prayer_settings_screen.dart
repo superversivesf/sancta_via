@@ -5,7 +5,6 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../providers/prayer_app_settings_provider.dart';
 import '../../providers/text_scaling_provider.dart';
-import '../../widgets/font_size_selector.dart' as local_widgets;
 import '../../widgets/enhanced_prayer_text.dart';
 
 /// Custom settings screen for Prayer Companion that excludes the problematic AccessibilitySettings
@@ -16,16 +15,6 @@ class PrayerSettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textScaling = ref.watch(textScaleProvider);
-
-    // Force synchronization of base settings when prayer settings change
-    ref.listen(prayerAppSettingsProvider, (previous, next) {
-      if (previous?.fontSize != next.fontSize) {
-        // Ensure base settings are updated when prayer font size changes
-        Future.microtask(() {
-          ref.read(baseSettingsProvider.notifier).setFontSize(next.fontSize);
-        });
-      }
-    });
 
     return FutureBuilder<PackageInfo>(
       future: PackageInfo.fromPlatform(),
@@ -125,81 +114,21 @@ class PrayerSettingsScreen extends ConsumerWidget {
         // ═══════════════════════════════════════
         const SettingsSectionHeader(title: 'Prayer Settings'),
 
-        // Default Language (reusing unified language selector)
-        Consumer(
-          builder: (context, ref, child) {
-            return ListTile(
-              leading: const Icon(Icons.language),
-              title: Text(
-                'Prayer Language',
-                style: textScaling.scaledTitleMedium(context),
-              ),
-              subtitle: Text(
-                'Choose language preference for prayers',
-                style: textScaling.scaledBodyMedium(context),
-              ),
-              trailing: DropdownButton<AppLanguage>(
-                value: settings.defaultLanguage,
-                onChanged: (AppLanguage? newValue) {
-                  if (newValue != null) {
-                    final languageString = newValue == AppLanguage.latin
-                        ? 'Latin'
-                        : newValue == AppLanguage.spanish
-                        ? 'Spanish'
-                        : 'English';
-                    ref
-                        .read(prayerAppSettingsProvider.notifier)
-                        .updateDefaultLanguage(languageString);
-                  }
-                },
-                items:
-                    [
-                      AppLanguage.english,
-                      AppLanguage.latin,
-                      AppLanguage.spanish,
-                    ].map((AppLanguage language) {
-                      return DropdownMenuItem(
-                        value: language,
-                        child: Text(language.displayName),
-                      );
-                    }).toList(),
-              ),
-            );
-          },
-        ),
+        const Divider(),
 
         const Divider(),
 
         // ═══════════════════════════════════════
-        // FONT SIZE SECTION (Custom Implementation)
+        // FONT SIZE SECTION (shared control)
         // ═══════════════════════════════════════
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const Icon(Icons.text_fields),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Text(
-                      'Font Size',
-                      style: textScaling
-                          .scaledTitleMedium(context)
-                          .copyWith(fontWeight: FontWeight.w500),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              const local_widgets.FontSizeSlider(), // Use enhanced custom slider
-            ],
+          child: FontSizeSelector(
+            title: 'Font Size',
+            showPreview: true,
+            previewText: 'Sample Prayer Text:',
           ),
         ),
-
-        const Divider(),
 
         // ═══════════════════════════════════════
         // READING EXPERIENCE SECTION
@@ -257,80 +186,6 @@ class PrayerSettingsScreen extends ConsumerWidget {
                 ref
                     .read(prayerAppSettingsProvider.notifier)
                     .updateVerseHighlighting(value);
-              },
-            );
-          },
-        ),
-
-        const Divider(),
-
-        // ═══════════════════════════════════════
-        // PRAYER LIBRARY SECTION
-        // ═══════════════════════════════════════
-        const SettingsSectionHeader(title: 'Prayer Library'),
-
-        // Favorites Management
-        Consumer(
-          builder: (context, ref, child) {
-            final favoriteCount = settings.favoritePrayerIds.length;
-            return ListTile(
-              leading: const Icon(Icons.favorite),
-              title: Text(
-                'Favorite Prayers',
-                style: textScaling.scaledTitleMedium(context),
-              ),
-              subtitle: Text(
-                favoriteCount > 0
-                    ? '$favoriteCount prayer${favoriteCount == 1 ? '' : 's'} favorited'
-                    : 'No favorite prayers yet',
-                style: textScaling.scaledBodyMedium(context),
-              ),
-            );
-          },
-        ),
-
-        // Recent Prayers Management
-        Consumer(
-          builder: (context, ref, child) {
-            final recentCount = settings.recentPrayerIds.length;
-            return ListTile(
-              leading: const Icon(Icons.history),
-              title: Text(
-                'Recent Prayers',
-                style: textScaling.scaledTitleMedium(context),
-              ),
-              subtitle: Text(
-                recentCount > 0
-                    ? '$recentCount recent prayer${recentCount == 1 ? '' : 's'} (max ${settings.maxRecentPrayers})'
-                    : 'No recent prayers yet',
-                style: textScaling.scaledBodyMedium(context),
-              ),
-            );
-          },
-        ),
-
-        const Divider(),
-
-        // ═══════════════════════════════════════
-        // DATA & STORAGE SECTION
-        // ═══════════════════════════════════════
-        const SettingsSectionHeader(title: 'Data & Storage'),
-
-        // Sync Settings (placeholder)
-        Consumer(
-          builder: (context, ref, child) {
-            return ListTile(
-              leading: const Icon(Icons.sync),
-              title: Text(
-                'Sync Settings',
-                style: textScaling.scaledTitleMedium(context),
-              ),
-              subtitle: Text(
-                'Backup and sync your prayer preferences',
-                style: textScaling.scaledBodyMedium(context),
-              ),
-              onTap: () {
-                _showComingSoon(context, 'Settings sync');
               },
             );
           },

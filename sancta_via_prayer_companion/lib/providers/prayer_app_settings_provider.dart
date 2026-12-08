@@ -101,18 +101,6 @@ class PrayerAppSettingsNotifier extends StateNotifier<PrayerAppSettings> {
     await _ref.read(baseSettingsProvider.notifier).setFontSize(fontSize);
   }
 
-  Future<void> updateDefaultLanguage(String language) async {
-    AppLanguage appLanguage = AppLanguage.english;
-    if (language == 'Latin') {
-      appLanguage = AppLanguage.latin;
-    } else if (language == 'Spanish') {
-      appLanguage = AppLanguage.spanish;
-    }
-    await _ref
-        .read(baseSettingsProvider.notifier)
-        .setDefaultLanguage(appLanguage);
-  }
-
   // Prayer-specific methods
   Future<void> toggleFavorite(String prayerId) async {
     if (state.isFavorite(prayerId)) {

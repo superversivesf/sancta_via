@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/prayer.dart';
+import '../providers/prayer_app_settings_provider.dart';
 import '../providers/prayer_providers.dart';
 import '../providers/text_scaling_provider.dart';
 
@@ -19,7 +20,7 @@ class PrayerCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final preferences = ref.watch(prayerPreferencesProvider);
+    final preferences = ref.watch(prayerAppSettingsProvider);
     final textScaling = ref.watch(textScaleProvider);
     final isFavorite = preferences.favoritePrayerIds.contains(prayer.id);
     final isRecent = preferences.recentPrayerIds.contains(prayer.id);

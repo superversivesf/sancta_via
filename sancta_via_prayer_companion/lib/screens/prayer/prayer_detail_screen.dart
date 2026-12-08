@@ -12,7 +12,7 @@ import '../../providers/prayer_providers.dart';
 import '../../providers/prayer_app_settings_provider.dart';
 import '../../providers/text_scaling_provider.dart';
 import '../../widgets/enhanced_prayer_text.dart';
-import '../settings/settings_screen.dart';
+import '../settings/prayer_settings_screen.dart';
 
 class PrayerDetailScreen extends ConsumerWidget {
   final String prayerId;
@@ -22,7 +22,7 @@ class PrayerDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final prayerAsync = ref.watch(prayerProvider(prayerId));
-    final preferences = ref.watch(prayerPreferencesProvider);
+    final preferences = ref.watch(prayerAppSettingsProvider);
     final isFavorite = preferences.favoritePrayerIds.contains(prayerId);
     final textScaling = ref.watch(textScaleProvider);
     final defaultLanguage = ref.watch(prayerDefaultLanguageProvider);
@@ -516,7 +516,7 @@ class PrayerDetailScreen extends ConsumerWidget {
         // Navigate to settings with reading section highlighted
         Navigator.of(
           context,
-        ).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
+        ).push(MaterialPageRoute(builder: (_) => const PrayerSettingsScreen()));
         break;
     }
   }

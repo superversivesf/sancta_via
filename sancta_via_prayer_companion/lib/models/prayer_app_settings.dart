@@ -24,10 +24,8 @@ class PrayerAppSettings {
   final int maxRecentPrayers;
 
   /// Whether to auto-advance verses in contemplative mode
-  final bool autoAdvanceVerses;
 
   /// Auto-advance delay in seconds
-  final int autoAdvanceDelaySeconds;
 
   const PrayerAppSettings({
     required this.baseSettings,
@@ -36,8 +34,6 @@ class PrayerAppSettings {
     this.readingMode = PrayerReadingMode.normal,
     this.verseHighlighting = false,
     this.maxRecentPrayers = 10,
-    this.autoAdvanceVerses = false,
-    this.autoAdvanceDelaySeconds = 8,
   });
 
   /// Create default Prayer app settings
@@ -103,8 +99,6 @@ class PrayerAppSettings {
       readingMode: readingMode,
       verseHighlighting: json['verseHighlighting'] as bool? ?? false,
       maxRecentPrayers: json['maxRecentPrayers'] as int? ?? 10,
-      autoAdvanceVerses: json['autoAdvanceVerses'] as bool? ?? false,
-      autoAdvanceDelaySeconds: json['autoAdvanceDelaySeconds'] as int? ?? 8,
     );
   }
 
@@ -129,8 +123,6 @@ class PrayerAppSettings {
       'readingMode': readingModeString,
       'verseHighlighting': verseHighlighting,
       'maxRecentPrayers': maxRecentPrayers,
-      'autoAdvanceVerses': autoAdvanceVerses,
-      'autoAdvanceDelaySeconds': autoAdvanceDelaySeconds,
     };
   }
 
@@ -142,8 +134,6 @@ class PrayerAppSettings {
     PrayerReadingMode? readingMode,
     bool? verseHighlighting,
     int? maxRecentPrayers,
-    bool? autoAdvanceVerses,
-    int? autoAdvanceDelaySeconds,
   }) {
     return PrayerAppSettings(
       baseSettings: baseSettings ?? this.baseSettings,
@@ -152,9 +142,6 @@ class PrayerAppSettings {
       readingMode: readingMode ?? this.readingMode,
       verseHighlighting: verseHighlighting ?? this.verseHighlighting,
       maxRecentPrayers: maxRecentPrayers ?? this.maxRecentPrayers,
-      autoAdvanceVerses: autoAdvanceVerses ?? this.autoAdvanceVerses,
-      autoAdvanceDelaySeconds:
-          autoAdvanceDelaySeconds ?? this.autoAdvanceDelaySeconds,
     );
   }
 
@@ -209,9 +196,7 @@ class PrayerAppSettings {
         listEquals(other.recentPrayerIds, recentPrayerIds) &&
         other.readingMode == readingMode &&
         other.verseHighlighting == verseHighlighting &&
-        other.maxRecentPrayers == maxRecentPrayers &&
-        other.autoAdvanceVerses == autoAdvanceVerses &&
-        other.autoAdvanceDelaySeconds == autoAdvanceDelaySeconds;
+        other.maxRecentPrayers == maxRecentPrayers;
   }
 
   @override
@@ -223,8 +208,6 @@ class PrayerAppSettings {
       readingMode,
       verseHighlighting,
       maxRecentPrayers,
-      autoAdvanceVerses,
-      autoAdvanceDelaySeconds,
     );
   }
 
@@ -237,8 +220,6 @@ class PrayerAppSettings {
         'readingMode: $readingMode, '
         'verseHighlighting: $verseHighlighting, '
         'maxRecentPrayers: $maxRecentPrayers, '
-        'autoAdvanceVerses: $autoAdvanceVerses, '
-        'autoAdvanceDelaySeconds: $autoAdvanceDelaySeconds'
         ')';
   }
 }

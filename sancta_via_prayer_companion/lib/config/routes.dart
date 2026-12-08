@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../screens/home/home_screen.dart';
-import '../screens/settings/settings_screen.dart';
+import '../screens/settings/prayer_settings_screen.dart';
 import '../screens/prayer/prayer_list_screen.dart';
 import '../screens/prayer/prayer_detail_screen.dart';
 import '../screens/search/search_screen.dart';
@@ -49,7 +49,7 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/settings',
       name: 'settings',
-      builder: (context, state) => const SettingsScreen(),
+      builder: (context, state) => const PrayerSettingsScreen(),
     ),
   ],
 

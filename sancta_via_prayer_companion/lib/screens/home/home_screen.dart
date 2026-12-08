@@ -6,7 +6,7 @@ import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 import '../../providers/prayer_providers.dart';
 import '../../providers/text_scaling_provider.dart';
 import '../../widgets/time_of_day_prayer_card.dart';
-import '../settings/settings_screen.dart';
+import '../settings/prayer_settings_screen.dart';
 import '../categories/categories_screen.dart';
 import '../search/search_screen.dart';
 import '../prayer/prayer_detail_screen.dart';
@@ -39,9 +39,9 @@ class HomeScreen extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: () {
-              Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const PrayerSettingsScreen()),
+              );
             },
           ),
         ],

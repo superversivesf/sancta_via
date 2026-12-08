@@ -76,11 +76,6 @@ final prayerProvider = FutureProvider.family<Prayer?, String>((
 
 // BACKWARD COMPATIBILITY: Provider for user preferences using new unified system
 //
-// This provider now wraps the new PrayerAppSettings but maintains a compatible interface
-// for backward compatibility. New code should use prayerAppSettingsProvider directly.
-final prayerPreferencesProvider = Provider<PrayerAppSettings>((ref) {
-  return ref.watch(prayerAppSettingsProvider);
-});
 
 /// Helper function to convert AppLanguage enum to string for backward compatibility
 String _convertLanguageToString(AppLanguage language) {
@@ -98,64 +93,11 @@ String _convertLanguageToString(AppLanguage language) {
 ///
 /// This class provides the old interface but delegates to the new unified system.
 /// Use PrayerAppSettingsNotifier directly for new features.
-class PrayerPreferencesNotifier {
-  final Ref _ref;
-  final PrayerRepository repository; // Keep for any legacy functionality
-
-  PrayerPreferencesNotifier(this._ref, this.repository);
-
-  /// Get current state (backward compatibility)
-  PrayerAppSettings get state {
-    return _ref.read(prayerAppSettingsProvider);
-  }
-
-  Future<void> toggleFavorite(String prayerId) async {
-    await _ref
-        .read(prayerAppSettingsProvider.notifier)
-        .toggleFavorite(prayerId);
-  }
-
-  Future<void> addToRecent(String prayerId) async {
-    await _ref.read(prayerAppSettingsProvider.notifier).addToRecent(prayerId);
-  }
-
-  Future<void> updateFontSize(double fontSize) async {
-    await _ref
-        .read(prayerAppSettingsProvider.notifier)
-        .updateFontSize(fontSize);
-  }
-
-  Future<void> updateDefaultLanguage(String language) async {
-    await _ref
-        .read(prayerAppSettingsProvider.notifier)
-        .updateDefaultLanguage(language);
-  }
-
-  Future<void> updateReadingMode(PrayerReadingMode readingMode) async {
-    await _ref
-        .read(prayerAppSettingsProvider.notifier)
-        .updateReadingMode(readingMode);
-  }
-
-  Future<void> updateVerseHighlighting(bool enabled) async {
-    await _ref
-        .read(prayerAppSettingsProvider.notifier)
-        .updateVerseHighlighting(enabled);
-  }
-}
-
-/// BACKWARD COMPATIBILITY: Provider for the notifier
-final prayerPreferencesNotifierProvider = Provider<PrayerPreferencesNotifier>((
-  ref,
-) {
-  final repository = ref.watch(prayerRepositoryProvider);
-  return PrayerPreferencesNotifier(ref, repository);
-});
 
 // Provider for favorite prayers
 final favoritePrayersProvider = FutureProvider<List<Prayer>>((ref) async {
   final allPrayers = await ref.watch(allPrayersProvider.future);
-  final settings = ref.watch(prayerPreferencesProvider);
+  final settings = ref.watch(prayerAppSettingsProvider);
 
   return allPrayers
       .where((prayer) => settings.favoritePrayerIds.contains(prayer.id))
@@ -165,7 +107,7 @@ final favoritePrayersProvider = FutureProvider<List<Prayer>>((ref) async {
 // Provider for recent prayers
 final recentPrayersProvider = FutureProvider<List<Prayer>>((ref) async {
   final allPrayers = await ref.watch(allPrayersProvider.future);
-  final settings = ref.watch(prayerPreferencesProvider);
+  final settings = ref.watch(prayerAppSettingsProvider);
 
   // Sort in the order of recentPrayerIds
   return settings.recentPrayerIds
@@ -198,15 +140,9 @@ final selectedTagsProvider =
       return SelectedTagsNotifier();
     });
 
-// Font size provider (derived from preferences)
-final fontSizeProvider = Provider<double>((ref) {
-  final settings = ref.watch(prayerPreferencesProvider);
-  return settings.fontSize;
-});
-
 // Default language provider (derived from preferences) - backward compatibility
 final prayerDefaultLanguageProvider = Provider<String>((ref) {
-  final settings = ref.watch(prayerPreferencesProvider);
+  final settings = ref.watch(prayerAppSettingsProvider);
   return _convertLanguageToString(settings.defaultLanguage);
 });
 
@@ -248,7 +184,7 @@ final filteredPrayersProvider = FutureProvider<List<Prayer>>((ref) async {
 
   final selectedTags = ref.watch(selectedTagsProvider);
   final showFavoritesOnly = ref.watch(showFavoritesOnlyProvider);
-  final settings = ref.watch(prayerPreferencesProvider);
+  final settings = ref.watch(prayerAppSettingsProvider);
 
   // Start with all prayers
   var filteredPrayers = allPrayers;
@@ -278,7 +214,7 @@ final filteredCategoryPrayersProvider =
 
       final selectedTags = ref.watch(selectedTagsProvider);
       final showFavoritesOnly = ref.watch(showFavoritesOnlyProvider);
-      final settings = ref.watch(prayerPreferencesProvider);
+      final settings = ref.watch(prayerAppSettingsProvider);
 
       // Parse comma-separated categories
       final categories = categoryFilter.split(',');
@@ -343,14 +279,5 @@ String _getPrayerSelectionReason(dynamic liturgicalDay) {
     return 'Selected for ${liturgicalDay.season}';
   } else {
     return 'Today\'s prayer for ${liturgicalDay.season}';
-  }
-}
-
-/// Migration helper to access the new notifier from old code patterns
-extension PrayerPreferencesNotifierExtension on WidgetRef {
-  /// Get the new unified Prayer app settings notifier
-  /// Use this instead of prayerPreferencesProvider.notifier for new functionality
-  PrayerAppSettingsNotifier get prayerAppSettingsNotifier {
-    return read(prayerAppSettingsProvider.notifier);
   }
 }
