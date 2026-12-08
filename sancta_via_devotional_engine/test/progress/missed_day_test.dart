@@ -18,6 +18,7 @@ ProgressState progressedState() => ProgressState(
   badges: <BadgeRecord>[
     BadgeRecord(title: 'First Saturday kept', date: DateTime(2026, 12, 5)),
   ],
+  lastCompletionId: 'completion-1',
 );
 
 /// A state with nothing completed yet: no ordinals, no recorded items.
@@ -390,6 +391,7 @@ void main() {
         expect(reparsed.badges.length, equals(1));
         expect(reparsed.badges.single.title, equals('First Saturday kept'));
         expect(reparsed.badges.single.date, equals(DateTime(2026, 12, 5)));
+        expect(reparsed.lastCompletionId, equals('completion-1'));
       });
 
       test('round-trips the zero state', () {

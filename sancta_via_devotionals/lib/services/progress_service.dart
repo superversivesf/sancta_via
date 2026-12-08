@@ -301,6 +301,7 @@ class ProgressService {
     required Map<String, bool> checkpointStates,
     required Map<String, String> completedItemsByDay,
     required DateTime today,
+    String? completionId,
   }) async {
     if (state.scriptId != pack.session.id) {
       throw ArgumentError(
@@ -332,6 +333,7 @@ class ProgressService {
       progress: persisted ?? ProgressState(packId: pack.id),
       completedItemsByDay: completedItemsByDay,
       today: today,
+      completionId: completionId,
     );
     return state;
   }
@@ -395,11 +397,23 @@ class ProgressService {
     required ProgressState progress,
     required Map<String, String> completedItemsByDay,
     required DateTime today,
+    String? completionId,
   }) async {
     if (progress.packId != pack.id) {
       throw ArgumentError(
         'progress is for "${progress.packId}", not the pack "${pack.id}"',
       );
+    }
+    if (completionId != null) {
+      final ProgressState? latest = await repository.progressFor(pack.id);
+      if (latest?.lastCompletionId == completionId) {
+        AppLogger.info(
+          'Completion "$completionId" of "${pack.id}" was already written — '
+              'the retry is a no-op',
+          'PROGRESS',
+        );
+        return;
+      }
     }
     final DateTime day = _dateOnly(today);
     final Map<String, String> completions = <String, String>{
@@ -429,6 +443,7 @@ class ProgressService {
               ...progress.badges,
               BadgeRecord(title: pack.title, date: day),
             ],
+      lastCompletionId: completionId ?? progress.lastCompletionId,
     );
     await repository.saveProgress(next);
     AppLogger.info(

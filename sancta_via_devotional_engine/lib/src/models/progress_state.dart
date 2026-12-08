@@ -124,6 +124,13 @@ class ProgressState {
   /// The badges earned so far, in earning order.
   final List<BadgeRecord> badges;
 
+  /// The app-assigned id of the completion that produced this state.
+  ///
+  /// `ProgressService` writes this with the completion and uses it as an
+  /// idempotency key: a retry of the same session must not advance the
+  /// ordinal or append a second badge.
+  final String? lastCompletionId;
+
   /// Creates a [ProgressState], taking the supplied collections as
   /// unmodifiable copies and reducing [lastFulfilled] to a local midnight
   /// date.
@@ -136,6 +143,7 @@ class ProgressState {
     this.repetitionsToday = 0,
     Map<String, String> completedItemsByDay = const <String, String>{},
     List<BadgeRecord> badges = const <BadgeRecord>[],
+    this.lastCompletionId,
   }) : lastFulfilled = lastFulfilled == null ? null : _dateOnly(lastFulfilled),
        completedItemsByDay = Map<String, String>.unmodifiable(
          completedItemsByDay,
@@ -204,6 +212,16 @@ class ProgressState {
     );
     final List<BadgeRecord> badges = _parseBadges(json['badges'], problems);
 
+    String? lastCompletionId;
+    final Object? completionIdValue = json['lastCompletionId'];
+    if (completionIdValue != null) {
+      if (completionIdValue is String) {
+        lastCompletionId = completionIdValue;
+      } else {
+        problems.add("'lastCompletionId' must be a string");
+      }
+    }
+
     if (problems.isNotEmpty) {
       throw ContentValidationException(
         message:
@@ -220,6 +238,7 @@ class ProgressState {
       repetitionsToday: repetitionsToday,
       completedItemsByDay: completions,
       badges: badges,
+      lastCompletionId: lastCompletionId,
     );
   }
 
@@ -239,6 +258,7 @@ class ProgressState {
       'badges': <Map<String, dynamic>>[
         for (final BadgeRecord badge in badges) badge.toJson(),
       ],
+      if (lastCompletionId != null) 'lastCompletionId': lastCompletionId,
     };
   }
 

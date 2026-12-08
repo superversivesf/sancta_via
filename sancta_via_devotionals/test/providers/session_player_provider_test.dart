@@ -36,6 +36,7 @@ class _FakeProgramRepository implements ProgramRepository {
   final List<ContentPack> packs;
   final Map<String, ProgressState> progress = <String, ProgressState>{};
   final List<ProgressState> saves = <ProgressState>[];
+  bool failNextSave = false;
 
   @override
   Future<List<ContentPack>> loadPacks() async => packs;
@@ -48,6 +49,10 @@ class _FakeProgramRepository implements ProgramRepository {
 
   @override
   Future<void> saveProgress(ProgressState s) async {
+    if (failNextSave) {
+      failNextSave = false;
+      throw StateError('simulated storage failure');
+    }
     progress[s.packId] = s;
     saves.add(s);
   }
@@ -243,6 +248,49 @@ void main() {
       expect(written.lastFulfilled, DateTime(2026, 12, 5));
       expect(written.badges, hasLength(1));
     });
+
+    test(
+      'a failed completion survives restart and retries exactly once',
+      () async {
+        final ContentPack angelus = _assetPack('angelus');
+        final _FakeProgramRepository repository = _FakeProgramRepository(
+          packs: <ContentPack>[angelus],
+        );
+        final DevotionalsDatabase database = _inMemoryDatabase();
+        final SessionPlayerController controller = SessionPlayerController(
+          repository: repository,
+          database: database,
+          clock: () => DateTime(2026, 12, 5, 6),
+        );
+        await controller.startSession(
+          'angelus',
+          forDate: DateTime(2026, 12, 5),
+        );
+        repository.failNextSave = true;
+        await _walkToEnd(controller);
+
+        expect(controller.state.status, SessionPlayerStatus.error);
+        expect(controller.state.errorMessage, contains('save'));
+        expect(repository.saves, isEmpty);
+        expect(
+          await _snapshot(database, 'angelus'),
+          isNotNull,
+          reason: 'a failed completion must stay resumable',
+        );
+
+        final SessionPlayerController resumed = SessionPlayerController(
+          repository: repository,
+          database: database,
+          clock: () => DateTime(2026, 12, 5, 7),
+          resumePackId: 'angelus',
+        );
+        await resumed.ready;
+
+        expect(resumed.state.status, SessionPlayerStatus.finalized);
+        expect(repository.saves, hasLength(1));
+        expect(await _snapshot(database, 'angelus'), isNull);
+      },
+    );
 
     test(
       'the 54-day day-27 variant substitutes the day and the mystery cycle',
@@ -868,6 +916,7 @@ void main() {
         badges: <BadgeRecord>[
           BadgeRecord(title: saturdays.title, date: DateTime(2026, 12, 5)),
         ],
+        lastCompletionId: 'completion-1',
       );
       repository.progress['five_first_saturdays'] = alreadyWritten;
       await database.setMeta(
@@ -876,6 +925,7 @@ void main() {
           'packId': 'five_first_saturdays',
           'day': '2026-12-05',
           'dayIndex': null,
+          'completionId': 'completion-1',
           'variant': <String, dynamic>{},
           'session': walked.toJson(),
           'checkpoints': <String, bool>{'communion': true},

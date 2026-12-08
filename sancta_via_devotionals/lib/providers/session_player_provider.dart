@@ -302,6 +302,7 @@ class _ActiveSession {
     required this.pack,
     required this.day,
     required this.dayIndex,
+    required this.completionId,
     required this.variant,
     required this.tokens,
     required this.script,
@@ -316,6 +317,10 @@ class _ActiveSession {
   final ContentPack pack;
   final DateTime day;
   final int? dayIndex;
+
+  /// The idempotency key for this session's completion write.
+  final String completionId;
+
   final Map<String, dynamic> variant;
   final Map<String, String> tokens;
   final SessionScript script;
@@ -344,6 +349,7 @@ class _ActiveSession {
       'packId': pack.id,
       'day': _stamp(day),
       'dayIndex': dayIndex,
+      'completionId': completionId,
       'variant': <String, dynamic>{...variant},
       'session': session.toJson(),
       'checkpoints': <String, bool>{...checkpoints},
@@ -363,6 +369,7 @@ class _SavedSession {
   _SavedSession({
     required this.day,
     required this.dayIndex,
+    required this.completionId,
     required this.variant,
     required this.session,
     required this.checkpoints,
@@ -373,6 +380,7 @@ class _SavedSession {
 
   final DateTime day;
   final int? dayIndex;
+  final String completionId;
   final Map<String, dynamic> variant;
   final SessionState session;
   final Map<String, bool> checkpoints;
@@ -393,9 +401,14 @@ class _SavedSession {
         json['tokens'] as Map<String, dynamic>;
     final Object? variantJson = json['variant'];
     final Object? reflection = json['reflectionEndsAt'];
+    final String day = json['day'] as String;
+    final String completionId =
+        json['completionId'] as String? ??
+        'legacy:${json['packId'] ?? 'unknown'}:$day';
     return _SavedSession(
-      day: DateTime.parse(json['day'] as String),
+      day: DateTime.parse(day),
       dayIndex: json['dayIndex'] as int?,
+      completionId: completionId,
       variant: variantJson is Map<String, dynamic>
           ? Map<String, dynamic>.unmodifiable(variantJson)
           : const <String, dynamic>{},
@@ -543,28 +556,22 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
         if (generation != _generation || !mounted) {
           return;
         }
-        // Completion is at-most-once. A complete, gate-satisfied snapshot
-        // that outlived its completion write can only mean the app died
-        // inside the finalize window (the snapshot is persisted just before
-        // `completeSession` runs). Publishing it ACTIVE would let a later
-        // checkpoint toggle re-enter `persistCompletion` and write a second
-        // ordinal/badge, so it is published FINALIZED and cleared without
-        // touching progress.
-        final bool completionAlreadyLanded =
-            resumed.session.isComplete &&
+        _active = resumed;
+        if (resumed.session.isComplete &&
             ProgressService.missingRequiredItems(
               pack,
               resumed.checkpoints,
-            ).isEmpty;
-        _active = resumed;
-        if (completionAlreadyLanded) {
-          _publish(SessionPlayerStatus.finalized);
-          _active = null;
-          await _clearActive(pack.id);
+            ).isEmpty) {
+          // A complete snapshot is not proof that its progress write landed
+          // (the app may have died before or during it). Retry through the
+          // idempotent completion id: a landed write is a no-op, a missing
+          // write lands now, and a failure stays retryable instead of being
+          // silently discarded.
+          _publish(SessionPlayerStatus.active);
+          await _finalize();
           AppLogger.info(
-            'Resumed the completed session of "${pack.id}" as finalized — '
-                'its completion was already written; the snapshot is cleared '
-                'without a second write',
+            'Resumed the completed session of "${pack.id}" and retried its '
+                'finalization',
             'SESSION',
           );
           return;
@@ -741,9 +748,9 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
   /// `startSession` that lands while the completion write is in flight
   /// invalidates this call's publish (the walk it finalizes is the one it
   /// captured) — narrowing the interleave window to the write itself.
-  /// Completion is at-most-once: a gate-satisfied finished snapshot that
-  /// survives a crash is resumed FINALIZED by [startSession] instead of
-  /// being written again (see the library docs).
+  /// Completion is at-most-once: [persistCompletion] treats the active
+  /// session's completion id as an idempotency key, so a retry after a crash
+  /// cannot append a second ordinal or badge.
   Future<void> _finalize() async {
     final _ActiveSession? active = _active;
     if (active == null) {
@@ -757,6 +764,7 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
         checkpointStates: active.checkpoints,
         completedItemsByDay: active.completionRecords,
         today: active.day,
+        completionId: active.completionId,
       );
       if (!mounted || generation != _generation) {
         return;
@@ -786,15 +794,32 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
         );
       }
     } catch (e, stackTrace) {
-      // A failed write must not destroy the player: the walked session stays
-      // resumable and the next checkpoint toggle retries finalization.
+      // Keep the walked snapshot: the user can retry now, and the next app
+      // launch retries through the same idempotent completion id.
       AppLogger.error(
         'Failed to finalize the session of "${active.pack.id}"',
         e,
         stackTrace,
         'SESSION',
       );
+      if (mounted && generation == _generation) {
+        _publish(
+          SessionPlayerStatus.error,
+          errorMessage:
+              'We could not save your completion. Your progress is safe; '
+              'retry when storage is available.',
+        );
+      }
     }
+  }
+
+  /// Retries a finalization that failed while writing progress.
+  Future<void> retryFinalization() async {
+    final _ActiveSession? active = _active;
+    if (active == null || !active.session.isComplete) {
+      return;
+    }
+    await _finalize();
   }
 
   /// Runs the optional session-completion hook (Task 18's refresh point),
@@ -842,6 +867,8 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
       pack: pack,
       day: day,
       dayIndex: dayIndex,
+      completionId:
+          '${pack.id}:${_stamp(day)}:${DateTime.now().microsecondsSinceEpoch}',
       variant: variant,
       tokens: tokens,
       script: script,
@@ -866,6 +893,7 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
       pack: pack,
       day: _dateOnly(saved.day),
       dayIndex: saved.dayIndex,
+      completionId: saved.completionId,
       variant: saved.variant,
       tokens: saved.tokens,
       script: script,
@@ -1141,7 +1169,7 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
   }
 
   /// Publishes the active session's state with [status].
-  void _publish(SessionPlayerStatus status) {
+  void _publish(SessionPlayerStatus status, {String? errorMessage}) {
     final _ActiveSession? active = _active;
     if (active == null) {
       return;
@@ -1160,6 +1188,7 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
       variant: active.variant,
       day: active.day,
       status: status,
+      errorMessage: errorMessage,
       missingRequiredItems: ProgressService.missingRequiredItems(
         active.pack,
         active.checkpoints,

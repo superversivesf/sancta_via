@@ -61,6 +61,7 @@ class _FakeProgramRepository implements ProgramRepository {
   final List<ContentPack> packs;
   final Map<String, ProgressState> progress = <String, ProgressState>{};
   final List<ProgressState> saves = <ProgressState>[];
+  bool failNextSave = false;
 
   @override
   Future<List<ContentPack>> loadPacks() async => packs;
@@ -73,6 +74,10 @@ class _FakeProgramRepository implements ProgramRepository {
 
   @override
   Future<void> saveProgress(ProgressState s) async {
+    if (failNextSave) {
+      failNextSave = false;
+      throw StateError('simulated storage failure');
+    }
     progress[s.packId] = s;
     saves.add(s);
   }
@@ -372,6 +377,35 @@ void main() {
       expect(find.byType(TodayScreen), findsOneWidget);
     },
   );
+
+  testWidgets('a failed completion shows a retry action and recovers', (
+    WidgetTester tester,
+  ) async {
+    final _PlayerHarness harness = await _pumpPlayer(
+      tester,
+      packId: 'angelus',
+      packs: <ContentPack>[_assetPack('angelus')],
+      startForDate: DateTime(2026, 12, 5),
+      openWithForDate: DateTime(2026, 12, 5),
+    );
+
+    for (int i = 0; i < 3; i++) {
+      await _tap(tester, find.byKey(Key('session_step_angelus-v${i + 1}')));
+    }
+    harness.repository.failNextSave = true;
+    await _tap(tester, find.byKey(const Key('session_step_angelus-collect')));
+    await _drain(tester);
+    await _drain(tester);
+
+    expect(find.text('Retry saving completion'), findsOneWidget);
+
+    await _tap(tester, find.text('Retry saving completion'));
+    await _drain(tester);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('session_completion_summary')), findsOneWidget);
+    expect(harness.repository.saves, hasLength(1));
+  });
 
   testWidgets(
     'the attribution sheet lists the viewed text source and license',

@@ -229,6 +229,13 @@ class _SessionPlayerScreenState extends ConsumerState<SessionPlayerScreen> {
         SessionPlayerStatus.idle || SessionPlayerStatus.loading => const Center(
           child: CircularProgressIndicator(),
         ),
+        SessionPlayerStatus.error when state.session.isComplete =>
+          _FinalizationErrorView(
+            message:
+                state.errorMessage ??
+                'We could not save your completion. Please retry.',
+            onRetry: _controller.retryFinalization,
+          ),
         SessionPlayerStatus.error => _ErrorCard(
           message: state.errorMessage ?? 'The session could not be opened.',
           onRetry: () {
@@ -310,6 +317,42 @@ class _SessionPlayerScreenState extends ConsumerState<SessionPlayerScreen> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The recoverable finalization failure: the completed session and its
+/// snapshot are intact, so a retry writes the same completion id.
+class _FinalizationErrorView extends StatelessWidget {
+  const _FinalizationErrorView({required this.message, required this.onRetry});
+
+  final String message;
+  final Future<void> Function() onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Icon(
+              Icons.error_outline,
+              size: 48,
+              color: Theme.of(context).colorScheme.error,
+            ),
+            const SizedBox(height: 16),
+            Text(message, textAlign: TextAlign.center),
+            const SizedBox(height: 24),
+            ElevatedButton.icon(
+              onPressed: () => onRetry(),
+              icon: const Icon(Icons.refresh),
+              label: const Text('Retry saving completion'),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

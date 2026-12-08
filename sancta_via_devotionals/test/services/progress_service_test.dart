@@ -739,6 +739,36 @@ void main() {
       },
     );
 
+    test('the same completion id writes exactly once', () async {
+      final ContentPack pack = _routinePack();
+      final _FakeProgramRepository repository = _FakeProgramRepository(
+        packs: <ContentPack>[pack],
+      );
+      final ProgressService service = ProgressService(repository: repository);
+      final ProgressState initial = ProgressState(packId: pack.id);
+
+      await service.persistCompletion(
+        pack: pack,
+        progress: initial,
+        completedItemsByDay: const <String, String>{},
+        today: DateTime(2026, 12, 5),
+        completionId: 'session-1',
+      );
+      await service.persistCompletion(
+        pack: pack,
+        progress: initial,
+        completedItemsByDay: const <String, String>{},
+        today: DateTime(2026, 12, 5),
+        completionId: 'session-1',
+      );
+
+      expect(repository.saves, hasLength(1));
+      expect(
+        (await repository.progressFor(pack.id))!.lastCompletionId,
+        'session-1',
+      );
+    });
+
     test(
       'a window item gates its anchor through the grace-window service',
       () async {
