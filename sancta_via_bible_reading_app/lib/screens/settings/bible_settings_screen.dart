@@ -7,6 +7,10 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../../providers/bible_app_settings_provider.dart';
 import '../../providers/reading_plan_provider.dart';
 
+/// Captures a real [Ref] from the Riverpod graph so callers that need
+/// one (e.g. [resetAllSettings]) can read it from build-time [WidgetRef].
+final refCaptureProvider = Provider<Ref>((ref) => ref);
+
 /// Unified settings screen for Bible Reading App using standardized components
 class BibleSettingsScreen extends ConsumerWidget {
   const BibleSettingsScreen({super.key});
@@ -33,27 +37,7 @@ class BibleSettingsScreen extends ConsumerWidget {
         return UnifiedSettingsScreen(
           appInfo: appInfo,
           appSpecificSettings: bibleSpecificSettings,
-          customNotifications: [
-            CatholicNotificationOptions.liturgicalCalendar(
-              enabled: ref.watch(bibleNotificationsEnabledProvider),
-              onChanged: (enabled) {
-                ref
-                    .read(bibleAppSettingsProvider.notifier)
-                    .setNotificationsEnabled(enabled);
-              },
-            ),
-            NotificationOption(
-              title: 'Daily Reading Reminders',
-              subtitle: 'Notifications for daily liturgical readings',
-              icon: Icons.schedule_outlined,
-              enabled: ref.watch(dailyReadingNotificationsEnabledProvider),
-              onChanged: (enabled) {
-                ref
-                    .read(bibleAppSettingsProvider.notifier)
-                    .setDailyReadingNotificationsEnabled(enabled);
-              },
-            ),
-          ],
+          customNotifications: const [],
         );
       },
     );
@@ -107,32 +91,6 @@ class BibleSettingsScreen extends ConsumerWidget {
 
         // Reading Experience Settings
         const SettingsSectionHeader(title: 'Reading Experience'),
-
-        // Show Verse Numbers
-        SwitchListTile(
-          secondary: const Icon(Icons.format_list_numbered),
-          title: const Text('Show Verse Numbers'),
-          subtitle: const Text('Display verse numbers in Bible text'),
-          value: settings.showVerseNumbers,
-          onChanged: (bool value) {
-            ref
-                .read(bibleAppSettingsProvider.notifier)
-                .setShowVerseNumbers(value);
-          },
-        ),
-
-        // Highlight Current Verse (for future audio features)
-        SwitchListTile(
-          secondary: const Icon(Icons.highlight),
-          title: const Text('Highlight Current Verse'),
-          subtitle: const Text('Highlight verse during audio playback'),
-          value: settings.highlightCurrentVerse,
-          onChanged: (bool value) {
-            ref
-                .read(bibleAppSettingsProvider.notifier)
-                .setHighlightCurrentVerse(value);
-          },
-        ),
 
         // Reading Plans
         _buildReadingPlansSection(context, ref),
@@ -198,15 +156,14 @@ class BibleSettingsScreen extends ConsumerWidget {
                 height: 1.5,
               ),
               children: [
-                if (settings.showVerseNumbers)
-                  TextSpan(
-                    text: '1 ',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).colorScheme.primary,
-                      fontSize: settings.fontSize * 0.9,
-                    ),
+                TextSpan(
+                  text: '1 ',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.primary,
+                    fontSize: settings.fontSize * 0.9,
                   ),
+                ),
                 const TextSpan(
                   text:
                       'In the beginning was the Word, and the Word was with God, and the Word was God.',
@@ -268,9 +225,7 @@ class BibleSettingsScreen extends ConsumerWidget {
           TextButton(
             onPressed: () async {
               Navigator.of(context).pop();
-              await ref
-                  .read(bibleAppSettingsProvider.notifier)
-                  .resetToDefaults();
+              await resetAllSettings(ref.read(refCaptureProvider));
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(

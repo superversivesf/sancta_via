@@ -165,21 +165,18 @@ class BibleAppSettingsNotifier extends StateNotifier<BibleAppSettings> {
 
   /// Update verse numbers visibility
   Future<void> setShowVerseNumbers(bool show) async {
-    state = state.copyWith(showVerseNumbers: show);
     await _saveSettings();
     _logDebug('Show verse numbers updated to: $show');
   }
 
   /// Update current verse highlighting
   Future<void> setHighlightCurrentVerse(bool highlight) async {
-    state = state.copyWith(highlightCurrentVerse: highlight);
     await _saveSettings();
     _logDebug('Highlight current verse updated to: $highlight');
   }
 
   /// Update daily reading notifications
   Future<void> setDailyReadingNotificationsEnabled(bool enabled) async {
-    state = state.copyWith(dailyReadingNotificationsEnabled: enabled);
     await _saveSettings();
     _logDebug('Daily reading notifications updated to: $enabled');
   }
@@ -274,14 +271,8 @@ final effectiveBibleTextScaleProvider = Provider<double>((ref) {
 });
 
 /// Provider for verse numbers visibility
-final showVerseNumbersProvider = Provider<bool>((ref) {
-  return ref.watch(bibleAppSettingsProvider).showVerseNumbers;
-});
 
 /// Provider for current verse highlighting
-final highlightCurrentVerseProvider = Provider<bool>((ref) {
-  return ref.watch(bibleAppSettingsProvider).highlightCurrentVerse;
-});
 
 /// Provider for default language - convenience access
 final bibleDefaultLanguageProvider = Provider<AppLanguage>((ref) {
@@ -294,6 +285,3 @@ final bibleNotificationsEnabledProvider = Provider<bool>((ref) {
 });
 
 /// Provider for daily reading notifications
-final dailyReadingNotificationsEnabledProvider = Provider<bool>((ref) {
-  return ref.watch(bibleAppSettingsProvider).dailyReadingNotificationsEnabled;
-});

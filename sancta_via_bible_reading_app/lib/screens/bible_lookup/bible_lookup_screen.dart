@@ -192,7 +192,7 @@ class _BibleLookupScreenState extends ConsumerState<BibleLookupScreen>
                         onChanged: (BibleTranslation? newValue) {
                           if (newValue != null) {
                             ref
-                                .read(appSettingsNotifierProvider)
+                                .read(bibleAppSettingsProvider.notifier)
                                 .setBibleTranslation(newValue);
                           }
                         },

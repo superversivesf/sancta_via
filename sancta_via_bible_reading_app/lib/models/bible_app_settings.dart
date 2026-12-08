@@ -12,20 +12,14 @@ class BibleAppSettings {
   final BibleTranslation selectedBibleTranslation;
 
   /// Whether to show verse numbers
-  final bool showVerseNumbers;
 
   /// Whether to highlight current verse in audio mode
-  final bool highlightCurrentVerse;
 
   /// Whether daily reading notifications are enabled
-  final bool dailyReadingNotificationsEnabled;
 
   const BibleAppSettings({
     required this.baseSettings,
     required this.selectedBibleTranslation,
-    this.showVerseNumbers = true,
-    this.highlightCurrentVerse = true,
-    this.dailyReadingNotificationsEnabled = false,
   });
 
   /// Create default Bible app settings
@@ -66,10 +60,6 @@ class BibleAppSettings {
     return BibleAppSettings(
       baseSettings: baseSettings,
       selectedBibleTranslation: translation,
-      showVerseNumbers: json['showVerseNumbers'] as bool? ?? true,
-      highlightCurrentVerse: json['highlightCurrentVerse'] as bool? ?? true,
-      dailyReadingNotificationsEnabled:
-          json['dailyReadingNotificationsEnabled'] as bool? ?? false,
     );
   }
 
@@ -78,9 +68,6 @@ class BibleAppSettings {
     return {
       'baseSettings': baseSettings.toJson(),
       'selectedBibleTranslation': selectedBibleTranslation.id,
-      'showVerseNumbers': showVerseNumbers,
-      'highlightCurrentVerse': highlightCurrentVerse,
-      'dailyReadingNotificationsEnabled': dailyReadingNotificationsEnabled,
     };
   }
 
@@ -88,20 +75,11 @@ class BibleAppSettings {
   BibleAppSettings copyWith({
     BaseSettingsModel? baseSettings,
     BibleTranslation? selectedBibleTranslation,
-    bool? showVerseNumbers,
-    bool? highlightCurrentVerse,
-    bool? dailyReadingNotificationsEnabled,
   }) {
     return BibleAppSettings(
       baseSettings: baseSettings ?? this.baseSettings,
       selectedBibleTranslation:
           selectedBibleTranslation ?? this.selectedBibleTranslation,
-      showVerseNumbers: showVerseNumbers ?? this.showVerseNumbers,
-      highlightCurrentVerse:
-          highlightCurrentVerse ?? this.highlightCurrentVerse,
-      dailyReadingNotificationsEnabled:
-          dailyReadingNotificationsEnabled ??
-          this.dailyReadingNotificationsEnabled,
     );
   }
 
@@ -122,22 +100,12 @@ class BibleAppSettings {
     if (identical(this, other)) return true;
     return other is BibleAppSettings &&
         other.baseSettings == baseSettings &&
-        other.selectedBibleTranslation == selectedBibleTranslation &&
-        other.showVerseNumbers == showVerseNumbers &&
-        other.highlightCurrentVerse == highlightCurrentVerse &&
-        other.dailyReadingNotificationsEnabled ==
-            dailyReadingNotificationsEnabled;
+        other.selectedBibleTranslation == selectedBibleTranslation;
   }
 
   @override
   int get hashCode {
-    return Object.hash(
-      baseSettings,
-      selectedBibleTranslation,
-      showVerseNumbers,
-      highlightCurrentVerse,
-      dailyReadingNotificationsEnabled,
-    );
+    return Object.hash(baseSettings, selectedBibleTranslation);
   }
 
   @override
@@ -145,9 +113,6 @@ class BibleAppSettings {
     return 'BibleAppSettings('
         'baseSettings: $baseSettings, '
         'selectedBibleTranslation: $selectedBibleTranslation, '
-        'showVerseNumbers: $showVerseNumbers, '
-        'highlightCurrentVerse: $highlightCurrentVerse, '
-        'dailyReadingNotificationsEnabled: $dailyReadingNotificationsEnabled'
         ')';
   }
 }
