@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/base_settings_model.dart';
+import 'theme_providers.dart';
 
 /// Provider for managing base settings across all Sancta Via apps
 class BaseSettingsNotifier extends StateNotifier<BaseSettingsModel> {
@@ -91,6 +93,20 @@ class BaseSettingsNotifier extends StateNotifier<BaseSettingsModel> {
     await _saveSettings();
   }
 
+  /// Resets the base model AND the theme stores (mode + colour intensity) to
+  /// their defaults, persisting each of the three keys. Call-site-facing
+  /// top-level forms live below ([resetAllSettings]); this is the body.
+  Future<void> resetAllSettingsInPlace(Ref ref) async {
+    await resetToDefaults();
+    await ref.read(themeModeProvider.notifier).setThemeMode(ThemeMode.system);
+    await ref
+        .read(colorIntensityProvider.notifier)
+        .setColorIntensity(ColorIntensity.vibrant);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('themeMode', ThemeMode.system.index);
+    await prefs.setInt('colorIntensity', ColorIntensity.vibrant.index);
+  }
+
   /// Bulk update settings
   Future<void> updateSettings(BaseSettingsModel newSettings) async {
     state = newSettings;
@@ -137,3 +153,13 @@ final reduceMotionProvider = Provider<bool>((ref) {
 final effectiveTextScaleProvider = Provider<double>((ref) {
   return ref.watch(baseSettingsProvider).effectiveTextScaleFactor;
 });
+
+/// Resets EVERY persisted settings store to defaults — the base model
+/// through [baseSettingsProvider] plus the theme stores (mode and colour
+/// intensity, which live in separate providers with separate keys). The
+/// shared "Reset all settings to default values" affordance must call THIS,
+/// not [BaseSettingsNotifier.resetToDefaults]: a reset that leaves a chosen
+/// dark theme in place lies (consult 2026-12-09, round-2 claim 4).
+Future<void> resetAllSettings(Ref ref) async {
+  await ref.read(baseSettingsProvider.notifier).resetAllSettingsInPlace(ref);
+}

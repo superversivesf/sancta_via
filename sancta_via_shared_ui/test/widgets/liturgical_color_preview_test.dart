@@ -100,11 +100,13 @@ void main() {
       expect(find.text('Accessibility'), findsNothing);
     });
 
-    testWidgets('shows haptic and reduce motion toggles', (tester) async {
+    testWidgets('reduced motion / haptic switches are gone (dead settings)', (
+      tester,
+    ) async {
       await tester.pumpWidget(_wrap(const AccessibilitySettings()));
       await tester.pumpAndSettle();
-      expect(find.text('Reduce Motion'), findsOneWidget);
-      expect(find.text('Haptic Feedback'), findsOneWidget);
+      expect(find.text('Reduce Motion'), findsNothing);
+      expect(find.text('Haptic Feedback'), findsNothing);
     });
   });
 
