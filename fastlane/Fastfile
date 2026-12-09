@@ -57,6 +57,11 @@ def build_and_testflight(options)
   # CocoaPods apps MUST be archived via the .xcworkspace: the plain
   # project doesn't know how to build Pods_Runner.framework, so its
   # archive fails with "ld: framework 'Pods_Runner' not found".
+  # ALSO: gym archives via xcodebuild directly, bypassing the Flutter tool —
+  # regenerate Generated.xcconfig first or the archive carries a stale
+  # versionCode/versionName from the last flutter build (shipped 1.1.63
+  # once by accident).
+  sh("cd '#{app_dir}' && flutter pub get && flutter build ios --release --no-codesign")
   pods = File.exist?(File.join(app_dir, 'ios', 'Podfile'))
   ios_project = File.join(app_dir, 'ios', 'Runner.xcodeproj')
   ios_workspace = File.join(app_dir, 'ios', 'Runner.xcworkspace')
