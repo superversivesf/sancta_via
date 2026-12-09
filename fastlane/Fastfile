@@ -54,8 +54,14 @@ def build_and_testflight(options)
   app_dir = File.join(REPO_ROOT, "sancta_via_#{app}")
   UI.user_error!("App dir not found: #{app_dir}") unless Dir.exist?(app_dir)
 
+  # CocoaPods apps MUST be archived via the .xcworkspace: the plain
+  # project doesn't know how to build Pods_Runner.framework, so its
+  # archive fails with "ld: framework 'Pods_Runner' not found".
+  pods = File.exist?(File.join(app_dir, 'ios', 'Podfile'))
+  ios_project = pods ? File.join(app_dir, 'ios', 'Runner.xcworkspace') :
+                       File.join(app_dir, 'ios', 'Runner.xcodeproj')
   build_app(
-    project: File.join(app_dir, 'ios', 'Runner.xcodeproj'),
+    project: ios_project,
     scheme: 'Runner',
     configuration: 'Release',
     # Manual export: the seven App Store profiles are IsXcodeManaged=false,
