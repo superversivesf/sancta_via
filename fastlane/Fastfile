@@ -79,7 +79,9 @@ def build_and_play(options)
   UI.user_error!('Play service-account env var missing — see fastlane/README.md') unless
     ENV['PLAY_JSON_KEY_PATH']
 
-  aab = File.join(app_dir, 'android', 'app', 'build', 'outputs', 'bundle', 'release', 'app-release.aab')
+  # flutter build appbundle writes the AAB at <app>/build/app/outputs/…
+  # (the android/ subtree only holds intermediates in modern Flutter).
+  aab = File.join(app_dir, 'build', 'app', 'outputs', 'bundle', 'release', 'app-release.aab')
   UI.user_error!("No release AAB at #{aab} — build it first (flutter build appbundle in #{app_dir})") unless File.exist?(aab)
 
   # Store listing text/screenshots are entered by hand in the Play Console for
