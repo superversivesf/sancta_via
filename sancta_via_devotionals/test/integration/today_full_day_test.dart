@@ -38,7 +38,7 @@
 // seam that produces the rows: the zoned instant, its local clock and offset.
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sancta_via_devotional_engine/sancta_via_devotional_engine.dart';

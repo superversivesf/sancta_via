@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Helper extensions for theme mode display
 extension ThemeModeExtension on ThemeMode {

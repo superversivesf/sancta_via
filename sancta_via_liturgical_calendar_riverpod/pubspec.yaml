@@ -28,6 +28,7 @@ dependencies:
   flutter: 
     sdk: flutter
   flutter_riverpod: ^2.6.1
+  material_ui: ^1.13.0
   riverpod_annotation: ^2.6.1
   sancta_via_liturgical_calendar:
     path: ../sancta_via_liturgical_calendar

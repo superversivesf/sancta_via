@@ -4,7 +4,7 @@
 // than one chip as siblings (Flutter's duplicate-key assertion). The
 // default key now derives from the sanitized need and an explicit `key`
 // constructor param overrides it.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saint_companion/widgets/patronage_chip.dart';
 import 'package:saint_data/saint_data.dart';

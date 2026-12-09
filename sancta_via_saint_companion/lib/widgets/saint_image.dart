@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:saint_data/saint_data.dart';
 
 /// A saint's bundled thumbnail with a graceful offline fallback.

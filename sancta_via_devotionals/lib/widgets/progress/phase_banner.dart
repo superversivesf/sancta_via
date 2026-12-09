@@ -9,7 +9,7 @@
 // the shipped shapes with phase-labelled variants.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The phase banner of a series program's day: `<phase> · day <n> of <m>`.
 ///

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sancta_via_liturgical_calendar/sancta_via_liturgical_calendar.dart';
 import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 

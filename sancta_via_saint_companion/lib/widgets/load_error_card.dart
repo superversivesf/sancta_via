@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A keyed error card with a retry button, shown when a repository-backed
 /// provider fails. Each screen section passes [stateKey]

@@ -1,6 +1,6 @@
 import 'package:bible_reading_app/providers/book_provider.dart';
 import 'package:bible_reading_app/screens/bible_lookup/bible_lookup_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sancta_via_liturgical_calendar_riverpod/sancta_via_liturgical_calendar_riverpod.dart';

@@ -13,7 +13,7 @@
 // fake-async widget phase the same way.
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saint_companion/providers/saint_app_settings_provider.dart';

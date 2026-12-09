@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Builder wrapper for `MaterialApp.builder` that applies the house text-scale
 /// composition: the platform accessibility scale multiplied by the app's

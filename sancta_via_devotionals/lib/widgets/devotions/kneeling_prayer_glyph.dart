@@ -8,7 +8,7 @@
 // the app README. The asset is tinted through [IconTheme] so it recolors
 // wherever a Material [Icon] would (navigation bars pass the selected/
 // unselected color down through IconTheme).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class KneelingPrayerGlyph extends StatelessWidget {

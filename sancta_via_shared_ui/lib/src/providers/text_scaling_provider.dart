@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shared text-scaling helper — hoisted from three app-local copies
 /// (prayer, confession, bible) so scaling stays single-source.

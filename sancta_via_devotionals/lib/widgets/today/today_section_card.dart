@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One time-grouped card on the Today screen (Spec §7's Morning · Angelus
 /// times · 3pm · Evening · Commitments · Upcoming Feasts).

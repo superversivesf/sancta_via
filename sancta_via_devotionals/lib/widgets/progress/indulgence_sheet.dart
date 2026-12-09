@@ -8,7 +8,7 @@
 // screen explains its windows; this sheet is the general norm.)
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The general conditions for gaining a plenary indulgence (the classic
 /// norms), one per checklist row.

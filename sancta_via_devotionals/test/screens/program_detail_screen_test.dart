@@ -24,7 +24,7 @@
 // 4. a weekly-loop pack (the rosary) renders the weekday table rows;
 // 5. a time-of-day pack (the Angelus) renders the daily anchor row and its
 //    season variant explainer (regina_caeli).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';

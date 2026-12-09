@@ -17,7 +17,7 @@
 // - rotation prunes to the 60 nearest upcoming candidates while PRESERVING the
 //   ids already scheduled on the device, and ids are deterministic so two
 //   plan() calls on the same inputs are identical (the wiring's diff empties).
-import 'package:flutter/material.dart' show TimeOfDay;
+import 'package:material_ui/material_ui.dart' show TimeOfDay;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sancta_via_devotional_engine/sancta_via_devotional_engine.dart';
 import 'package:sancta_via_devotionals/models/app_settings.dart';

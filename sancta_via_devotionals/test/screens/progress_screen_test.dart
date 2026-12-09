@@ -46,7 +46,7 @@
 // 12. a progress claim with ordinals but no completion date surfaces the
 //     un-anchored state read-only: `askUser` is no longer swallowed, and
 //     the service's refusal to apply it is honored with no Apply button.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sancta_via_devotional_engine/sancta_via_devotional_engine.dart'

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../devotions/kneeling_prayer_glyph.dart';
 
 /// The Today screen's empty state: shown when nothing resolves due today —

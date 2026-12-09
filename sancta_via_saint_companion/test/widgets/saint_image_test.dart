@@ -6,7 +6,7 @@
 // (or with a thumb file missing from the bundle — the Task 6 carry-forward,
 // e.g. casimir/isaac-the-syrian/moses-the-black/perpetuus) renders the gray
 // person-icon placeholder instead.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saint_companion/widgets/saint_image.dart';
 import 'package:saint_data/saint_data.dart';

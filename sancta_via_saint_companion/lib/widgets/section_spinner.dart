@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Centered spinner used for a section's loading state while a
 /// repository-backed provider is resolving. Established by the home screen

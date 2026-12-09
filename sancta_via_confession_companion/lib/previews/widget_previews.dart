@@ -5,7 +5,7 @@ import 'package:confession_companion/features/examination/providers/examination_
 import 'package:confession_companion/features/examination/repositories/examination_repository.dart';
 import 'package:confession_companion/features/examination/views/examination_questions_screen.dart';
 import 'package:confession_companion/providers/text_scaling_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

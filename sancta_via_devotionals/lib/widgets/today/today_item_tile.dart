@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sancta_via_devotional_engine/sancta_via_devotional_engine.dart'
     show ContentPack, PackFamily;

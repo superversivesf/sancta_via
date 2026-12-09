@@ -6,7 +6,7 @@
 //
 // The gate is injected as a callback on the service; tests drive it without
 // Riverpod.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:mocktail/mocktail.dart';

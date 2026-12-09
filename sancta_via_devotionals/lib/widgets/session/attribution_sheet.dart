@@ -17,7 +17,7 @@
 // renders the litany text's attribution too.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sancta_via_devotional_engine/sancta_via_devotional_engine.dart';
 
 /// One viewed text's attribution row.
