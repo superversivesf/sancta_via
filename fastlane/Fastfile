@@ -58,10 +58,9 @@ def build_and_testflight(options)
   # project doesn't know how to build Pods_Runner.framework, so its
   # archive fails with "ld: framework 'Pods_Runner' not found".
   pods = File.exist?(File.join(app_dir, 'ios', 'Podfile'))
-  ios_project = pods ? File.join(app_dir, 'ios', 'Runner.xcworkspace') :
-                       File.join(app_dir, 'ios', 'Runner.xcodeproj')
-  build_app(
-    project: ios_project,
+  ios_project = File.join(app_dir, 'ios', 'Runner.xcodeproj')
+  ios_workspace = File.join(app_dir, 'ios', 'Runner.xcworkspace')
+  build_args = {
     scheme: 'Runner',
     configuration: 'Release',
     # Manual export: the seven App Store profiles are IsXcodeManaged=false,
@@ -69,7 +68,13 @@ def build_and_testflight(options)
     # -allowProvisioningUpdates). Each app's ExportOptions.plist carries
     # method=app-store-connect, signingStyle=manual and the profile UUID map.
     export_options: File.join(app_dir, 'ios', 'ExportOptions.plist')
-  )
+  }
+  if pods
+    build_args[:workspace] = ios_workspace
+  else
+    build_args[:project] = ios_project
+  end
+  build_app(**build_args)
   upload_to_testflight(
     api_key: asc_api_key,
     skip_waiting_for_build_processing: true,
