@@ -89,7 +89,10 @@ def build_and_play(options)
     json_key: ENV['PLAY_JSON_KEY_PATH'],
     track: 'internal',
     aab: aab,
-    release_status: 'draft',
+    # 'completed' publishes each upload to the internal tester pool without a
+    # Console click. This never touches production — production is a
+    # separate promotion from the internal track.
+    release_status: 'completed',
     skip_upload_metadata: true,
     skip_upload_changelogs: true,
     skip_upload_images: true,
