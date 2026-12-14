@@ -73,7 +73,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 decoration: const InputDecoration(
                   border: OutlineInputBorder(),
                   prefixIcon: Icon(Icons.search),
-                  hintText: 'Who do you need?',
+                  hintText: 'What do you need?',
                 ),
                 // Live search: every change and every submit re-runs the
                 // provider watch below (no debounce — brief pin). The
@@ -84,8 +84,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             ),
             _buildCategoryChips(),
             Expanded(
-              child: query.isEmpty
+              child: query.isEmpty && _selectedCategory == null
                   ? const _SearchPrompt()
+                  : query.isEmpty
+                  ? _buildCategoryResults(context)
                   : _buildResults(context, query),
             ),
           ],
@@ -120,6 +122,42 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           ],
         ],
       ),
+    );
+  }
+
+  Widget _buildCategoryResults(BuildContext context) {
+    final SaintCategory category = _selectedCategory!;
+    final AsyncValue<List<Saint>> saints = ref.watch(
+      saintsByCategoryProvider(category),
+    );
+    return saints.when(
+      loading: () => const SectionSpinner(key: Key('search_loading_state')),
+      error: (Object error, StackTrace st) => LoadErrorCard(
+        stateKey: const Key('search_error_state'),
+        onRetry: () => ref.invalidate(saintsByCategoryProvider(category)),
+      ),
+      data: (List<Saint> saints) {
+        if (saints.isEmpty) {
+          return const Padding(
+            key: Key('search_empty_state'),
+            padding: EdgeInsets.symmetric(vertical: 32),
+            child: Center(child: Text('No saints found.')),
+          );
+        }
+        return ListView.separated(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          itemCount: saints.length,
+          itemBuilder: (BuildContext context, int index) {
+            final Saint saint = saints[index];
+            return _SaintRowCard(
+              key: Key('search_result_${saint.slug}'),
+              saint: saint,
+            );
+          },
+          separatorBuilder: (BuildContext context, int index) =>
+              const SizedBox(height: 8),
+        );
+      },
     );
   }
 
@@ -238,6 +276,64 @@ class _SearchResultCard extends StatelessWidget {
                         ),
                       ),
                     ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SaintRowCard extends StatelessWidget {
+  const _SaintRowCard({required this.saint, super.key});
+
+  final Saint saint;
+
+  @override
+  Widget build(BuildContext context) {
+    final SaintPatronage? firstPatronage = saint.patronages.isNotEmpty
+        ? saint.patronages.first
+        : null;
+    return Card(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => context.push('/saints/${saint.slug}'),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: <Widget>[
+              SaintImage(
+                saint: saint,
+                width: 56,
+                height: 112,
+                borderRadius: BorderRadius.circular(8),
+                showPlaceholderIfMissing: false,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      saint.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    if (firstPatronage != null)
+                      Text(
+                        '${firstPatronage.need} · '
+                        '${firstPatronage.category.label}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                   ],
                 ),
               ),
