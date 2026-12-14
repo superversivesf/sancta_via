@@ -32,8 +32,25 @@ Single quotes, trailing commas, `sort_pub_dependencies`, `implicit-casts: false`
 - Journeys: `test/journeys/<app>_<flow>_test.dart` under each app’s `test/` (mirrors `lib/` + `test/journeys` for discoverability), each file owns its `ProviderScope` wiring and re-uses `test/helpers/saint_fixture_db.dart` / `platform_mocks.dart`.
 - Variant matrix: light + vibrant + dark where `liturgicalColorPreview` or `colorIntensity` applies; else light only.
 
+## Builder Decisions (your call, per check)
+- **Pump bound:** Full `MyApp` via `ProviderScope` + `GoRouter` + `test/helpers/platform_mocks.dart` (`path_provider`, `SharedPreferences.setMockInitialValues`, `sqflite_common_ffi` `databaseFactoryFfi` + `sqfliteFfiInit()`); secure_storage/timezone mocked via `flutter_secure_storage` `setMockMethodCallHandler` and `fake_async` with `currentDateProvider` override — not device. Reason: harness must prove `redirect`/`LoadErrorCard` without `integration_test` flake.
+- **Overflow guard:** Golden at `textScaleFactor: 1.12` + small viewport `360×640` plus `pumpUntil` assertion that `RenderFlex overflowed` never appears — both, not one.
+- **Fixture data:** Saint via `test/helpers/saint_fixture_db.dart:1`; Bible/Prayer/Devotionals/etc. via existing `assets/` DBs + `sqflite_common_ffi` in-memory seed (no new curated fixtures needed for V1; builder mines `sancta_via_bible_data/assets/` if needed).
+- **Novena PIN:** Canonical is `fail-closed` (`sancta_via_novena_companion/lib/config/routes.dart:153` `PinStatus.error → /error`, `auth_screen` `go('/error')`) — not fail-open. Intent line fixed.
+
 ## What's Left to Builder
 Exact flow list per app (e.g., `saint: search farmers → tap → detail patronages → back filtered`, `prayer: search + category empty → category results`, `novena: PIN fail-closed redirect`), golden file naming under `goldens/`, and `melos.yaml` `test:goldens` script alias.
 
 ---
-Approved by: (awaiting)
+**Customer decisions 2026-12-15:**
+- Goldens: **blocking PR gate** on same `melos run test` job (easy fix is `flutter test --update-goldens` + commit; branch protection requires gate; `build-release.sh:1` also gates on goldens)
+- V1 scope: **proof-of-concept with Saint + Prayer + Bible (3 apps, 9–15 journeys + goldens) as reference, CI gate enforced immediately, then expand to remaining 4 apps as quickly as possible** (not atomic 7-app big-bang)
+- Goldens verbosity: **verbose — per route visited inside each journey × light/vibrant/dark** (e.g., 3 screens × 3 variants = 9 PNGs/journey ≈ 90–135 PNGs for V1, storage cheap)
+
+Approved by: Jason 2026-12-15
+
+**Calls I made (check while reading):**
+- Pump bound: full `MyApp` via `ProviderScope` + `GoRouter` + `platform_mocks.dart` (not harness)
+- Overflow guard: golden at 360×640 + `pumpUntil` assertion (both)
+- Fixture data: reuse `assets/` DBs + `sqflite_common_ffi` in-memory, no new curated fixtures for V1
+- Novena PIN: fail-closed canonical (intent line fixed)
