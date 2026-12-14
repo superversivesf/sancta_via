@@ -52,7 +52,7 @@ dev_dependencies:
     sdk: flutter
   mocktail: ^1.0.0
   sqflite_common_ffi: ^2.3.0
-  sqlite3: ^3.9.1
+  sqlite3: ^3.9.3
 
 flutter:
   uses-material-design: true
