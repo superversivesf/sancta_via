@@ -55,7 +55,7 @@ dependencies:
   go_router: ^18.2.0
   material_ui: ^1.13.0
 
-  package_info_plus: ^8.3.0
+  package_info_plus: ^9.0.1
   # permission_handler: ^11.3.1 # REMOVED - was used for notifications
   
   sancta_via_liturgical_calendar:

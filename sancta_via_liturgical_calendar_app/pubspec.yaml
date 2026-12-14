@@ -33,7 +33,7 @@ dependencies:
   intl: ^0.20.2
   material_color_utilities: ^0.13.0
   material_ui: ^1.13.0
-  package_info_plus: ^8.3.0
+  package_info_plus: ^9.0.1
   sancta_via_liturgical_calendar:
     path: ../sancta_via_liturgical_calendar
   sancta_via_liturgical_calendar_riverpod:
