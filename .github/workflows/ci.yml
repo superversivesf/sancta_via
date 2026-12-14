@@ -35,3 +35,25 @@ jobs:
           path: |
             **/coverage/lcov.info
             coverage/lcov.info
+  goldens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.x'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: |
+          dart pub global activate melos 8.10.2
+          echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+      - run: melos bootstrap
+      - run: melos exec --dir-exists=test/journeys -- flutter test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: goldens-diff
+          path: |
+            **/goldens/**/*.png
+            **/failures/**/*.png

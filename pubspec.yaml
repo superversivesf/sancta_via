@@ -70,6 +70,10 @@ melos:
       run: melos exec --order-dependents --fail-fast --dir-exists=test --concurrency 2 -- flutter test && dart test
       description: Run tests in all packages that have a test directory (fail-fast, dependency order, bounded concurrency).
 
+    test:goldens:
+      run: melos exec --dir-exists=test/journeys -- flutter test --update-goldens
+      description: Update golden files for journey tests.
+
     build:android:
       run: melos exec --dir-exists=android --fail-fast -- flutter build apk
       description: Build Android APK for all apps.
