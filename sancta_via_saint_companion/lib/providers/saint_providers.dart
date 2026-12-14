@@ -114,6 +114,13 @@ saintSearchProvider =
       return repository.searchSaints(key.$1, category: key.$2);
     });
 
+/// Need suggestions for type-ahead: distinct `need` where `need LIKE prefix%`.
+final FutureProviderFamily<List<String>, String> needSuggestionsProvider =
+    FutureProvider.family<List<String>, String>((Ref ref, String prefix) async {
+      final SaintRepository repository = await _loadedRepository(ref);
+      return repository.getNeedSuggestions(prefix, limit: 5);
+    });
+
 /// One saint by slug (null when the slug is unknown), with patronages
 /// hydrated.
 final FutureProviderFamily<Saint?, String> saintBySlugProvider =

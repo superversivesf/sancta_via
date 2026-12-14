@@ -451,6 +451,20 @@ class SaintRepository {
     }, <String, int>{});
   }
 
+  /// Distinct needs starting with [prefix] (case-insensitive), for type-ahead.
+  Future<List<String>> getNeedSuggestions(String prefix, {int limit = 5}) {
+    return _withDatabase<List<String>>((Database db) async {
+      if (prefix.trim().isEmpty) return const <String>[];
+      final List<Map<String, Object?>> rows = await db.rawQuery(
+        'SELECT DISTINCT need FROM patronages WHERE need LIKE ? COLLATE NOCASE ORDER BY need ASC LIMIT ?',
+        <Object?>['${prefix.trim()}%', limit],
+      );
+      return <String>[
+        for (final Map<String, Object?> r in rows) r['need']! as String,
+      ];
+    }, const <String>[]);
+  }
+
   /// [column] filter fragment for saint_fts (e.g. `WHERE name MATCH ?`);
   /// returns the matched slugs.
   Future<List<String>> _ftsSlugs(

@@ -83,6 +83,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               ),
             ),
             _buildCategoryChips(),
+            if (query.isNotEmpty) _buildSuggestions(query),
             Expanded(
               child: query.isEmpty && _selectedCategory == null
                   ? const _SearchPrompt()
@@ -122,6 +123,39 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           ],
         ],
       ),
+    );
+  }
+
+  Widget _buildSuggestions(String query) {
+    if (query.length < 2) return const SizedBox.shrink();
+    final AsyncValue<List<String>> suggestions = ref.watch(
+      needSuggestionsProvider(query),
+    );
+    return suggestions.when(
+      loading: () => const SizedBox.shrink(),
+      error: (Object _, StackTrace _) => const SizedBox.shrink(),
+      data: (List<String> needs) {
+        if (needs.isEmpty) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: <Widget>[
+              for (final String need in needs)
+                ActionChip(
+                  key: Key('search_suggestion_$need'),
+                  label: Text(need),
+                  avatar: const Icon(Icons.lightbulb_outline, size: 16),
+                  onPressed: () {
+                    _controller.text = need;
+                    setState(() {});
+                  },
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 
