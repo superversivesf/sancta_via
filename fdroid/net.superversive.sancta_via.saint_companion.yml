@@ -34,9 +34,9 @@ RepoType: git
 Repo: https://github.com/superversivesf/sancta_via
 
 Builds:
-  - versionName: 1.0.12
-    versionCode: 8
-    commit: releases/saint_companion/v1.0.12+8
+  - versionName: 1.0.14
+    versionCode: 10
+    commit: releases/saint_companion/v1.0.14+10
     subdir: sancta_via_saint_companion
     sudo: |
       apt-get update && apt-get install -y openjdk-17-jdk
@@ -57,5 +57,5 @@ Builds:
 
 AutoUpdateMode: None
 UpdateCheckMode: None
-CurrentVersion: 1.0.12
-CurrentVersionCode: 8
+CurrentVersion: 1.0.14
+CurrentVersionCode: 10
