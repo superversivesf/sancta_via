@@ -5,7 +5,6 @@
 -keep class io.flutter.plugin.** { *; }
 -keep class io.flutter.util.** { *; }
 -keep class io.flutter.view.** { *; }
--keep class io.flutter.** { *; }
 -keep class io.flutter.plugins.** { *; }
 
 # Preserve the line number information for debugging stack traces
@@ -29,13 +28,6 @@
     java.lang.Object readResolve();
 }
 
-# Keep Gson/JSON serialization if used
--keepattributes Signature
--keepattributes *Annotation*
--keep class com.google.gson.** { *; }
--keep class * {
-    @com.google.gson.annotations.SerializedName <fields>;
-}
 
 # App-specific rules
 -keep class net.superversive.bible_reading_app.** { *; }
