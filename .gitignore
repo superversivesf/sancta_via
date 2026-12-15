@@ -1,7 +1,7 @@
 # Melos
 .melos_tool/
-pubspec.lock
-!sancta_via_*/pubspec.lock
+# pubspec.lock is committed (workspace root lock) — F-Droid requires it for its
+# dependency scanner, and the store builds benefit from pinned resolution.
 
 # Build artifacts
 build/
