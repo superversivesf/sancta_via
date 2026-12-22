@@ -14,6 +14,9 @@ export 'src/widgets/theme_mode_selector.dart';
 export 'src/widgets/color_intensity_selector.dart';
 export 'src/widgets/liturgical_color_preview.dart';
 
+// Shared UI components - Screen shell
+export 'src/widgets/safe_area_scaffold.dart';
+
 // Shared UI components - Settings
 export 'src/widgets/settings_section_header.dart';
 export 'src/widgets/text_scale_builder.dart';
