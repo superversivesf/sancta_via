@@ -32,7 +32,7 @@ class SettingsScreen extends ConsumerWidget {
           ref,
         );
 
-        return Scaffold(
+        return SafeAreaScaffold(
           appBar: AppBar(title: const Text('Settings')),
           body: ListView(
             children: [

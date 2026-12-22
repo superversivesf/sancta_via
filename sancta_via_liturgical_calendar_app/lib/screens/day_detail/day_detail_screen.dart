@@ -16,17 +16,14 @@ class DayDetailScreen extends ConsumerWidget {
       local_providers.liturgicalDayForDateProvider(date),
     );
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: Text(DateFormat('MMMM d, yyyy').format(date)),
         centerTitle: true,
       ),
-      body: SafeArea(
-        top: false, // Let AppBar handle top
-        child: liturgicalDay != null
-            ? _buildDayDetail(context, ref, liturgicalDay)
-            : _buildNoDataState(context),
-      ),
+      body: liturgicalDay != null
+          ? _buildDayDetail(context, ref, liturgicalDay)
+          : _buildNoDataState(context),
     );
   }
 

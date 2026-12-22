@@ -18,7 +18,7 @@ class CalendarScreen extends ConsumerWidget {
     final selectedDate = ref.watch(local_providers.selectedDateProvider);
     final upcomingFeasts = ref.watch(local_providers.upcomingFeastsProvider);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: const Text('Liturgical Calendar'),
         centerTitle: true,
@@ -44,33 +44,30 @@ class CalendarScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: SafeArea(
-        top: false, // Let AppBar handle top
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              // Month navigation
-              _buildMonthNavigation(context, ref, displayedMonth),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            // Month navigation
+            _buildMonthNavigation(context, ref, displayedMonth),
 
-              // Calendar grid - no constraints, natural size
-              _buildCalendarGrid(
-                context,
-                ref,
-                displayedMonth,
-                monthDays,
-                selectedDate,
-              ),
+            // Calendar grid - no constraints, natural size
+            _buildCalendarGrid(
+              context,
+              ref,
+              displayedMonth,
+              monthDays,
+              selectedDate,
+            ),
 
-              // Selected day info
-              _buildSelectedDayInfo(context, ref, selectedDate),
+            // Selected day info
+            _buildSelectedDayInfo(context, ref, selectedDate),
 
-              // Upcoming feasts - natural height
-              UpcomingFeastsList(feasts: upcomingFeasts),
+            // Upcoming feasts - natural height
+            UpcomingFeastsList(feasts: upcomingFeasts),
 
-              // Bottom padding for better scrolling
-              const SizedBox(height: 20),
-            ],
-          ),
+            // Bottom padding for better scrolling
+            const SizedBox(height: 20),
+          ],
         ),
       ),
       floatingActionButton: FloatingActionButton(

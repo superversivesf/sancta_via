@@ -38,7 +38,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final searchResults = ref.watch(local_providers.searchResultsProvider);
     final searchQuery = ref.watch(local_providers.searchQueryProvider);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: const Text('Search Celebrations'),
         centerTitle: true,
