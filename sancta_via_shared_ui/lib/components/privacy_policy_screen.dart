@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../src/widgets/safe_area_scaffold.dart';
+
 /// Privacy Policy screen component for Sancta Via apps
 class PrivacyPolicyScreen extends StatelessWidget {
   final String appName;
@@ -19,7 +21,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final lastUpdatedDate = lastUpdated ?? DateTime(2025, 7, 9);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: const Text('Privacy Policy'),
         backgroundColor: theme.colorScheme.surface,

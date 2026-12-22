@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../widgets/safe_area_scaffold.dart';
 import '../widgets/settings_section_header.dart';
 import '../widgets/theme_mode_selector.dart';
 import '../widgets/color_intensity_selector.dart';
@@ -31,78 +32,75 @@ class UnifiedSettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: const Text('Settings')),
-      body: SafeArea(
-        top: false, // Let AppBar handle top
-        child: ListView(
-          children: [
-            // ═══════════════════════════════════════
-            // APPEARANCE SECTION
-            // ═══════════════════════════════════════
-            const SettingsSectionHeader(title: 'Appearance'),
+      body: ListView(
+        children: [
+          // ═══════════════════════════════════════
+          // APPEARANCE SECTION
+          // ═══════════════════════════════════════
+          const SettingsSectionHeader(title: 'Appearance'),
 
-            // Theme mode selection (Light/Dark/System)
-            const ThemeModeSelector(),
+          // Theme mode selection (Light/Dark/System)
+          const ThemeModeSelector(),
 
-            // Color intensity selection (Vibrant/Muted)
-            const ColorIntensitySelector(),
+          // Color intensity selection (Vibrant/Muted)
+          const ColorIntensitySelector(),
 
-            // Liturgical color preview
-            const LiturgicalColorPreview(),
+          // Liturgical color preview
+          const LiturgicalColorPreview(),
 
+          const Divider(),
+
+          // ═══════════════════════════════════════
+          // ACCESSIBILITY SECTION
+          // ═══════════════════════════════════════
+          const AccessibilitySettings(
+            fontPreviewText:
+                'Sample prayer text: "Hail Mary, full of grace..."',
+          ),
+
+          const Divider(),
+
+          // ═══════════════════════════════════════
+          // LANGUAGE & LOCALIZATION
+          // ═══════════════════════════════════════
+          const SettingsSectionHeader(title: 'Language & Localization'),
+
+          const LanguageSelector(
+            subtitle: 'Choose language for prayers and interface',
+          ),
+
+          const Divider(),
+
+          // ═══════════════════════════════════════
+          // NOTIFICATIONS SECTION
+          // ═══════════════════════════════════════
+          NotificationsSettings(
+            subtitle: 'Prayer reminders and liturgical notifications',
+            customOptions:
+                customNotifications ??
+                [
+                  CatholicNotificationOptions.prayerReminders(),
+                  CatholicNotificationOptions.liturgicalCalendar(),
+                ],
+          ),
+
+          const Divider(),
+
+          // ═══════════════════════════════════════
+          // APP-SPECIFIC SETTINGS
+          // ═══════════════════════════════════════
+          if (appSpecificSettings != null) ...[
+            appSpecificSettings!,
             const Divider(),
-
-            // ═══════════════════════════════════════
-            // ACCESSIBILITY SECTION
-            // ═══════════════════════════════════════
-            const AccessibilitySettings(
-              fontPreviewText:
-                  'Sample prayer text: "Hail Mary, full of grace..."',
-            ),
-
-            const Divider(),
-
-            // ═══════════════════════════════════════
-            // LANGUAGE & LOCALIZATION
-            // ═══════════════════════════════════════
-            const SettingsSectionHeader(title: 'Language & Localization'),
-
-            const LanguageSelector(
-              subtitle: 'Choose language for prayers and interface',
-            ),
-
-            const Divider(),
-
-            // ═══════════════════════════════════════
-            // NOTIFICATIONS SECTION
-            // ═══════════════════════════════════════
-            NotificationsSettings(
-              subtitle: 'Prayer reminders and liturgical notifications',
-              customOptions:
-                  customNotifications ??
-                  [
-                    CatholicNotificationOptions.prayerReminders(),
-                    CatholicNotificationOptions.liturgicalCalendar(),
-                  ],
-            ),
-
-            const Divider(),
-
-            // ═══════════════════════════════════════
-            // APP-SPECIFIC SETTINGS
-            // ═══════════════════════════════════════
-            if (appSpecificSettings != null) ...[
-              appSpecificSettings!,
-              const Divider(),
-            ],
-
-            // ═══════════════════════════════════════
-            // ABOUT SECTION
-            // ═══════════════════════════════════════
-            AppInfoSection(appInfo: appInfo),
           ],
-        ),
+
+          // ═══════════════════════════════════════
+          // ABOUT SECTION
+          // ═══════════════════════════════════════
+          AppInfoSection(appInfo: appInfo),
+        ],
       ),
     );
   }

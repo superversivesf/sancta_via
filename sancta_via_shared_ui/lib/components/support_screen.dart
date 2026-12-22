@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../src/widgets/safe_area_scaffold.dart';
+
 /// Support screen component for Sancta Via apps
 class SupportScreen extends StatelessWidget {
   final String appName;
@@ -20,7 +22,7 @@ class SupportScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: const Text('Support Sancta Via'),
         backgroundColor: theme.colorScheme.surface,

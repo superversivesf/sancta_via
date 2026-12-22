@@ -42,81 +42,85 @@ class LiturgicalColorPreview extends ConsumerWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (context) => DraggableScrollableSheet(
-        initialChildSize: 0.7,
-        minChildSize: 0.5,
-        maxChildSize: 0.9,
-        expand: false,
-        builder: (context, scrollController) {
-          return Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        'Liturgical Color Preview',
-                        style: Theme.of(context).textTheme.headlineMedium
-                            ?.copyWith(fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.close),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Expanded(
-                  child: ListView(
-                    controller: scrollController,
+      // The sheet route paints the surface; it only needs the bottom inset.
+      builder: (context) => SafeArea(
+        top: false,
+        child: DraggableScrollableSheet(
+          initialChildSize: 0.7,
+          minChildSize: 0.5,
+          maxChildSize: 0.9,
+          expand: false,
+          builder: (context, scrollController) {
+            return Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _buildColorPreviewCard(
-                        context,
-                        ref,
-                        LiturgicalColor.green,
-                        'Ordinary Time',
+                      Expanded(
+                        child: Text(
+                          'Liturgical Color Preview',
+                          style: Theme.of(context).textTheme.headlineMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
+                        ),
                       ),
-                      _buildColorPreviewCard(
-                        context,
-                        ref,
-                        LiturgicalColor.purple,
-                        'Advent & Lent',
-                      ),
-                      _buildColorPreviewCard(
-                        context,
-                        ref,
-                        LiturgicalColor.rose,
-                        'Gaudete & Laetare Sundays',
-                      ),
-                      _buildColorPreviewCard(
-                        context,
-                        ref,
-                        LiturgicalColor.white,
-                        'Christmas & Easter',
-                      ),
-                      _buildColorPreviewCard(
-                        context,
-                        ref,
-                        LiturgicalColor.red,
-                        'Pentecost & Martyrs',
-                      ),
-                      _buildColorPreviewCard(
-                        context,
-                        ref,
-                        LiturgicalColor.gold,
-                        'High Feasts',
+                      IconButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: const Icon(Icons.close),
                       ),
                     ],
                   ),
-                ),
-              ],
-            ),
-          );
-        },
+                  const SizedBox(height: 16),
+                  Expanded(
+                    child: ListView(
+                      controller: scrollController,
+                      children: [
+                        _buildColorPreviewCard(
+                          context,
+                          ref,
+                          LiturgicalColor.green,
+                          'Ordinary Time',
+                        ),
+                        _buildColorPreviewCard(
+                          context,
+                          ref,
+                          LiturgicalColor.purple,
+                          'Advent & Lent',
+                        ),
+                        _buildColorPreviewCard(
+                          context,
+                          ref,
+                          LiturgicalColor.rose,
+                          'Gaudete & Laetare Sundays',
+                        ),
+                        _buildColorPreviewCard(
+                          context,
+                          ref,
+                          LiturgicalColor.white,
+                          'Christmas & Easter',
+                        ),
+                        _buildColorPreviewCard(
+                          context,
+                          ref,
+                          LiturgicalColor.red,
+                          'Pentecost & Martyrs',
+                        ),
+                        _buildColorPreviewCard(
+                          context,
+                          ref,
+                          LiturgicalColor.gold,
+                          'High Feasts',
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
