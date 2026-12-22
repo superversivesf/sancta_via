@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 import '../providers/novena_providers.dart';
 import '../../../config/route_names.dart';
 import '../providers/novena_state_provider.dart';
@@ -15,7 +16,7 @@ class NovenaDetailScreen extends ConsumerWidget {
     final novenaAsync = ref.watch(novenaByIdProvider(novenaId));
     final hasActiveNovena = ref.watch(hasActiveNovenaProvider);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: const Text('Novena Details')),
       body: novenaAsync.when(
         data: (novena) {

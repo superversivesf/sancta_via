@@ -17,7 +17,7 @@ class ThemePreviewScreen extends ConsumerWidget {
         : null;
     final liturgicalSeason = ref.watch(currentLiturgicalSeasonProvider);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: const Text('Theme Settings'),
         leading: IconButton(

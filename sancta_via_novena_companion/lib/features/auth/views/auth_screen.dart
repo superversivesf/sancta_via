@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart' hide AppLogger;
 import '../../../services/auth_service.dart';
 import '../../../utils/logger.dart';
 import '../../home/views/home_screen.dart';
@@ -50,6 +51,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    return const SafeAreaScaffold(
+      body: Center(child: CircularProgressIndicator()),
+    );
   }
 }

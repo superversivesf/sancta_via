@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart'
+    hide AppLogger, PrivacyPolicyScreen;
 import '../services/auth_service.dart';
 import '../utils/logger.dart';
 
@@ -43,7 +45,7 @@ GoRouter createAppRouter(AuthService authService) {
       GoRoute(
         path: '/error',
         name: 'error',
-        builder: (context, state) => Scaffold(
+        builder: (context, state) => SafeAreaScaffold(
           appBar: AppBar(title: const Text('Error')),
           body: Center(
             child: Column(
@@ -201,7 +203,7 @@ GoRouter createAppRouter(AuthService authService) {
         return '/error';
       }
     },
-    errorBuilder: (context, state) => Scaffold(
+    errorBuilder: (context, state) => SafeAreaScaffold(
       appBar: AppBar(
         title: const Text('Page Not Found'),
         automaticallyImplyLeading: true,

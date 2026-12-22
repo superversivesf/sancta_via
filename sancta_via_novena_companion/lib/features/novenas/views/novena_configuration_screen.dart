@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart' hide AppLogger;
 import '../models/novena.dart';
 import '../providers/novena_providers.dart';
 import '../providers/novena_notification_provider.dart';
@@ -37,7 +38,7 @@ class _NovenaConfigurationScreenState
     final novenaAsync = ref.watch(novenaByIdProvider(widget.novenaId));
     final notificationsReadyAsync = ref.watch(notificationsReadyProvider);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: const Text('Configure Novena')),
       body: novenaAsync.when(
         data: (novena) {
