@@ -53,7 +53,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         : null;
     final themeColor = liturgicalColor?.toFlutterColor(colorIntensity);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: const Text('Search Prayers'),
         backgroundColor: themeColor?.withValues(alpha: 0.1),

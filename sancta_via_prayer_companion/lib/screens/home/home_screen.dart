@@ -28,7 +28,7 @@ class HomeScreen extends ConsumerWidget {
         : null;
     final themeColor = liturgicalColor?.toFlutterColor(colorIntensity);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: Text(
           'Prayer Companion',
@@ -46,147 +46,144 @@ class HomeScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: SafeArea(
-        top: false, // Let AppBar handle top
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Liturgical Day Card
-              if (currentDay != null) ...[
-                Card(
-                  margin: const EdgeInsets.only(bottom: 16),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      border: themeColor != null
-                          ? Border.all(
-                              color: themeColor.withValues(alpha: 0.3),
-                              width: 2,
-                            )
-                          : null,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              if (themeColor != null) ...[
-                                Container(
-                                  width: 20,
-                                  height: 20,
-                                  decoration: BoxDecoration(
-                                    color: themeColor,
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                              ],
-                              Expanded(
-                                child: Text(
-                                  'Today\'s Liturgical Season',
-                                  style: textScaling
-                                      .scaledTitleMedium(context)
-                                      .copyWith(
-                                        color: themeColor,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Liturgical Day Card
+            if (currentDay != null) ...[
+              Card(
+                margin: const EdgeInsets.only(bottom: 16),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    border: themeColor != null
+                        ? Border.all(
+                            color: themeColor.withValues(alpha: 0.3),
+                            width: 2,
+                          )
+                        : null,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            if (themeColor != null) ...[
+                              Container(
+                                width: 20,
+                                height: 20,
+                                decoration: BoxDecoration(
+                                  color: themeColor,
+                                  shape: BoxShape.circle,
                                 ),
                               ),
+                              const SizedBox(width: 12),
                             ],
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            currentDay.season,
-                            style: textScaling
-                                .scaledHeadlineSmall(context)
-                                .copyWith(fontWeight: FontWeight.bold),
-                          ),
-                          if (currentDay.celebration.name.isNotEmpty &&
-                              currentDay.celebration.name !=
-                                  currentDay.season) ...[
-                            const SizedBox(height: 4),
-                            Text(
-                              currentDay.celebration.name,
-                              style: textScaling.scaledBodyLarge(context),
+                            Expanded(
+                              child: Text(
+                                'Today\'s Liturgical Season',
+                                style: textScaling
+                                    .scaledTitleMedium(context)
+                                    .copyWith(
+                                      color: themeColor,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                              ),
                             ),
                           ],
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          currentDay.season,
+                          style: textScaling
+                              .scaledHeadlineSmall(context)
+                              .copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        if (currentDay.celebration.name.isNotEmpty &&
+                            currentDay.celebration.name !=
+                                currentDay.season) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            currentDay.celebration.name,
+                            style: textScaling.scaledBodyLarge(context),
+                          ),
                         ],
-                      ),
+                      ],
                     ),
                   ),
                 ),
-              ],
-
-              // Quick Actions
-              Text(
-                'Quick Actions',
-                style: textScaling
-                    .scaledHeadlineSmall(context)
-                    .copyWith(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 16),
-
-              GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: 2,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-                // Make cards taller when text is larger to prevent overflow
-                childAspectRatio: textScaling.scaleFactor > 1.2 ? 0.85 : 1.0,
-                children: [
-                  _buildPrayerOfTheDayCard(context, ref),
-                  const TimeOfDayPrayerCard(),
-                  _buildActionCard(
-                    context,
-                    icon: Icons.favorite,
-                    title: 'Favorites',
-                    subtitle: 'Your saved prayers',
-                    onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) => const PrayerListScreen(
-                            title: 'Favorite Prayers',
-                            showFavorites: true,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                  _buildActionCard(
-                    context,
-                    icon: Icons.category,
-                    title: 'Browse Categories',
-                    subtitle: 'Explore prayer types',
-                    onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) => const CategoriesScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                  _buildActionCard(
-                    context,
-                    icon: Icons.search,
-                    title: 'Search Prayers',
-                    subtitle: 'Find specific prayers',
-                    onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) => const SearchScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                ],
               ),
             ],
-          ),
+
+            // Quick Actions
+            Text(
+              'Quick Actions',
+              style: textScaling
+                  .scaledHeadlineSmall(context)
+                  .copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 16),
+
+            GridView.count(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisCount: 2,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              // Make cards taller when text is larger to prevent overflow
+              childAspectRatio: textScaling.scaleFactor > 1.2 ? 0.85 : 1.0,
+              children: [
+                _buildPrayerOfTheDayCard(context, ref),
+                const TimeOfDayPrayerCard(),
+                _buildActionCard(
+                  context,
+                  icon: Icons.favorite,
+                  title: 'Favorites',
+                  subtitle: 'Your saved prayers',
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const PrayerListScreen(
+                          title: 'Favorite Prayers',
+                          showFavorites: true,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                _buildActionCard(
+                  context,
+                  icon: Icons.category,
+                  title: 'Browse Categories',
+                  subtitle: 'Explore prayer types',
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const CategoriesScreen(),
+                      ),
+                    );
+                  },
+                ),
+                _buildActionCard(
+                  context,
+                  icon: Icons.search,
+                  title: 'Search Prayers',
+                  subtitle: 'Find specific prayers',
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const SearchScreen(),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

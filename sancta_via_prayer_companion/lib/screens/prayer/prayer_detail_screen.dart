@@ -45,7 +45,7 @@ class PrayerDetailScreen extends ConsumerWidget {
       }
     });
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: preferences.readingMode == PrayerReadingMode.immersive
           ? _buildImmersiveAppBar(
               context,
@@ -188,158 +188,153 @@ class PrayerDetailScreen extends ConsumerWidget {
         ? const EdgeInsets.symmetric(horizontal: 24, vertical: 32)
         : const EdgeInsets.all(16);
 
-    return SafeArea(
-      top: false, // Let AppBar handle top
-      child: SingleChildScrollView(
-        padding: padding,
-        child: Column(
-          crossAxisAlignment:
-              settings.readingMode == PrayerReadingMode.contemplative
-              ? CrossAxisAlignment.center
-              : CrossAxisAlignment.start,
-          children: [
-            // Prayer Title (show unless in immersive or contemplative mode)
-            if (settings.readingMode != PrayerReadingMode.immersive &&
-                settings.readingMode != PrayerReadingMode.contemplative) ...[
+    return SingleChildScrollView(
+      padding: padding,
+      child: Column(
+        crossAxisAlignment:
+            settings.readingMode == PrayerReadingMode.contemplative
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.start,
+        children: [
+          // Prayer Title (show unless in immersive or contemplative mode)
+          if (settings.readingMode != PrayerReadingMode.immersive &&
+              settings.readingMode != PrayerReadingMode.contemplative) ...[
+            Text(
+              prayer.title,
+              style: textScaling
+                  .scaledHeadlineMedium(context)
+                  .copyWith(fontWeight: FontWeight.bold, color: themeColor),
+              maxLines: textScaling.scaleFactor > 1.2 ? 2 : 3,
+              overflow: TextOverflow.ellipsis,
+              textAlign: settings.readingMode == PrayerReadingMode.contemplative
+                  ? TextAlign.center
+                  : TextAlign.start,
+            ),
+
+            // Attribution
+            if (prayer.attribution != null) ...[
+              SizedBox(
+                height: settings.readingMode == PrayerReadingMode.immersive
+                    ? 12
+                    : 8,
+              ),
               Text(
-                prayer.title,
+                prayer.attribution!,
                 style: textScaling
-                    .scaledHeadlineMedium(context)
-                    .copyWith(fontWeight: FontWeight.bold, color: themeColor),
-                maxLines: textScaling.scaleFactor > 1.2 ? 2 : 3,
-                overflow: TextOverflow.ellipsis,
+                    .scaledBodyMedium(context)
+                    .copyWith(
+                      fontStyle: FontStyle.italic,
+                      color: themeColor?.withValues(alpha: 0.7),
+                    ),
                 textAlign:
                     settings.readingMode == PrayerReadingMode.contemplative
                     ? TextAlign.center
                     : TextAlign.start,
               ),
-
-              // Attribution
-              if (prayer.attribution != null) ...[
-                SizedBox(
-                  height: settings.readingMode == PrayerReadingMode.immersive
-                      ? 12
-                      : 8,
-                ),
-                Text(
-                  prayer.attribution!,
-                  style: textScaling
-                      .scaledBodyMedium(context)
-                      .copyWith(
-                        fontStyle: FontStyle.italic,
-                        color: themeColor?.withValues(alpha: 0.7),
-                      ),
-                  textAlign:
-                      settings.readingMode == PrayerReadingMode.contemplative
-                      ? TextAlign.center
-                      : TextAlign.start,
-                ),
-              ],
-
-              SizedBox(
-                height: settings.readingMode == PrayerReadingMode.immersive
-                    ? 32
-                    : 24,
-              ),
-            ] else ...[
-              // Minimal spacing for contemplative immersive mode
-              const SizedBox(height: 16),
             ],
 
-            // Enhanced Prayer Text
+            SizedBox(
+              height: settings.readingMode == PrayerReadingMode.immersive
+                  ? 32
+                  : 24,
+            ),
+          ] else ...[
+            // Minimal spacing for contemplative immersive mode
+            const SizedBox(height: 16),
+          ],
+
+          // Enhanced Prayer Text
+          Container(
+            padding: settings.readingMode == PrayerReadingMode.immersive
+                ? const EdgeInsets.all(16)
+                : const EdgeInsets.all(20),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surface,
+              border: themeColor != null
+                  ? Border.all(
+                      color: themeColor.withValues(alpha: 0.2),
+                      width: 1,
+                    )
+                  : null,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: EnhancedPrayerText(
+              text: displayText,
+              language: selectedTranslation,
+              themeColor: themeColor,
+              readingMode: settings.readingMode,
+              enableVerseHighlighting: settings.verseHighlighting,
+            ),
+          ),
+
+          // Translation selector (hide in immersive mode)
+          if (settings.readingMode != PrayerReadingMode.immersive &&
+              prayer.translations != null &&
+              prayer.translations!.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            _buildTranslationSelector(
+              context,
+              prayer,
+              translations,
+              ref,
+              themeColor,
+              textScaling,
+            ),
+          ],
+
+          // Notes (hide in immersive mode unless contemplative)
+          if (prayer.notes != null &&
+              (settings.readingMode != PrayerReadingMode.immersive ||
+                  settings.readingMode == PrayerReadingMode.contemplative)) ...[
+            SizedBox(
+              height: settings.readingMode == PrayerReadingMode.immersive
+                  ? 32
+                  : 24,
+            ),
+            if (settings.readingMode != PrayerReadingMode.immersive) ...[
+              Text(
+                'Notes',
+                style: textScaling
+                    .scaledTitleMedium(context)
+                    .copyWith(
+                      fontWeight: FontWeight.bold,
+                      color:
+                          themeColor ?? Theme.of(context).colorScheme.primary,
+                    ),
+                textAlign:
+                    settings.readingMode == PrayerReadingMode.contemplative
+                    ? TextAlign.center
+                    : TextAlign.start,
+              ),
+              const SizedBox(height: 8),
+            ],
             Container(
-              padding: settings.readingMode == PrayerReadingMode.immersive
-                  ? const EdgeInsets.all(16)
-                  : const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(16),
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surface,
-                border: themeColor != null
-                    ? Border.all(
-                        color: themeColor.withValues(alpha: 0.2),
-                        width: 1,
-                      )
-                    : null,
+                color:
+                    themeColor?.withValues(alpha: 0.05) ??
+                    Theme.of(context).colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: EnhancedPrayerText(
-                text: displayText,
-                language: selectedTranslation,
-                themeColor: themeColor,
-                readingMode: settings.readingMode,
-                enableVerseHighlighting: settings.verseHighlighting,
+              child: Text(
+                prayer.notes!,
+                style: textScaling
+                    .scaledBodyMedium(context)
+                    .copyWith(height: 1.6),
+                textAlign:
+                    settings.readingMode == PrayerReadingMode.contemplative
+                    ? TextAlign.center
+                    : TextAlign.start,
               ),
             ),
-
-            // Translation selector (hide in immersive mode)
-            if (settings.readingMode != PrayerReadingMode.immersive &&
-                prayer.translations != null &&
-                prayer.translations!.isNotEmpty) ...[
-              const SizedBox(height: 24),
-              _buildTranslationSelector(
-                context,
-                prayer,
-                translations,
-                ref,
-                themeColor,
-                textScaling,
-              ),
-            ],
-
-            // Notes (hide in immersive mode unless contemplative)
-            if (prayer.notes != null &&
-                (settings.readingMode != PrayerReadingMode.immersive ||
-                    settings.readingMode ==
-                        PrayerReadingMode.contemplative)) ...[
-              SizedBox(
-                height: settings.readingMode == PrayerReadingMode.immersive
-                    ? 32
-                    : 24,
-              ),
-              if (settings.readingMode != PrayerReadingMode.immersive) ...[
-                Text(
-                  'Notes',
-                  style: textScaling
-                      .scaledTitleMedium(context)
-                      .copyWith(
-                        fontWeight: FontWeight.bold,
-                        color:
-                            themeColor ?? Theme.of(context).colorScheme.primary,
-                      ),
-                  textAlign:
-                      settings.readingMode == PrayerReadingMode.contemplative
-                      ? TextAlign.center
-                      : TextAlign.start,
-                ),
-                const SizedBox(height: 8),
-              ],
-              Container(
-                padding: const EdgeInsets.all(16),
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color:
-                      themeColor?.withValues(alpha: 0.05) ??
-                      Theme.of(context).colorScheme.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  prayer.notes!,
-                  style: textScaling
-                      .scaledBodyMedium(context)
-                      .copyWith(height: 1.6),
-                  textAlign:
-                      settings.readingMode == PrayerReadingMode.contemplative
-                      ? TextAlign.center
-                      : TextAlign.start,
-                ),
-              ),
-            ],
-
-            // Extra bottom padding for immersive mode
-            if (settings.readingMode == PrayerReadingMode.immersive)
-              const SizedBox(height: 40),
           ],
-        ),
+
+          // Extra bottom padding for immersive mode
+          if (settings.readingMode == PrayerReadingMode.immersive)
+            const SizedBox(height: 40),
+        ],
       ),
     );
   }

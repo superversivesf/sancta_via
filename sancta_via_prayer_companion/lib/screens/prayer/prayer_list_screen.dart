@@ -37,7 +37,7 @@ class PrayerListScreen extends ConsumerWidget {
     // Get prayers based on the type of list
     final prayersAsync = _getPrayersProvider(ref);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: Text(title),
         backgroundColor: themeColor?.withValues(alpha: 0.1),
@@ -192,109 +192,115 @@ class PrayerListScreen extends ConsumerWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (context) => DraggableScrollableSheet(
-        initialChildSize: 0.6,
-        minChildSize: 0.3,
-        maxChildSize: 0.9,
-        expand: false,
-        builder: (context, scrollController) {
-          return Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Filter Prayers',
-                      style: Theme.of(context).textTheme.headlineMedium
-                          ?.copyWith(fontWeight: FontWeight.bold),
-                    ),
-                    IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.close),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Expanded(
-                  child: Consumer(
-                    builder: (context, ref, child) {
-                      final selectedTags = ref.watch(selectedTagsProvider);
-                      final availableTags = ref.watch(availableTagsProvider);
-                      final showFavoritesOnly = ref.watch(
-                        showFavoritesOnlyProvider,
-                      );
+      // The sheet route paints the surface; it only needs the bottom inset.
+      builder: (context) => SafeArea(
+        top: false,
+        child: DraggableScrollableSheet(
+          initialChildSize: 0.6,
+          minChildSize: 0.3,
+          maxChildSize: 0.9,
+          expand: false,
+          builder: (context, scrollController) {
+            return Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Filter Prayers',
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                      IconButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: const Icon(Icons.close),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Expanded(
+                    child: Consumer(
+                      builder: (context, ref, child) {
+                        final selectedTags = ref.watch(selectedTagsProvider);
+                        final availableTags = ref.watch(availableTagsProvider);
+                        final showFavoritesOnly = ref.watch(
+                          showFavoritesOnlyProvider,
+                        );
 
-                      return ListView(
-                        controller: scrollController,
-                        children: [
-                          // Favorites toggle
-                          SwitchListTile(
-                            title: const Text('Show favorites only'),
-                            value: showFavoritesOnly,
-                            onChanged: (value) {
-                              ref
-                                      .read(showFavoritesOnlyProvider.notifier)
-                                      .state =
-                                  value;
-                            },
-                          ),
-                          const Divider(),
-
-                          // Tags section
-                          Text(
-                            'Filter by Tags',
-                            style: Theme.of(context).textTheme.titleMedium
-                                ?.copyWith(fontWeight: FontWeight.bold),
-                          ),
-                          const SizedBox(height: 8),
-
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 4,
-                            children: availableTags.map((tag) {
-                              final isSelected = selectedTags.contains(tag);
-                              return FilterChip(
-                                label: Text(tag),
-                                selected: isSelected,
-                                onSelected: (selected) {
-                                  ref
-                                      .read(selectedTagsProvider.notifier)
-                                      .toggleTag(tag);
-                                },
-                              );
-                            }).toList(),
-                          ),
-
-                          const SizedBox(height: 16),
-
-                          // Clear filters button
-                          if (selectedTags.isNotEmpty || showFavoritesOnly)
-                            ElevatedButton(
-                              onPressed: () {
-                                ref
-                                    .read(selectedTagsProvider.notifier)
-                                    .clearTags();
+                        return ListView(
+                          controller: scrollController,
+                          children: [
+                            // Favorites toggle
+                            SwitchListTile(
+                              title: const Text('Show favorites only'),
+                              value: showFavoritesOnly,
+                              onChanged: (value) {
                                 ref
                                         .read(
                                           showFavoritesOnlyProvider.notifier,
                                         )
                                         .state =
-                                    false;
+                                    value;
                               },
-                              child: const Text('Clear All Filters'),
                             ),
-                        ],
-                      );
-                    },
+                            const Divider(),
+
+                            // Tags section
+                            Text(
+                              'Filter by Tags',
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.bold),
+                            ),
+                            const SizedBox(height: 8),
+
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 4,
+                              children: availableTags.map((tag) {
+                                final isSelected = selectedTags.contains(tag);
+                                return FilterChip(
+                                  label: Text(tag),
+                                  selected: isSelected,
+                                  onSelected: (selected) {
+                                    ref
+                                        .read(selectedTagsProvider.notifier)
+                                        .toggleTag(tag);
+                                  },
+                                );
+                              }).toList(),
+                            ),
+
+                            const SizedBox(height: 16),
+
+                            // Clear filters button
+                            if (selectedTags.isNotEmpty || showFavoritesOnly)
+                              ElevatedButton(
+                                onPressed: () {
+                                  ref
+                                      .read(selectedTagsProvider.notifier)
+                                      .clearTags();
+                                  ref
+                                          .read(
+                                            showFavoritesOnlyProvider.notifier,
+                                          )
+                                          .state =
+                                      false;
+                                },
+                                child: const Text('Clear All Filters'),
+                              ),
+                          ],
+                        );
+                      },
+                    ),
                   ),
-                ),
-              ],
-            ),
-          );
-        },
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

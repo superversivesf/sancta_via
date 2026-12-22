@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 
 import '../screens/home/home_screen.dart';
 import '../screens/settings/prayer_settings_screen.dart';
@@ -54,7 +55,7 @@ final appRouter = GoRouter(
   ],
 
   // Error handling
-  errorBuilder: (context, state) => Scaffold(
+  errorBuilder: (context, state) => SafeAreaScaffold(
     appBar: AppBar(
       title: const Text('Page Not Found'),
       automaticallyImplyLeading: true,

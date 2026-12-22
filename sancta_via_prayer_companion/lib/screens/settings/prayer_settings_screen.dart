@@ -30,73 +30,70 @@ class PrayerSettingsScreen extends ConsumerWidget {
           onSupport: () => _showSupportDialog(context),
         );
 
-        return Scaffold(
+        return SafeAreaScaffold(
           appBar: AppBar(
             title: Text(
               'Settings',
               style: textScaling.scaledTitleLarge(context),
             ),
           ),
-          body: SafeArea(
-            top: false, // Let AppBar handle top
-            child: ListView(
-              children: [
-                // ═══════════════════════════════════════
-                // APPEARANCE SECTION (with consistent text scaling)
-                // ═══════════════════════════════════════
-                _buildScaledSectionHeader(context, ref, 'Appearance'),
+          body: ListView(
+            children: [
+              // ═══════════════════════════════════════
+              // APPEARANCE SECTION (with consistent text scaling)
+              // ═══════════════════════════════════════
+              _buildScaledSectionHeader(context, ref, 'Appearance'),
 
-                // Theme mode selection
-                const ThemeModeSelector(),
+              // Theme mode selection
+              const ThemeModeSelector(),
 
-                // Color intensity selection
-                const ColorIntensitySelector(),
+              // Color intensity selection
+              const ColorIntensitySelector(),
 
-                // Liturgical color preview
-                const LiturgicalColorPreview(),
+              // Liturgical color preview
+              const LiturgicalColorPreview(),
 
-                const Divider(),
+              const Divider(),
 
-                // ═══════════════════════════════════════
-                // LANGUAGE & LOCALIZATION (with consistent text scaling)
-                // ═══════════════════════════════════════
-                _buildScaledSectionHeader(
-                  context,
-                  ref,
-                  'Language & Localization',
-                ),
+              // ═══════════════════════════════════════
+              // LANGUAGE & LOCALIZATION (with consistent text scaling)
+              // ═══════════════════════════════════════
+              _buildScaledSectionHeader(
+                context,
+                ref,
+                'Language & Localization',
+              ),
 
-                const LanguageSelector(
-                  subtitle: 'Choose language for prayers and interface',
-                ),
+              const LanguageSelector(
+                subtitle: 'Choose language for prayers and interface',
+              ),
 
-                const Divider(),
+              const Divider(),
 
-                // ═══════════════════════════════════════
-                // PRAYER SETTINGS SECTION (app-specific)
-                // ═══════════════════════════════════════
-                _buildPrayerSpecificSettings(context, ref),
+              // ═══════════════════════════════════════
+              // PRAYER SETTINGS SECTION (app-specific)
+              // ═══════════════════════════════════════
+              _buildPrayerSpecificSettings(context, ref),
 
-                const Divider(),
+              const Divider(),
 
-                // ═══════════════════════════════════════
-                // NOTIFICATIONS SECTION (with consistent text scaling)
-                // ═══════════════════════════════════════
-                // Placeholder notification toggles removed (consult P1-4):
-                // the shared master toggle above is the real, persisted
-                // control.
-                const NotificationsSettings(
-                  subtitle: 'Prayer reminders and liturgical notifications',
-                ),
+              // ═══════════════════════════════════════
+              // NOTIFICATIONS SECTION (with consistent text scaling)
+              // ═══════════════════════════════════════
+              // Placeholder notification toggles removed (consult P1-4):
+              // the shared master toggle above is the real, persisted
+              // control.
+              const NotificationsSettings(
+                subtitle: 'Prayer reminders and liturgical notifications',
+              ),
 
-                const Divider(),
+              const Divider(),
 
-                // ═══════════════════════════════════════
-                // ABOUT SECTION (with consistent text scaling)
-                // ═══════════════════════════════════════
-                AppInfoSection(appInfo: appInfo),
-              ],
-            ),
+              // ═══════════════════════════════════════
+              // ABOUT SECTION (with consistent text scaling)
+              // ═══════════════════════════════════════
+              AppInfoSection(appInfo: appInfo),
+            ],
           ),
         );
       },

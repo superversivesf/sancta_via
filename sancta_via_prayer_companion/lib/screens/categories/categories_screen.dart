@@ -22,7 +22,7 @@ class CategoriesScreen extends ConsumerWidget {
         : null;
     final themeColor = liturgicalColor?.toFlutterColor(colorIntensity);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: const Text('Prayer Categories'),
         backgroundColor: themeColor?.withValues(alpha: 0.1),
