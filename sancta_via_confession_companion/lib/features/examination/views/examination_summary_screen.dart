@@ -146,7 +146,9 @@ class ExaminationSummaryScreen extends ConsumerWidget {
                 ),
               ),
 
-              // Bottom action buttons - wrapped in SafeArea for bottom safe area
+              // The screen shell already owns the body inset; kept so the bar
+              // still sits clear of the home indicator if it is ever hoisted
+              // out of body.
               SafeArea(
                 top: false, // Don't add top padding, we only want bottom
                 child: Container(

@@ -200,7 +200,8 @@ class _PinSetupScreenState extends ConsumerState<PinSetupScreen> {
     // Show a simple background while PIN setup loads
     return SafeAreaScaffold(
       appBar: AppBar(title: const Text('Set PIN Code')),
-      // The gradient paints under the status bar on purpose.
+      // The gradient runs to the bottom edge on purpose, so the body must not
+      // be inset; the app bar already covers the top.
       safeArea: false,
       body: Container(
         decoration: BoxDecoration(

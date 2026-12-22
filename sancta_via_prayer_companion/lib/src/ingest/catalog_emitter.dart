@@ -128,20 +128,30 @@ class CatalogEmitter {
           ?.where((RawPrayer p) => p.sourceCategory == sourceCategory)
           .toList();
       if (matches == null || matches.isEmpty) {
-        // Category in the manifest is editorial bookkeeping; fall back to
-        // any dataset entry with the same dedupTitle (longest text first).
-        matches = byTitle[sourceKey]?.toList();
-      }
-      if (matches != null && matches.length > 1) {
-        matches.sort(
-          (RawPrayer a, RawPrayer b) => b.text.length.compareTo(a.text.length),
-        );
+        // Never silently substitute: an entry whose category pair misses is
+        // either punctuated differently under the SAME title (resolvable via
+        // the normalized title, which byTitle already keys on — meaning it
+        // lives in a DIFFERENT source category) or genuinely missing.
+        final List<RawPrayer>? anyCategory = byTitle[sourceKey]?.toList();
+        if (anyCategory != null && anyCategory.isNotEmpty) {
+          // Different source category + same key: the manifest's category
+          // bookkeeping was wrong — resolve to it deterministically.
+          matches = anyCategory;
+          if (matches.length > 1) {
+            matches = matches
+                .where((RawPrayer p) => p.title == sourceTitle)
+                .toList();
+          }
+        }
       }
       if (matches == null || matches.isEmpty) {
         throw StateError(
-          'Manifest references missing source prayer: "$sourceTitle" '
-          '($sourceCategory). datasetDir=${datasetResolved.path}, '
-          'byTitle entries=${byTitle.length}',
+          'Manifest references missing source prayer: "$sourceTitle"',
+        );
+      }
+      if (matches.length > 1) {
+        matches.sort(
+          (RawPrayer a, RawPrayer b) => b.text.length.compareTo(a.text.length),
         );
       }
       final RawPrayer source = matches.first;

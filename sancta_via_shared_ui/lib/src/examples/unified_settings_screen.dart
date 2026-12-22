@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../widgets/safe_area_scaffold.dart';
 import '../widgets/settings_section_header.dart';
 import '../widgets/theme_mode_selector.dart';

@@ -608,7 +608,7 @@ class PrayerDatabase {
 
   /// Expected number of prayers in the bundled catalog (derived from
   /// prayers_metadata.json). Used to reject partial migrations.
-  static const int expectedCatalogSize = 175;
+  static const int expectedCatalogSize = 174;
 
   /// Check if database has been populated
   Future<bool> isDatabasePopulated() async {

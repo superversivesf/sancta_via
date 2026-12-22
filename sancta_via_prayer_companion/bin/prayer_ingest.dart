@@ -87,9 +87,14 @@ Future<void> _review(
   }
 
   for (final YamlMap inc in (manifest['include'] as YamlList? ?? YamlList())) {
-    final List<RawPrayer>? matches = byTitle[inc['sourceTitle'] as String]
+    final String sourceKey = dedupTitle(inc['sourceTitle'] as String);
+    List<RawPrayer>? matches = byTitle[sourceKey]
         ?.where((RawPrayer p) => p.sourceCategory == inc['sourceCategory'])
         .toList();
+    if (matches == null || matches.isEmpty) {
+      // Match the emitter's category fallback so previews are non-empty.
+      matches = byTitle[sourceKey]?.toList();
+    }
     final NormalizedPrayer n = matches == null || matches.isEmpty
         ? Normalizer.normalize(
             const RawPrayer(

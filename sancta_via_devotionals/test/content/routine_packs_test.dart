@@ -87,7 +87,6 @@ const List<String> _pinnedRejectedIds = <String>[
   'my_god_i_believe',
   'night_prayer',
   'o_mary_conceived_without_sin',
-  'o_sanctissima',
   'omnipotentia_patris',
   'parents_prayer_for_children',
   'prayer_after_rosary',

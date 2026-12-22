@@ -1,6 +1,6 @@
 {
   "version": "5",
-  "generatedAt": "2026-12-22T12:08:16.536812Z",
+  "generatedAt": "2026-12-22T12:13:20.537673Z",
   "categoryGroups": [
     {
       "id": "essential",
@@ -2146,25 +2146,6 @@
         "marian"
       ],
       "fileName": "mary_mother_of_grace.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "o_sanctissima",
-      "title": "O Sanctissima",
-      "description": "The beloved Latin hymn to Our Lady: \"O Sanctissima, O Purissima, dulcis Virgo Maria\" — invoking Mary as the sweet Virgin Mother, help of the sick, comfort of the afflicted.",
-      "tags": [
-        "latin",
-        "marian",
-        "hymn",
-        "sanctissima"
-      ],
-      "categories": [
-        "marian"
-      ],
-      "fileName": "o_sanctissima.json",
       "isLiturgical": false,
       "liturgicalPriority": 7,
       "liturgicalSeason": null,

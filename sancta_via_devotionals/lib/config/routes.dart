@@ -231,6 +231,10 @@ class _AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeAreaScaffold(
+      // Every branch is its own SafeAreaScaffold, so insetting here would
+      // consume padding.top before the branch's AppBar could paint behind the
+      // status bar. The branches own the inset; this shell only owns the bar.
+      safeArea: false,
       body: navigationShell,
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,

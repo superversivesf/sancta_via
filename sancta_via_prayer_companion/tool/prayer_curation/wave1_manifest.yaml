@@ -323,35 +323,6 @@ include:
     categories: [marian]
     provenance: traditional
 
-  - sourceCategory: Marian Prayers
-    sourceTitle: O Sanctissima
-    id: o_sanctissima
-    title: O Sanctissima
-    description: >-
-      The beloved Latin hymn to Our Lady: "O Sanctissima, O Purissima,
-      dulcis Virgo Maria" — invoking Mary as the sweet Virgin Mother, help
-      of the sick, comfort of the afflicted.
-    tags: [latin, marian, hymn, sanctissima]
-    categories: [marian]
-    provenance: traditional
-    latin: |
-      O sanctissima, o purissima,
-      dulcis Virgo Maria!
-      Mater amata, intemerata,
-      ora, ora pro nobis.
-      in doloribus, in lacrimis,
-      ora, ora pro nobis.
-      Tuis fideli's semper et omnibus,
-      ora, ora pro nobis.
-      Sis nostrocumque semper, et omnibus,
-      ora, ora pro nobis.
-      Vitae praebens fons dulcedinis,
-      ora, ora pro nobis.
-      Amen, amen.
-
-# ---------------------------------------------------------------------------
-# Saints
-# ---------------------------------------------------------------------------
   - sourceCategory: Prayers of the Saints
     sourceTitle: Prayer of St. Anselm
     id: prayer_of_st_anselm
@@ -1056,5 +1027,9 @@ exclude:
     count: 26
   - reason: Trivial Mass dialog fragments too short to ship alone (Greeting,
       Sign of Peace).
+  - reason: O Sanctissima deferred — the dataset entry under this title holds
+      a different prayer's text (mislabeled source); needs a hand-sourced
+      English text before it can ship.
+
     categories: [mass_fragments]
     count: 2

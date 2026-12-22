@@ -413,8 +413,8 @@ the inset covers exactly the edges nothing else does.
 Two rules follow from it:
 
 - **`safeArea: false`** is the only opt-out, and only for a screen whose
-  background must paint under the status bar (the two novena PIN screens, whose
-  body is a full-screen gradient).
+  background must paint to the screen edge (the two novena PIN screens, whose
+  body is a full-screen gradient that runs to the bottom edge).
 - **Modal bottom sheets still need their own `SafeArea`.** A sheet is not a
   scaffold, and `showModalBottomSheet(useSafeArea: true)` covers only the top
   and side edges. If the sheet paints its own surface over a transparent route,
