@@ -1,0 +1,1060 @@
+# Wave-1 curation manifest — prayer library
+#
+# Consumed by bin/prayer_ingest.dart (Task 6 emitter).
+# Schema: one `include` per prayer to ADD; each carries the full editorial
+# layer. `sourceTitle` locates the text in ../catholic_prayers/prayers.json
+# (title-exact). `exclude` blocks document everything deliberately left out,
+# with a reason. `categoryAdd` re-tags EXISTING app prayers into new
+# categories without touching their text.
+#
+# Keys per include: sourceCategory, sourceTitle, id, title, description,
+#   tags, categories, provenance, attribution (opt), latin (opt), notes (opt)
+# Station inclusions additionally carry `stationNumber` (0 = opening).
+
+meta:
+  datasetDir: ../catholic_prayers
+  version: '5'
+
+# ---------------------------------------------------------------------------
+# Chaplet of Divine Mercy
+# ---------------------------------------------------------------------------
+include:
+  - sourceCategory: Chaplet of Divine Mercy
+    sourceTitle: Opening Prayer
+    id: divine_mercy_opening
+    title: Divine Mercy — Opening Prayer
+    description: >-
+      The opening prayer of the Chaplet of Divine Mercy, offered before the
+      recitation of the Our Fathers, Hail Marys and Creed. Given to St.
+      Faustina Kowalska, the Apostle of Divine Mercy.
+    tags: [divine_mercy, chaplet, jesus, mercy, faustina]
+    categories: [mercy]
+    provenance: traditional
+    attribution: St. Faustina Kowalska (from her Diary)
+
+  - sourceCategory: Chaplet of Divine Mercy
+    sourceTitle: Eternal Father
+    id: divine_mercy_eternal_father
+    title: Divine Mercy — Eternal Father
+    description: >-
+      The prayer said on the large beads of the Divine Mercy chaplet, asking
+      the Father to accept the Body and Blood of His Son, offered on the
+      small beads as the price of our redemption.
+    tags: [divine_mercy, chaplet, jesus, sacrifice]
+    categories: [mercy]
+    provenance: traditional
+    attribution: St. Faustina Kowalska
+
+  - sourceCategory: Chaplet of Divine Mercy
+    sourceTitle: For the sake of His sorrowful Passion
+    id: divine_mercy_for_the_sake
+    title: Divine Mercy — For the Sake of His Sorrowful Passion
+    description: >-
+      The refrain prayed on the small beads of the Divine Mercy chaplet:
+      "For the sake of His sorrowful Passion, have mercy on us and on the
+      whole world."
+    tags: [divine_mercy, chaplet, refrain, jesus]
+    categories: [mercy]
+    provenance: traditional
+    attribution: St. Faustina Kowalska
+
+  - sourceCategory: Chaplet of Divine Mercy
+    sourceTitle: Closing Prayer
+    id: divine_mercy_closing
+    title: Divine Mercy — Closing Prayer
+    description: >-
+      The closing prayer of the Divine Mercy chaplet: three times "Holy God,
+      Holy Mighty One, Holy Immortal One, have mercy on us and on the whole
+      world," preceded by the closing petition.
+    tags: [divine_mercy, chaplet, closing, holy]
+    categories: [mercy]
+    provenance: traditional
+    attribution: St. Faustina Kowalska
+
+  - sourceCategory: Chaplet of Divine Mercy
+    sourceTitle: Trisagion
+    id: divine_mercy_trisagion
+    title: Trisagion
+    description: >-
+      The Trisagion — "Holy God, Holy Mighty One, Holy Immortal One" — the
+      ancient thrice-holy hymn, also prayed within the Divine Mercy chaplet.
+    tags: [trisagion, holy, divine_mercy, ancient]
+    categories: [mercy]
+    provenance: traditional
+
+# ---------------------------------------------------------------------------
+# Acts
+# ---------------------------------------------------------------------------
+  - sourceCategory: Prayers to God
+    sourceTitle: Act of Faith
+    id: act_of_faith
+    title: Act of Faith
+    description: >-
+      The morning Act of Faith: an act of religion in which the soul asserts
+      belief in the Triune God and entrusts itself to His truth, made before
+      work, prayer, and suffering each day.
+    tags: [act, faith, morning, trinity]
+    categories: [essential]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Act of Hope
+    id: act_of_hope
+    title: Act of Hope
+    description: >-
+      The morning Act of Hope: the soul rests its confidence in God's
+      almighty power, His mercy, and His unfailing fidelity to His promises,
+      casting all its fears upon Him.
+    tags: [act, hope, morning, trust]
+    categories: [essential]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Act of Love
+    id: act_of_love
+    title: Act of Love
+    description: >-
+      The prayer by which the soul deliberately chooses to love God above all
+      things and neighbors as itself for His sake, accepting suffering out
+      of love for Him who endured so much for love of us.
+    tags: [act, love, charity, neighbor, morning]
+    categories: [essential]
+    provenance: traditional
+
+# ---------------------------------------------------------------------------
+# Litanies
+# ---------------------------------------------------------------------------
+  - sourceCategory: Litanies
+    sourceTitle: Litany of Humility
+    id: litany_of_humility
+    title: Litany of Humility
+    description: >-
+      The celebrated litany asking to be delivered from the desires of
+      natural pride — to be esteemed, loved, honored, praised, preferred —
+      and for the grace to desire the opposite, that others may grow in
+      holiness while we decrease.
+    tags: [litany, humility, pride, detachment]
+    categories: [litany]
+    provenance: traditional
+    attribution: Servant of God Rafael Cardinal Merry del Val
+
+  - sourceCategory: Litanies
+    sourceTitle: The Litany of the Most Precious Blood of Jesus
+    id: litany_precious_blood
+    title: Litany of the Most Precious Blood of Jesus
+    description: >-
+      The Church's litany to the Precious Blood, invoking the Blood shed at
+      each mystery of Christ's Passion — Circumcision, Gethsemani, the
+      Scourging, the Cross — with the classic litany framework of
+      invocations and petitions.
+    tags: [litany, precious_blood, jesus, passion]
+    categories: [litany]
+    provenance: traditional
+
+  - sourceCategory: Litanies
+    sourceTitle: Holy Spirit Litany
+    id: litany_litany_of_holy_spirit
+    title: Litany of the Holy Spirit
+    description: >-
+      A litany beseeching the Holy Spirit, giver of every gift — from Light
+      to Divine Grace, for purity of intention and strength of soul — often
+      prayed at Pentecost and before spiritual reading.
+    tags: [litany, holy_spirit, wisdom, grace]
+    categories: [litany]
+    provenance: traditional
+
+  - sourceCategory: Litanies
+    sourceTitle: Hail Joseph
+    id: hail_joseph
+    title: Hail Joseph
+    description: >-
+      An invocation honoring St. Joseph in the "Hail Mary" pattern, praising
+      his role as spouse of Mary and chaste guardian of the Redeemer.
+    tags: [joseph, hail, spouse, guardian]
+    categories: [saints]
+    provenance: traditional
+
+  - sourceCategory: Litanies
+    sourceTitle: Litany of the Saints
+    id: litany_of_the_saints
+    title: Litany of the Saints
+    description: >-
+      The Church's ancient litany invoking the whole company of heaven —
+      from Our Lady and the angels through apostles, martyrs, confessors and
+      virgins — used in solemn forms of prayer from Easter Vigil rites to
+      ordinations.
+    tags: [litany, saints, invocations, liturgical]
+    categories: [litany, liturgical]
+    provenance: traditional
+
+# ---------------------------------------------------------------------------
+# Family
+# ---------------------------------------------------------------------------
+  - sourceCategory: Family Prayers
+    sourceTitle: Prayer for a Family
+    id: prayer_for_a_family
+    title: Prayer for a Family
+    description: >-
+      A short prayer for the household, asking God's presence, peace, and
+      protection over the home and the family gathered within it.
+    tags: [family, home, protection, evening]
+    categories: [family]
+    provenance: traditional
+
+  - sourceCategory: Family Prayers
+    sourceTitle: Prayer of a Husband or Wife
+    id: prayer_of_a_husband_or_wife
+    title: Prayer of a Husband or Wife
+    description: >-
+      The married vocation turned to prayer: asking for the grace to love
+      one's spouse as Christ loves the Church, with patience, generosity,
+      and fidelity in daily life.
+    tags: [marriage, husband, wife, vocation, spousal]
+    categories: [family]
+    provenance: traditional
+
+  - sourceCategory: Family Prayers
+    sourceTitle: Parent's Prayer for their Children
+    id: parents_prayer_for_children
+    title: "Parent's Prayer for their Children"
+    description: >-
+      A prayer entrusting one's children to God's care, asking protection of
+      body, mind, and soul, and for wisdom and patience as a parent.
+    tags: [children, parents, entrust, protection]
+    categories: [family]
+    provenance: traditional
+
+  - sourceCategory: Family Prayers
+    sourceTitle: Prayer of a Child
+    id: prayer_of_a_child
+    title: Prayer of a Child
+    description: >-
+      A child's prayer in its own voice — simple trust in God's constant
+      care, asking Him to watch over family, friends, and the child's
+      growing faith.
+    tags: [child, simple, trust, bedtime]
+    categories: [family]
+    provenance: traditional
+
+  - sourceCategory: Family Prayers
+    sourceTitle: "Children's Prayer for their Parents"
+    id: children_prayer_for_parents
+    title: "Children's Prayer for their Parents"
+    description: >-
+      A prayer said by children for their parents, asking God's blessing on
+      them and thanking Him for the gift of the family.
+    tags: [children, parents, family, gratitude]
+    categories: [family]
+    provenance: traditional
+
+  - sourceCategory: Family Prayers
+    sourceTitle: "Children's Prayer to Mary"
+    id: children_prayer_to_mary
+    title: "Children's Prayer to Mary"
+    description: >-
+      A prayer entrusting one's children to Mary's maternal care, asking her
+      to watch over them as she watched over the Child Jesus.
+    tags: [children, mary, entrust, mother]
+    categories: [family, marian]
+    provenance: traditional
+
+  - sourceCategory: Family Prayers
+    sourceTitle: A Prayer for a Good Husband or Wife
+    id: prayer_for_a_good_spouse
+    title: Prayer for a Good Spouse
+    description: >-
+      A prayer for the single soul seeking marriage, asking God for a
+      faithful, holy spouse and for the grace of perseverance while waiting.
+    tags: [spouse, marriage, single, discernment, petition]
+    categories: [family]
+    provenance: traditional
+
+# ---------------------------------------------------------------------------
+# Marian
+# ---------------------------------------------------------------------------
+  - sourceCategory: Marian Prayers
+    sourceTitle: Miraculous Medal Prayer
+    id: miraculous_medal_prayer
+    title: Miraculous Medal Prayer
+    description: >-
+      The prayer of the Miraculous Medal revealed to St. Catherine Labouré:
+      "O Mary, conceived without sin, pray for us who have recourse to
+      Thee" — with the medal's imagery of graces flowing from Our Lady's
+      hands.
+    tags: [medal, miraculous_medal, catherine_laboure]
+    categories: [marian]
+    provenance: traditional
+    attribution: Our Lady to St. Catherine Labouré (1830)
+
+  - sourceCategory: Marian Prayers
+    sourceTitle: Beneath Thy Protection
+    id: beneath_thy_protection
+    title: Sub Tuum Praesidium (Beneath Thy Protection)
+    description: >-
+      One of the oldest known prayers to the Mother of God — attested in
+      Christian Egypt by the third century — fleeing to her mercy and
+      protection in every peril.
+    tags: [ancient, protection, marian, sub_tuum]
+    categories: [marian]
+    provenance: traditional
+    latin: ~
+
+  - sourceCategory: Marian Prayers
+    sourceTitle: Queen of Heaven
+    id: queen_of_heaven
+    title: Regina Caeli (Queen of Heaven)
+    description: >-
+      The Regina Caeli, the Easter antiphon replacing the Angelus in the
+      Easter season, rejoicing with Our Lady because He whom she bore is
+      risen as He promised.
+    tags: [regina_caeli, easter, antiphon, marian, angelus]
+    categories: [marian, liturgical]
+    provenance: traditional
+
+  - sourceCategory: Marian Prayers
+    sourceTitle: Mary, Mother of Grace
+    id: mary_mother_of_grace
+    title: Mary, Mother of Grace
+    description: >-
+      The short Marian invocation "Mary, Mother of grace, Mother of mercy,
+      in hell, in death, defend us from the enemy, and receive us at the
+      hour of death" from the Sub Tuum tradition.
+    tags: [mary, grace, mercy, hour_of_death]
+    categories: [marian]
+    provenance: traditional
+
+  - sourceCategory: Marian Prayers
+    sourceTitle: O Sanctissima
+    id: o_sanctissima
+    title: O Sanctissima
+    description: >-
+      The beloved Latin hymn to Our Lady: "O Sanctissima, O Purissima,
+      dulcis Virgo Maria" — invoking Mary as the sweet Virgin Mother, help
+      of the sick, comfort of the afflicted.
+    tags: [latin, marian, hymn, sanctissima]
+    categories: [marian]
+    provenance: traditional
+    latin: |
+      O sanctissima, o purissima,
+      dulcis Virgo Maria!
+      Mater amata, intemerata,
+      ora, ora pro nobis.
+      in doloribus, in lacrimis,
+      ora, ora pro nobis.
+      Tuis fideli's semper et omnibus,
+      ora, ora pro nobis.
+      Sis nostrocumque semper, et omnibus,
+      ora, ora pro nobis.
+      Vitae praebens fons dulcedinis,
+      ora, ora pro nobis.
+      Amen, amen.
+
+# ---------------------------------------------------------------------------
+# Saints
+# ---------------------------------------------------------------------------
+  - sourceCategory: Prayers of the Saints
+    sourceTitle: Prayer of St. Anselm
+    id: prayer_of_st_anselm
+    title: Prayer of St. Anselm
+    description: >-
+      The great Benedictine doctor's prayer seeking God — that the soul may
+      long for Him, seek Him ardently, and find Him, who made us to find
+      rest only in Him.
+    tags: [anselm, seeking, doctor, longing]
+    categories: [saints]
+    provenance: classic-modern
+    attribution: St. Anselm of Canterbury
+
+  - sourceCategory: Prayers of the Saints
+    sourceTitle: Prayer of St. Augustine
+    id: prayer_of_st_augustine
+    title: Prayer of St. Augustine
+    description: >-
+      The restless heart's prayer, in the Doctor of Grace's voice: created
+      for God, the soul cannot rest until it rests in Him.
+    tags: [augustine, rest, restless, doctor]
+    categories: [saints]
+    provenance: classic-modern
+    attribution: St. Augustine of Hippo
+
+  - sourceCategory: Prayers of the Saints
+    sourceTitle: Prayer of St. Benedict
+    id: prayer_of_st_benedict
+    title: Prayer of St. Benedict
+    description: >-
+      A prayer in the Benedictine spirit of Ora et Labora, asking for
+      stability of heart and the grace to seek God in daily work and
+      prayer.
+    tags: [benedictine, ora_et_labora, work, prayer]
+    categories: [saints]
+    provenance: traditional
+    attribution: St. Benedict of Nursia
+
+  - sourceCategory: Prayers of the Saints
+    sourceTitle: Prayer of St. Columba
+    id: prayer_of_st_columba
+    title: Prayer of St. Columba
+    description: >-
+      The Celtic missionary saint's simple prayer that Christ be always at
+      hand — in front, behind, within, beside — through every hour of the
+      soul's day.
+    tags: [columba, celtic, christ_with_me, guard]
+    categories: [saints]
+    provenance: classic-modern
+    attribution: St. Columba (attributed)
+
+  - sourceCategory: Prayers of the Saints
+    sourceTitle: Prayer of St. Dominic
+    id: prayer_of_st_dominic
+    title: Prayer of St. Dominic
+    description: >-
+      The founder of the Order of Preachers praying for light to walk in
+      truth and for the grace to spend his life for souls.
+    tags: [dominican, preach, truth, dominic]
+    categories: [saints]
+    provenance: traditional
+    attribution: St. Dominic Guzman
+
+  - sourceCategory: Prayers of the Saints
+    sourceTitle: Prayer of St. Gregory
+    id: prayer_of_st_gregory
+    title: Prayer of St. Gregory
+    description: >-
+      The Gregorian prayer asking the Lord to accept the intercession of
+      the great pontiff who organized Christian worship and sent Augustine
+      to England.
+    tags: [gregory, pontiff, worship, doctor]
+    categories: [saints]
+    provenance: traditional
+    attribution: St. Gregory the Great
+
+  - sourceCategory: Prayers of the Saints
+    sourceTitle: Prayer of St. Ignatius of Loyola
+    id: prayer_of_st_ignatius
+    title: Prayer of St. Ignatius (Take, Lord, and Receive)
+    description: >-
+      The Suscipe of the Spiritual Exercises: the soul surrenders liberty,
+      memory, understanding, and entire will to God's love and grace,
+      asking nothing in return.
+    tags: [ignatian, suscipe, surrender, exercises]
+    categories: [saints, eucharistic]
+    provenance: classic-modern
+    attribution: St. Ignatius of Loyola, Spiritual Exercises
+
+  - sourceCategory: Prayers of the Saints
+    sourceTitle: Prayer of St. Teresa of Avila
+    id: prayer_of_st_teresa_avila
+    title: Prayer of St. Teresa of Avila
+    description: >-
+      The bold Teresian prayer: "Let nothing disturb you" — the Bookmark
+      prayer, teaching that whoever possesses God lacks nothing, for God
+      alone suffices.
+    tags: [teresa, bookmark, nada, suffices]
+    categories: [saints]
+    provenance: classic-modern
+    attribution: St. Teresa of Avila
+
+  - sourceCategory: Prayers of the Saints
+    sourceTitle: Prayer of St. Thomas Aquinas
+    id: prayer_of_st_thomas_aquinas
+    title: Prayer of St. Thomas Aquinas (before Study or Writing)
+    description: >-
+      The Angelic Doctor's prayer before study: the Creator of all that is
+      is asked to grant the light of understanding, retentive memory, and
+      the grace to speak or write truthfully and usefully.
+    tags: [aquinas, study, angelic_doctor, intellect]
+    categories: [saints]
+    provenance: classic-modern
+    attribution: St. Thomas Aquinas
+
+  - sourceCategory: Prayers of the Saints
+    sourceTitle: Prayer of St. Patrick
+    id: prayer_of_st_patrick_breastplate
+    title: St. Patrick's Breastplate
+    description: >-
+      The Lorica of St. Patrick, worn as spiritual armor: binding to oneself
+      the power of the great love of seraphim, Christ's life, death,
+      resurrection, and the Trinity of Creator, Creation, and the
+      household of heaven.
+    tags: [patrick, breastplate, lorica, trinity, binding]
+    categories: [saints]
+    provenance: traditional
+    attribution: St. Patrick (attributed)
+
+  - sourceCategory: Prayers of the Saints
+    sourceTitle: Prayer to St. Christopher
+    id: prayer_to_st_christopher
+    title: Prayer to St. Christopher
+    description: >-
+      The patron saint of travelers, invoked for safety in every journey —
+      his name written on the soul as the Christ-bearer who carried the
+      Child across the roaring water.
+    tags: [christopher, travel, protect, journey]
+    categories: [saints, journey]
+    provenance: traditional
+
+  - sourceCategory: Prayers of the Saints
+    sourceTitle: Prayers to St. Anthony
+    id: prayers_to_st_anthony
+    title: Prayer to St. Anthony (for Lost Things and Recovery)
+    description: >-
+      The Hammer of Heretics and friend of the Child Jesus prayed for what
+      is lost in soul or circumstance; the prayer asks his help in finding
+      both the object of the search and the grace of the finder.
+    tags: [anthony, lost, finder, padua]
+    categories: [saints]
+    provenance: traditional
+
+  - sourceCategory: Prayers of the Saints
+    sourceTitle: Prayer of St. Ethelwold
+    id: prayer_of_st_ethelwold
+    title: Prayer of St. Ethelwold
+    description: >-
+      The Saxon bishop's short prayer of surrender: that the soul may do
+      the will of God, in whom is found all that is good and holy.
+    tags: [ethelwold, saxon, surrender, bishop]
+    categories: [saints]
+    provenance: traditional
+    attribution: St. Ethelwold of Winchester
+
+# ---------------------------------------------------------------------------
+# Prayers to God (selected)
+# ---------------------------------------------------------------------------
+  - sourceCategory: Prayers to God
+    sourceTitle: The Holy Face
+    id: prayer_the_holy_face
+    title: Prayer to the Holy Face
+    description: >-
+      Prayer to the Face of Christ in His Passion, asking to share Our
+      Lady's tender love and piercing sorrow, and so fulfill the holy will
+      of God.
+    tags: [holy_face, passion, mary, veronica]
+    categories: [eucharistic, mercy]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Adoration Prayer
+    id: adoration_prayer
+    title: Adoration Prayer
+    description: >-
+      A prayer of adoration for use before the Blessed Sacrament or in
+      spiritual communion: acknowledging God's infinite goodness and
+      offering the soul's whole loving attention.
+    tags: [adoration, eucharist, blessed_sacrament, worship]
+    categories: [eucharistic]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: An Act of Oblation
+    id: act_of_oblation
+    title: Act of Oblation
+    description: >-
+      The prayer by which the soul offers itself — all its thoughts, words,
+      works, and suffering — to God, conforming them to His good pleasure
+      after the example of Christ's self-offering.
+    tags: [oblation, offering, self, sacrifice]
+    categories: [essential]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: An Act of Praise
+    id: an_act_of_praise
+    title: An Act of Praise
+    description: >-
+      Pure praise, blessing God for what He is in Himself — beyond every
+      gift He gives and every need we bring.
+    tags: [praise, blessing, god, gratitude]
+    categories: [essential]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Act of Consecration to the Holy Spirit
+    id: act_consecration_holy_spirit
+    title: Act of Consecration to the Holy Spirit
+    description: >-
+      The soul consecrates itself to the Divine Spirit as His temple, asking
+      for wisdom, docility, and the fire of Pentecost in daily life.
+    tags: [holy_spirit, consecration, pentecost, temple]
+    categories: [essential]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Act of Consecration to the Sacred Heart of Jesus
+    id: act_consecration_sacred_heart
+    title: Act of Consecration to the Sacred Heart of Jesus
+    description: >-
+      Formal consecration of heart, home, and works to the Sacred Heart,
+      through the Immaculate Heart of Mary, for reparation and in trust.
+    tags: [sacred_heart, consecration, reparation, family]
+    categories: [eucharistic, mercy]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Prayer for the Seven Gifts of the Holy Spirit
+    id: prayer_seven_gifts
+    title: Prayer for the Seven Gifts of the Holy Spirit
+    description: >-
+      The prayer asking for each of the seven gifts — wisdom, understanding,
+      counsel, fortitude, knowledge, piety, fear of the Lord — naming them
+      and begging the Spirit's quickening.
+    tags: [seven_gifts, holy_spirit, pentecost, confirmation]
+    categories: [essential]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: "A Prayer in Praise of God's Greatness"
+    id: prayer_praise_gods_greatness
+    title: "A Prayer in Praise of God's Greatness"
+    description: >-
+      Praise for the immensity of God — infinite in power, wisdom, and
+      mercy — spoken in the recognition that He needs nothing and gives
+      everything.
+    tags: [praise, greatness, immensity, god]
+    categories: [essential]
+    provenance: classic-modern
+    attribution: unknown modern author (widely circulated)
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Give Me Strength, Lord
+    id: give_me_strength
+    title: "Give Me Strength, Lord"
+    description: >-
+      A prayer for strength in trial: asking grace sufficient to carry the
+      cross of the day, trusting in the God who strengthens.
+    tags: [strength, trial, cross, grace]
+    categories: [essential]
+    provenance: classic-modern
+
+  - sourceCategory: Prayers to God
+    sourceTitle: A Prayer of Surrender to the Divine Will
+    id: surrender_divine_will
+    title: Prayer of Surrender to the Divine Will
+    description: >-
+      Prayer of abandonment in the Divine Will tradition: the soul gives
+      itself over to God's mysterious will, finding liberty only within it.
+    tags: [surrender, divine_will, abandonment, fiat]
+    categories: [essential]
+    provenance: classic-modern
+    attribution: in the spirit of Luisa Piccarreta
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Prayer to God the Father
+    id: prayer_to_god_the_father
+    title: Prayer to God the Father
+    description: >-
+      Prayer addressed directly to the First Person — the Father who made
+      us and adopted us in Baptism — asking for His care, providence, and
+      the grace to call Him "Abba" in truth.
+    tags: [father, providence, adoption, abba]
+    categories: [essential]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Prayer to God the Son
+    id: prayer_to_god_the_son
+    title: Prayer to God the Son
+    description: >-
+      Prayer addressed to the Eternal Word made flesh, thanking Him for the
+      Incarnation and asking His companionship in daily life.
+    tags: [son, incarnation, jesus, companionship]
+    categories: [essential]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Prayer to God the Holy Spirit
+    id: prayer_to_god_the_holy_spirit
+    title: Prayer to God the Holy Spirit
+    description: >-
+      Prayer to the Divine Spirit, asking for His indwelling, His gifts, and
+      His constant guidance in the soul's growth in holiness.
+    tags: [holy_spirit, indwelling, guidance, gifts]
+    categories: [essential]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Prayer to the Holy Trinity
+    id: prayer_to_the_holy_trinity
+    title: Prayer to the Holy Trinity
+    description: >-
+      Prayer to the Three Divine Persons together: the Father, Son, and
+      Holy Spirit praised, thanked, and asked to dwell in the soul.
+    tags: [trinity, three_persons, praise, indwelling]
+    categories: [essential]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: O Eternal Trinity
+    id: o_eternal_trinity
+    title: O Eternal Trinity
+    description: >-
+      Catherine of Siena's prayer of wonder before the Eternal Trinity,
+      contemplating the infinite wisdom and mercy of God made flesh.
+    tags: [trinity, catherine_siena, wonder, mercy]
+    categories: [essential]
+    provenance: classic-modern
+    attribution: St. Catherine of Siena
+
+  - sourceCategory: Prayers to God
+    sourceTitle: To the Trinity Dwelling in the Soul
+    id: trinity_dwelling_in_soul
+    title: To the Trinity Dwelling in the Soul
+    description: >-
+      The Elizabethan prayer of the indwelling Three: the soul, called to be
+      God's heaven on earth, glorifies the Trinity abiding in it.
+    tags: [trinity, indwelling, elizabeth_trinity, heaven]
+    categories: [essential]
+    provenance: classic-modern
+    attribution: Blessed Elizabeth of the Trinity
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Omnipotentia Patris
+    id: omnipotentia_patris
+    title: Omnipotentia Patris
+    description: >-
+      The traditional triple invocation: the Omnipotence of the Father for
+       frailty, the Wisdom of the Son for thought and deed, the Love of the
+      Holy Spirit as the source of every action of the soul.
+    tags: [trinity, omnipotence, wisdom, love]
+    categories: [essential]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Prayer of Thanksgiving
+    id: prayer_of_thanksgiving
+    title: Prayer of Thanksgiving
+    description: >-
+      A general prayer of gratitude — for creation, redemption, daily bread,
+      and the promise of heaven — suitable at meals or day's end.
+    tags: [thanksgiving, gratitude, meals, evening]
+    categories: [essential, family]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Eucharistic Thanksgiving to the Holy Trinity
+    id: eucharistic_thanksgiving
+    title: Eucharistic Thanksgiving to the Holy Trinity
+    description: >-
+      The prayer after Holy Communion thanking the Three Persons for the
+      Presence received and asking that Communion bear fruit in the soul.
+    tags: [eucharist, thanksgiving, communion, trinity]
+    categories: [eucharistic]
+    provenance: traditional
+
+  - sourceCategory: Holy Rosary Prayers
+    sourceTitle: Fatima Prayer
+    id: fatima_prayer
+    title: Fatima Prayer (O My Jesus)
+    description: >-
+      The Fatima decade prayer, revealed to the children at Fatima and
+      prayed between decades of the Rosary: "O my Jesus, forgive us our
+      sins, save us from the fires of hell, and lead all souls to Heaven,
+      especially those most in need of Thy mercy."
+    tags: [fatima, rosary, decade, mercy]
+    categories: [marian, mercy]
+    provenance: traditional
+    attribution: Our Lady of Fatima (1917)
+
+  - sourceCategory: Holy Rosary Prayers
+    sourceTitle: Prayer after Rosary
+    id: prayer_after_rosary
+    title: Prayer After the Rosary
+    description: >-
+      The closing prayer after a full Rosary, asking Our Lady's continued
+      intercession throughout the day and for the intentions carried in it.
+    tags: [rosary, closing, marian, intercession]
+    categories: [marian]
+    provenance: traditional
+
+  - sourceCategory: Basic Prayers
+    sourceTitle: Night Prayer
+    id: night_prayer
+    title: Night Prayer
+    description: >-
+      An evening prayer before sleep, entrusting the night to God's watch
+      and asking forgiveness for the day's failings.
+    tags: [night, sleep, evening, entrust]
+    categories: [evening, family]
+    provenance: traditional
+
+  - sourceCategory: Basic Prayers
+    sourceTitle: Evening Prayer
+    id: basic_evening_prayer
+    title: Evening Prayer
+    description: >-
+      A general evening prayer reviewing the day with gratitude, asking
+      pardon for negligence, and grace for the morrow.
+    tags: [evening, review, gratitude, pardon]
+    categories: [evening]
+    provenance: traditional
+
+  - sourceCategory: Basic Prayers
+    sourceTitle: Prayer to Guardian Angel
+    id: guardian_angel_prayer_dataset
+    title: Prayer to My Guardian Angel
+    description: >-
+      The classic prayer to the Guardian Angel given at Baptism, asking the
+      heavenly protector to guard, guide, and light the soul through day
+      and night.
+    tags: [guardian_angel, protect, baptism, daily]
+    categories: [essential, family]
+    provenance: traditional
+
+  - sourceCategory: Prayers to God
+    sourceTitle: Adoration Prayer
+    id: adoration_prayer_extended
+    title: Adoration Prayer (before the Blessed Sacrament)
+    description: >-
+      An extended adoration prayer for Holy Hours: silent recognition of
+      the real Presence, praise, thanksgiving, and intercession.
+    tags: [adoration, holy_hour, silent, real_presence]
+    categories: [eucharistic]
+    provenance: traditional
+
+# ---------------------------------------------------------------------------
+# Stations of the Cross (curated rebuild, 15 numbered entries)
+# ---------------------------------------------------------------------------
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 0
+    id: stations_opening
+    title: Stations — Opening Prayer
+    stationNumber: 0
+    description: >-
+      The opening prayer before walking the Stations, spoken at the foot of
+      the cross: asking for the grace to accompany Jesus in His Passion.
+    tags: [stations, opening, cross, passion]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 1
+    id: station_1
+    title: "Station I — Jesus is Condemned to Death"
+    stationNumber: 1
+    description: >-
+      The first station: Jesus, innocent, stands before Pilate and accepts
+      the death sentence in obedience to the Father's plan of redemption.
+    tags: [stations, pilot, condemned, innocence]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 2
+    id: station_2
+    title: "Station II — Jesus Accepts His Cross"
+    stationNumber: 2
+    description: >-
+      The second station: the Savior receives the wood of the Cross and
+      makes of it the instrument of salvation.
+    tags: [stations, cross, acceptance, redemption]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 3
+    id: station_3
+    title: "Station III — Jesus Falls the First Time"
+    stationNumber: 3
+    description: >-
+      The third station: crushed under the weight of a sin-stained world,
+      Jesus falls — teaching us humility in weakness.
+    tags: [stations, fall, weight, humility]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 4
+    id: station_4
+    title: "Station IV — Jesus Meets His Mother"
+    stationNumber: 4
+    description: >-
+      The fourth station: the meeting of the Heart that loves and the Heart
+      that pierces, on the road to Calvary.
+    tags: [stations, mary, meeting, sorrow]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 5
+    id: station_5
+    title: "Station V — Simon of Cyrene Helps Jesus Carry the Cross"
+    stationNumber: 5
+    description: >-
+      The fifth station: a stranger is conscripted to help carry the Cross,
+      and becomes the icon of all who are called to share the burden of
+      Christ.
+    tags: [stations, simon, cyrene, help]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 6
+    id: station_6
+    title: "Station VI — Veronica Wipes the Face of Jesus"
+    stationNumber: 6
+    description: >-
+      The sixth station: the veil that wiped the Face of Christ and kept
+      His image — an icon of compassion that preserves what it loved.
+    tags: [stations, veronica, face, veil]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 7
+    id: station_7
+    title: "Station VII — Jesus Falls the Second Time"
+    stationNumber: 7
+    description: >-
+      The seventh station: the second fall reveals the burden of our own
+      weaknesses laid upon Him and still He rises.
+    tags: [stations, fall, second, perseverance]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 8
+    id: station_8
+    title: "Station VIII — Jesus Speaks to the Women of Jerusalem"
+    stationNumber: 8
+    description: >-
+      The eighth station: the daughters of Jerusalem weep for Him; He turns
+      and weeps for what their children will suffer.
+    tags: [stations, women, jerusalem, weep]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 9
+    id: station_9
+    title: "Station IX — Jesus Falls the Third Time"
+    stationNumber: 9
+    description: >-
+      The ninth station: beneath the full weight of the world's sin, Jesus
+      falls a third time — and teaches endurance to the end.
+    tags: [stations, fall, third, endurance]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 10
+    id: station_10
+    title: "Station X — Jesus is Stripped of His Garments"
+    stationNumber: 10
+    description: >-
+      The tenth station: Jesus is stripped and left naked for us — He who
+      was clothed in the light of glory.
+    tags: [stations, stripped, naked, poverty]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 11
+    id: station_11
+    title: "Station XI — Jesus is Nailed to the Cross"
+    stationNumber: 11
+    description: >-
+      The eleventh station: hands and feet nailed to the wood — the price
+      of every sin and the source of every grace.
+    tags: [stations, nails, cross, price]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 12
+    id: station_12
+    title: "Station XII — Jesus Dies on the Cross"
+    stationNumber: 12
+    description: >-
+      The twelfth station: the Word made flesh breathes His last and gives
+      up His spirit — the death that conquers death.
+    tags: [stations, death, dies, spirit]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 13
+    id: station_13
+    title: "Station XIII — The Body of Jesus is Taken Down from the Cross"
+    stationNumber: 13
+    description: >-
+      The thirteenth station: His lifeless body rests in His Mother's arms,
+      the Pietà's silent witness.
+    tags: [stations, pieta, taken_down, mary]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 14
+    id: station_14
+    title: "Station XIV — Jesus is Laid in the Tomb"
+    stationNumber: 14
+    description: >-
+      The fourteenth station: the stone sealed upon the tomb — and from its
+      darkness the Church awaits the light of Easter.
+    tags: [stations, tomb, sealed, await]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+  - sourceCategory: Stations of the Cross
+    sourceTitle: Prayer 15
+    id: station_15
+    title: "Station XV — The Resurrection"
+    stationNumber: 15
+    description: >-
+      The traditional optional fifteenth station: He is risen — the story
+      of the Cross ends not in the tomb but in the light of the empty tomb.
+    tags: [stations, resurrection, easter, light]
+    categories: [stations, liturgical]
+    provenance: traditional
+    allowPlaceholderTitle: true
+
+# ---------------------------------------------------------------------------
+# Category additions to existing prayers (no text changes)
+# ---------------------------------------------------------------------------
+categoryAdd:
+  - id: eternal_rest
+    addCategories: [purgatory]
+  - id: st_gertrude_holy_souls
+    addCategories: [purgatory, mercy]
+
+# ---------------------------------------------------------------------------
+# Exclusions (with reasons)
+# ---------------------------------------------------------------------------
+exclude:
+  - reason: Deliverance/prayer-war category — modern compositions of unclear authorship.
+    categories: [Deliverance and Protection Prayers]
+    count: 20
+  - reason: Novenas belong to the novena companion app, not this catalog.
+    categories: [Novenas]
+    count: 15
+  - reason: Already present in the app (33 title/text matches incl. Mass
+      responses, Rosary core, Memorare, Angelus, Anima Christi, litanies of
+      Loreto/Sacred Heart, creeds, Veni Creator/Veni Sancte, St. Joseph's
+      prayer, morning offerings, Grace at meals).
+    categories: [matched]
+    count: 39
+  - reason: Duplicate variants (title-suffix "2" entries already merged by
+      dedupe; "Hail Holy Queen" and "Apostles Creed" variants; redundant
+      Trinity-group entries "Petition to", "In Praise of", "Consecration to
+      the Three Persons", "The Divine Praises" kept for its uniqueness —
+      see review doc).
+    categories: [variants]
+    count: 26
+  - reason: Trivial Mass dialog fragments too short to ship alone (Greeting,
+      Sign of Peace).
+    categories: [mass_fragments]
+    count: 2
