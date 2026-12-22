@@ -385,6 +385,41 @@ Navigator.of(context).push(MaterialPageRoute(
 
 ## 5. Widget Patterns
 
+### Screen Shell
+
+Every screen uses `SafeAreaScaffold` from `sancta_via_shared_ui` instead of
+`Scaffold`. It applies the safe-area inset to `body` for you, so do not wrap
+`body` in a `SafeArea` yourself.
+
+```dart
+// ✅ The inset is handled for you
+SafeAreaScaffold(
+  appBar: AppBar(title: const Text('Prayer Categories')),
+  body: ListView.builder(padding: const EdgeInsets.all(16), ...),
+)
+
+// ❌ A bare Scaffold puts content under the status bar or home indicator,
+//    and a scrollable's explicit `padding:` discards the view inset.
+Scaffold(
+  appBar: AppBar(title: const Text('Prayer Categories')),
+  body: SafeArea(top: false, child: ListView.builder(...)),
+)
+```
+
+The shell needs no `top:`/`bottom:` flags: `Scaffold` already strips from the
+body's `MediaQuery` whatever an `AppBar` or `bottomNavigationBar` consumes, so
+the inset covers exactly the edges nothing else does.
+
+Two rules follow from it:
+
+- **`safeArea: false`** is the only opt-out, and only for a screen whose
+  background must paint under the status bar (the two novena PIN screens, whose
+  body is a full-screen gradient).
+- **Modal bottom sheets still need their own `SafeArea`.** A sheet is not a
+  scaffold, and `showModalBottomSheet(useSafeArea: true)` covers only the top
+  and side edges. If the sheet paints its own surface over a transparent route,
+  put the `SafeArea` *inside* that surface so it still reaches the bottom edge.
+
 ### ConsumerWidget for Riverpod
 
 ```dart
