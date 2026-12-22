@@ -52,6 +52,7 @@ import 'package:sancta_via_devotional_engine_riverpod/sancta_via_devotional_engi
         enrolledProgramsProvider,
         programDetailProvider,
         todayProgramsProvider;
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart' hide AppLogger;
 
 import '../../providers/content_providers.dart';
 import '../../providers/progress_providers.dart' show progressAssemblyProvider;
@@ -149,7 +150,7 @@ class ProgramDetailScreen extends ConsumerWidget {
     final AsyncValue<bool> enrolled = ref.watch(
       programEnrolledProvider(packId),
     );
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: Text(detail.valueOrNull?.pack.title ?? 'Program')),
       body: detail.when(
         loading: () => const Center(child: CircularProgressIndicator()),

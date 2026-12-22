@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 
 import '../screens/home/today_screen.dart';
 import '../screens/onboarding/onboarding_screen.dart';
@@ -210,10 +211,11 @@ GoRouter buildAppRouter({String initialLocation = '/'}) {
             EnrollScreen(packId: state.pathParameters['packId']!),
       ),
     ],
-    errorBuilder: (BuildContext context, GoRouterState state) => Scaffold(
-      appBar: AppBar(title: const Text('Page not found')),
-      body: Center(child: Text('Route not found: ${state.uri}')),
-    ),
+    errorBuilder: (BuildContext context, GoRouterState state) =>
+        SafeAreaScaffold(
+          appBar: AppBar(title: const Text('Page not found')),
+          body: Center(child: Text('Route not found: ${state.uri}')),
+        ),
   );
 }
 
@@ -228,7 +230,7 @@ class _AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return SafeAreaScaffold(
       body: navigationShell,
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,

@@ -40,6 +40,7 @@ import 'package:sancta_via_devotional_engine/sancta_via_devotional_engine.dart'
         SessionSeriesSpec;
 import 'package:sancta_via_devotional_engine_riverpod/sancta_via_devotional_engine_riverpod.dart'
     show enrolledProgramsProvider, programDetailProvider, todayProgramsProvider;
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart' hide AppLogger;
 import 'package:sancta_via_liturgical_calendar_riverpod/sancta_via_liturgical_calendar_riverpod.dart'
     show currentDateProvider;
 
@@ -155,7 +156,7 @@ class _EnrollScreenState extends ConsumerState<EnrollScreen> {
 
     final ContentPack? pack = _pack;
     final DateTime? today = _today;
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: Text(pack?.title ?? 'Enroll')),
       body: missing
           ? const Center(

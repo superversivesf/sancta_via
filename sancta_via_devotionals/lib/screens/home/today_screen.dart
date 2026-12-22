@@ -77,7 +77,7 @@ class TodayScreen extends ConsumerWidget {
     );
     final ColorIntensity intensity = ref.watch(colorIntensityProvider);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: const Text('Today')),
       body: assembly.when(
         loading: () => const Center(child: CircularProgressIndicator()),

@@ -16,6 +16,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sancta_via_devotional_engine/sancta_via_devotional_engine.dart'
     show BadgeRecord, MissedDayVerdict, PackFamily;
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart' hide AppLogger;
 import 'package:sancta_via_devotional_engine_riverpod/sancta_via_devotional_engine_riverpod.dart'
     show enrolledProgramsProvider, programDetailProvider;
 
@@ -77,7 +78,7 @@ class ProgressScreen extends ConsumerWidget {
     final AsyncValue<ProgressAssembly> assembly = ref.watch(
       progressAssemblyProvider,
     );
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: const Text('Progress')),
       body: assembly.when(
         loading: () => const Center(child: CircularProgressIndicator()),

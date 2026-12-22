@@ -575,7 +575,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       };
     }
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: const Text('Getting started'),

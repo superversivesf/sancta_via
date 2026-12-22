@@ -26,6 +26,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sancta_via_devotional_engine/sancta_via_devotional_engine.dart';
 import 'package:sancta_via_devotional_engine_riverpod/sancta_via_devotional_engine_riverpod.dart'
     show ProgramRepository;
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart' hide AppLogger;
 
 import '../../providers/session_player_provider.dart';
 import '../../utils/logger.dart';
@@ -223,7 +224,7 @@ class _SessionPlayerScreenState extends ConsumerState<SessionPlayerScreen> {
     final SessionPlayerState state = ref.watch(
       sessionPlayerControllerProvider(widget.packId),
     );
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: _buildAppBar(state),
       body: switch (state.status) {
         SessionPlayerStatus.idle || SessionPlayerStatus.loading => const Center(

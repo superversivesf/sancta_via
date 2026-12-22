@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sancta_via_devotional_engine/sancta_via_devotional_engine.dart'
     show ContentPack, PackFamily;
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart' hide AppLogger;
 
 import '../../providers/content_providers.dart';
 import '../../utils/logger.dart';
@@ -54,7 +55,7 @@ class PracticeScreen extends ConsumerWidget {
     final AsyncValue<List<ContentPack>> catalog = ref.watch(
       contentLoadedProvider,
     );
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: const Text('Practice')),
       body: catalog.when(
         loading: () => const Center(child: CircularProgressIndicator()),
