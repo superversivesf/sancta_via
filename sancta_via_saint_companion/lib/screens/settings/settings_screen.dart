@@ -40,7 +40,7 @@ class SettingsScreen extends ConsumerWidget {
           onSupport: () => _showSupportDialog(context),
         );
 
-        return Scaffold(
+        return SafeAreaScaffold(
           appBar: AppBar(title: const Text('Settings')),
           body: ListView(
             children: [

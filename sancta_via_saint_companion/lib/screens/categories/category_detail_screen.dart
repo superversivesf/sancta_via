@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:saint_data/saint_data.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 
 import '../../providers/saint_providers.dart';
 import '../../widgets/load_error_card.dart';
@@ -27,7 +28,7 @@ class CategoryDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final SaintCategory? category = SaintCategory.tryParse(categoryId);
     if (category == null) {
-      return Scaffold(
+      return SafeAreaScaffold(
         appBar: AppBar(title: const Text('Category Not Found')),
         body: Center(
           child: Column(
@@ -57,28 +58,25 @@ class CategoryDetailScreen extends ConsumerWidget {
     final AsyncValue<Map<String, int>> needsAsync = ref.watch(
       needsForCategoryProvider(category),
     );
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: Text(category.label)),
-      body: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              _CategorySection(
-                key: const Key('category_saints_section'),
-                title: 'Saints',
-                child: _buildSaints(context, ref, saintsAsync, category),
-              ),
-              const SizedBox(height: 24),
-              _CategorySection(
-                key: const Key('category_needs_section'),
-                title: 'Common Needs',
-                child: _buildNeeds(context, ref, needsAsync, category),
-              ),
-            ],
-          ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            _CategorySection(
+              key: const Key('category_saints_section'),
+              title: 'Saints',
+              child: _buildSaints(context, ref, saintsAsync, category),
+            ),
+            const SizedBox(height: 24),
+            _CategorySection(
+              key: const Key('category_needs_section'),
+              title: 'Common Needs',
+              child: _buildNeeds(context, ref, needsAsync, category),
+            ),
+          ],
         ),
       ),
     );

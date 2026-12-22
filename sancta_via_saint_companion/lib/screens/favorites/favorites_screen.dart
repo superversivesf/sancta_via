@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:saint_data/saint_data.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 
 import '../../models/saint_app_settings.dart';
 import '../../providers/saint_app_settings_provider.dart';
@@ -47,38 +48,35 @@ class FavoritesScreen extends ConsumerWidget {
     // to read; the per-slug saint lookups watch below stay reactive to both
     // the lists and the database-backed providers.
     final SaintAppSettings settings = ref.watch(saintAppSettingsProvider);
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: const Text('Favorites')),
-      body: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              const _SectionHeader('Favorites'),
-              _SlugSection(
-                slugs: settings.favoriteSlugs,
-                sectionKey: const Key('favorites_section'),
-                emptyStateKey: const Key('favorites_empty_state'),
-                loadingStateKey: const Key('favorites_loading_state'),
-                errorStateKey: const Key('favorites_error_state'),
-                emptyText: 'No favorites yet.',
-                rowKeyPrefix: 'favorite_row_',
-                removable: true,
-              ),
-              const _SectionHeader('Recently Viewed'),
-              _SlugSection(
-                slugs: settings.recentSlugs,
-                sectionKey: const Key('recents_section'),
-                emptyStateKey: const Key('recents_empty_state'),
-                loadingStateKey: const Key('recents_loading_state'),
-                errorStateKey: const Key('recents_error_state'),
-                emptyText: 'No recently viewed saints.',
-                rowKeyPrefix: 'recent_row_',
-              ),
-            ],
-          ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            const _SectionHeader('Favorites'),
+            _SlugSection(
+              slugs: settings.favoriteSlugs,
+              sectionKey: const Key('favorites_section'),
+              emptyStateKey: const Key('favorites_empty_state'),
+              loadingStateKey: const Key('favorites_loading_state'),
+              errorStateKey: const Key('favorites_error_state'),
+              emptyText: 'No favorites yet.',
+              rowKeyPrefix: 'favorite_row_',
+              removable: true,
+            ),
+            const _SectionHeader('Recently Viewed'),
+            _SlugSection(
+              slugs: settings.recentSlugs,
+              sectionKey: const Key('recents_section'),
+              emptyStateKey: const Key('recents_empty_state'),
+              loadingStateKey: const Key('recents_loading_state'),
+              errorStateKey: const Key('recents_error_state'),
+              emptyText: 'No recently viewed saints.',
+              rowKeyPrefix: 'recent_row_',
+            ),
+          ],
         ),
       ),
     );

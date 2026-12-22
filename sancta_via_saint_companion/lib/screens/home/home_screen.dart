@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:saint_data/saint_data.dart';
 import 'package:sancta_via_liturgical_calendar_riverpod/sancta_via_liturgical_calendar_riverpod.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 
 import '../../providers/saint_providers.dart';
 import '../../widgets/category_card.dart';
@@ -25,7 +26,7 @@ class HomeScreen extends ConsumerWidget {
     final LiturgicalDayData? liturgicalDay = ref.watch(
       currentLiturgicalDayProvider,
     );
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: const Text('Saints'),
         actions: <Widget>[
@@ -62,34 +63,31 @@ class HomeScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              // Spec §8 order: the liturgical celebration card leads.
-              LiturgicalDayCard(day: liturgicalDay),
-              const SizedBox(height: 24),
-              _HomeSection(
-                key: const Key('today_saints_section'),
-                title: "Today's Saints",
-                child: _buildTodaySection(context, ref),
-              ),
-              const SizedBox(height: 24),
-              _HomeSection(
-                key: const Key('featured_section'),
-                title: 'Featured Saints',
-                child: _buildFeaturedSection(context, ref),
-              ),
-              const SizedBox(height: 24),
-              _HomeSection(
-                title: 'Browse by Need',
-                child: _buildCategorySection(context, ref),
-              ),
-            ],
-          ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            // Spec §8 order: the liturgical celebration card leads.
+            LiturgicalDayCard(day: liturgicalDay),
+            const SizedBox(height: 24),
+            _HomeSection(
+              key: const Key('today_saints_section'),
+              title: "Today's Saints",
+              child: _buildTodaySection(context, ref),
+            ),
+            const SizedBox(height: 24),
+            _HomeSection(
+              key: const Key('featured_section'),
+              title: 'Featured Saints',
+              child: _buildFeaturedSection(context, ref),
+            ),
+            const SizedBox(height: 24),
+            _HomeSection(
+              title: 'Browse by Need',
+              child: _buildCategorySection(context, ref),
+            ),
+          ],
         ),
       ),
     );

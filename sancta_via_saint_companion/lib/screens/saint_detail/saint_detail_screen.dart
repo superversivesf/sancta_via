@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:saint_data/saint_data.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart' hide AppLogger;
 
 import '../../models/saint_app_settings.dart';
 import '../../providers/saint_app_settings_provider.dart';
@@ -105,7 +106,7 @@ class _SaintDetailScreenState extends ConsumerState<SaintDetailScreen> {
       saintBySlugProvider(widget.slug),
     );
     final Saint? saint = saintAsync.asData?.value;
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: Text(saint?.name ?? 'Saint Detail'),
         // Deep links and the evidence drive can land here with an EMPTY
@@ -122,18 +123,15 @@ class _SaintDetailScreenState extends ConsumerState<SaintDetailScreen> {
               ),
         actions: saint == null ? null : <Widget>[_FavoriteToggle(saint: saint)],
       ),
-      body: SafeArea(
-        top: false,
-        child: saintAsync.when(
-          loading: () => const SectionSpinner(),
-          error: (Object error, StackTrace stackTrace) => LoadErrorCard(
-            stateKey: const Key('detail_error_state'),
-            onRetry: () => ref.invalidate(saintBySlugProvider(widget.slug)),
-          ),
-          data: (Saint? saint) => saint == null
-              ? _buildNotFound(context)
-              : _buildDetail(context, saint),
+      body: saintAsync.when(
+        loading: () => const SectionSpinner(),
+        error: (Object error, StackTrace stackTrace) => LoadErrorCard(
+          stateKey: const Key('detail_error_state'),
+          onRetry: () => ref.invalidate(saintBySlugProvider(widget.slug)),
         ),
+        data: (Saint? saint) => saint == null
+            ? _buildNotFound(context)
+            : _buildDetail(context, saint),
       ),
     );
   }

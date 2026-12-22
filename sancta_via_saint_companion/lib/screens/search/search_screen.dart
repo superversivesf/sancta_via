@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:saint_data/saint_data.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 
 import '../../providers/saint_providers.dart';
 import '../../widgets/load_error_card.dart';
@@ -59,40 +60,37 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final String query = _controller.text.trim();
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: const Text('Search')),
-      body: SafeArea(
-        top: false,
-        child: Column(
-          children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: TextField(
-                key: const Key('search_field'),
-                controller: _controller,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.search),
-                  hintText: 'What do you need?',
-                ),
-                // Live search: every change and every submit re-runs the
-                // provider watch below (no debounce — brief pin). The
-                // rebuild re-watches with the new `(query, category)` key.
-                onChanged: (String _) => setState(() {}),
-                onSubmitted: (String _) => setState(() {}),
+      body: Column(
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+            child: TextField(
+              key: const Key('search_field'),
+              controller: _controller,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.search),
+                hintText: 'What do you need?',
               ),
+              // Live search: every change and every submit re-runs the
+              // provider watch below (no debounce — brief pin). The
+              // rebuild re-watches with the new `(query, category)` key.
+              onChanged: (String _) => setState(() {}),
+              onSubmitted: (String _) => setState(() {}),
             ),
-            _buildCategoryChips(),
-            if (query.isNotEmpty) _buildSuggestions(query),
-            Expanded(
-              child: query.isEmpty && _selectedCategory == null
-                  ? const _SearchPrompt()
-                  : query.isEmpty
-                  ? _buildCategoryResults(context)
-                  : _buildResults(context, query),
-            ),
-          ],
-        ),
+          ),
+          _buildCategoryChips(),
+          if (query.isNotEmpty) _buildSuggestions(query),
+          Expanded(
+            child: query.isEmpty && _selectedCategory == null
+                ? const _SearchPrompt()
+                : query.isEmpty
+                ? _buildCategoryResults(context)
+                : _buildResults(context, query),
+          ),
+        ],
       ),
     );
   }
