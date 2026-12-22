@@ -215,10 +215,10 @@ class CatalogEmitter {
     }
 
     // --- category/group model ---------------------------------------------
-    final Map<String, String> newGroups = <String, String>{
-      'stations': 'The Way of the Cross',
-      'family': 'Family & Home',
-      'mercy': 'Divine Mercy',
+    final Map<String, List<String>> newGroups = <String, List<String>>{
+      'stations': <String>['The Way of the Cross', 'church'],
+      'family': <String>['Family & Home', 'home'],
+      'mercy': <String>['Divine Mercy', 'favorite_border'],
     };
     final Map<String, String> categoryToGroup = <String, String>{
       'stations': 'stations',
@@ -232,13 +232,24 @@ class CatalogEmitter {
         g['id'] as String,
     };
     int nextOrder = groups.length + 1;
-    for (final MapEntry<String, String> g in newGroups.entries) {
-      if (groupIds.contains(g.key)) continue;
+    for (final MapEntry<String, List<String>> g in newGroups.entries) {
+      if (groupIds.contains(g.key)) {
+        // refresh title/description/icon on re-emit (icons drift like entries)
+        for (final Map<String, dynamic> g2
+            in groups.cast<Map<String, dynamic>>()) {
+          if (g2['id'] == g.key) {
+            g2['title'] = newGroups[g.key]![0];
+            g2['description'] = newGroups[g.key]![0];
+            g2['icon'] = newGroups[g.key]![1];
+          }
+        }
+        continue;
+      }
       groups.add(<String, dynamic>{
         'id': g.key,
-        'title': g.value,
-        'description': g.value,
-        'icon': 'favorite',
+        'title': newGroups[g.key]![0],
+        'description': newGroups[g.key]![0],
+        'icon': newGroups[g.key]![1],
         'order': nextOrder++,
       });
       groupIds.add(g.key);

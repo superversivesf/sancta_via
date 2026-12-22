@@ -320,6 +320,12 @@ class CategoriesScreen extends ConsumerWidget {
       case 'liturgical':
       case 'church':
         return Icons.home;
+      case 'family':
+        return Icons.home_rounded;
+      case 'favorite_border':
+        return Icons.favorite_border;
+      case 'cross':
+        return Icons.church;
       default:
         return Icons.category;
     }
