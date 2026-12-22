@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 import '../models/examination_model.dart';
 import '../models/examination_response_status.dart';
 import '../models/examination_session_model.dart';
@@ -121,7 +122,7 @@ class _ExaminationQuestionsScreenState
 
     // Guard: session is nullable until SecureStorage restores it.
     if (sessionState == null) {
-      return const Scaffold(
+      return const SafeAreaScaffold(
         body: Center(
           child: CircularProgressIndicator(
             semanticsLabel: 'Loading examination',
@@ -141,7 +142,7 @@ class _ExaminationQuestionsScreenState
       _scheduleInit(sessionState);
     }
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: const Text('Examination'),
         actions: [

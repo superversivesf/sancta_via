@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 import '../models/examination_model.dart';
 import '../providers/examination_provider.dart';
 import '../../../providers/confession_app_settings_provider.dart' as confession;
@@ -24,7 +25,7 @@ class _ExaminationListScreenState extends ConsumerState<ExaminationListScreen> {
     final settings = ref.watch(confession.confessionAppSettingsProvider);
     final preferences = settings.examinationPreferences;
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: const Text('Examination of Conscience'),
         actions: [

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 import '../models/examination_session_model.dart';
 import '../providers/examination_provider.dart';
 import '../../../providers/text_scaling_provider.dart';
@@ -14,7 +15,7 @@ class CompletedExaminationsScreen extends ConsumerWidget {
     final completedExaminationsAsync = ref.watch(completedExaminationsProvider);
     final textScaling = ref.watch(textScaleProvider);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: const Text('Completed Examinations'),
         actions: [

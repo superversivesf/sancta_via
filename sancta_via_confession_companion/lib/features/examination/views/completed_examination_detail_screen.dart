@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart';
 import '../models/confession_item_model.dart';
 import '../providers/examination_provider.dart';
 import '../../../providers/text_scaling_provider.dart';
@@ -23,7 +24,7 @@ class CompletedExaminationDetailScreen extends ConsumerWidget {
     );
     final textScaling = ref.watch(textScaleProvider);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: const Text('Confession Summary')),
       body: sessionAsync.when(
         data: (session) {

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart' hide AppLogger;
 import '../../../utils/logger.dart';
 import '../models/confession_item_model.dart';
 import '../providers/examination_provider.dart';
@@ -39,7 +40,7 @@ class ExaminationSummaryScreen extends ConsumerWidget {
 
     AppLogger.examination('Confession items count: ${confessionItems.length}');
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: const Text('Summary for Confession')),
       body: examinationAsync.when(
         data: (examination) {
@@ -209,7 +210,7 @@ class ExaminationSummaryScreen extends ConsumerWidget {
   }
 
   Widget _buildNoSession(BuildContext context, String examinationId) {
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: const Text('Summary for Confession')),
       body: Center(
         child: Padding(

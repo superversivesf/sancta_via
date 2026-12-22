@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart' hide AppLogger;
 import '../providers/examination_provider.dart';
 import '../providers/examination_session_provider.dart';
 import '../../../providers/text_scaling_provider.dart';
@@ -16,7 +17,7 @@ class ExaminationIntroScreen extends ConsumerWidget {
     final examinationAsync = ref.watch(examinationByIdProvider(examinationId));
     final textScaling = ref.watch(textScaleProvider);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(title: const Text('Prepare for Examination')),
       body: examinationAsync.when(
         data: (examination) {
