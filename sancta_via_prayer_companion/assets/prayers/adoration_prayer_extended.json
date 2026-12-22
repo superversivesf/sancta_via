@@ -1,0 +1,20 @@
+{
+  "id": "adoration_prayer_extended",
+  "title": "Adoration Prayer (before the Blessed Sacrament)",
+  "text": "My Lord Jesus Christ,\nI believe that You are really here in this Sacrament.\nNight and day You remain here compassionate and loving.\nYou call, You wait for,\nYou welcome everyone who comes to visit You.\nI thank You, Jesus my Divine Redeemer\nfor coming upon the earth for our sake\nand for instituting the Adorable Sacrament of the Holy  Eucharist\nin order to remain with us until the end of the world.\nI thank You for hiding beneath the Eucharistic species\nYour infinite majesty and beauty,\nwhich Your Angels delight to behold,\nso that I might have courage to approach the throne of  Your mercy.\nI thank You dear Jesus,\nfor having become the priceless Victim,\nto merit for me the fullness of heavenly favors.\nAwaken in me such confidence in You\nthat their fullness may descend ever more fruitfully upon  my soul.\nI thank You for offering Yourself\nin thanksgiving to God for all His benefits,\nspiritual and temporal\nwhich He has bestowed on me.\nGrant me grace and perseverance in your faithful service.\nAmen.",
+  "categories": [
+    "eucharistic"
+  ],
+  "description": "An extended adoration prayer for Holy Hours: silent recognition of the real Presence, praise, thanksgiving, and intercession.",
+  "tags": [
+    "adoration",
+    "holy_hour",
+    "silent",
+    "real_presence"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

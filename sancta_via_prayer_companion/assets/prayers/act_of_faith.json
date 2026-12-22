@@ -1,0 +1,20 @@
+{
+  "id": "act_of_faith",
+  "title": "Act of Faith",
+  "text": "O my God, I firmly believe that You are one God in three divine persons, Father, Son and Holy Spirit.\nI believe that Your divine Son became man and died for our sins, and that he will come to judge the living and the dead.\nI believe these and all the truths which the holy Catholic Church teaches because You have revealed them, who can\nneither deceive nor be deceived.\nAmen.",
+  "categories": [
+    "essential"
+  ],
+  "description": "The morning Act of Faith: an act of religion in which the soul asserts belief in the Triune God and entrusts itself to His truth, made before work, prayer, and suffering each day.",
+  "tags": [
+    "act",
+    "faith",
+    "morning",
+    "trinity"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

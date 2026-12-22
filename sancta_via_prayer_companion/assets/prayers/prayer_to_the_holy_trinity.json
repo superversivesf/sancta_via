@@ -1,0 +1,20 @@
+{
+  "id": "prayer_to_the_holy_trinity",
+  "title": "Prayer to the Holy Trinity",
+  "text": "I Adore Thee, O my God, one God in three Persons; I annihilate myself before Thy Majesty. Thou alone art being, life,\ntruth, beauty, and goodness.\nI glorify Thee, I praise Thee, I thank Thee, and I love Thee,\nall incapable and unworthy as I am,\nin union with thy dear Son Jesus Christ,\nour Saviour and our Father,\nin the mercifulness of His Heart and through His infinite merits.\nI wish to serve Thee, to please Thee, to obey Thee, and to love Thee always,\nin union with Mary Immaculate, Mother of God and our Mother,\nloving also and serving my neighbour for Thy sake.\nTherefore, give me Thy Holy Spirit to enlighten, correct,\nand guide me in the way of Thy commandments,\nand in all perfection, until we come to the happiness of heaven,\nwhere we shall glorify Thee forever.\nAmen.",
+  "categories": [
+    "essential"
+  ],
+  "description": "Prayer to the Three Divine Persons together: the Father, Son, and Holy Spirit praised, thanked, and asked to dwell in the soul.",
+  "tags": [
+    "trinity",
+    "three_persons",
+    "praise",
+    "indwelling"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

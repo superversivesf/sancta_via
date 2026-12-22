@@ -1,0 +1,20 @@
+{
+  "id": "miraculous_medal_prayer",
+  "title": "Miraculous Medal Prayer",
+  "text": "O Virgin Mother of God, Mary Immaculate,\nWe dedicate and consecrate ourselves to you under the title of Our Lady of the Miraculous Medal.\nMay this Medal be for each one of us a sure sign of your affection for us and a constant reminder of our duties toward\nyou.\nEver while wearing it, may we be blessed by your loving protection and preserved in the grace of your Son.\nO Most Powerful Virgin, Mother of Our Savior, keep us close to you every moment of our lives.\nObtain for us, your children, the grace of a happy death;\nso that in union with you, we may enjoy the bliss of Heaven forever.\nAmen.",
+  "categories": [
+    "marian"
+  ],
+  "description": "The prayer of the Miraculous Medal revealed to St. Catherine Labouré: \"O Mary, conceived without sin, pray for us who have recourse to Thee\" — with the medal's imagery of graces flowing from Our Lady's hands.",
+  "tags": [
+    "medal",
+    "miraculous_medal",
+    "catherine_laboure"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional",
+  "attribution": "Our Lady to St. Catherine Labouré (1830)"
+}

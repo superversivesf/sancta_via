@@ -1,0 +1,20 @@
+{
+  "id": "beneath_thy_protection",
+  "title": "Sub Tuum Praesidium (Beneath Thy Protection)",
+  "text": "Beneath your compassion,\nWe take refuge, O Mother of God:\ndo not despise our petitions in time of trouble:\nbut rescue us from dangers,\nonly pure, only blessed one.\nAmen.",
+  "categories": [
+    "marian"
+  ],
+  "description": "One of the oldest known prayers to the Mother of God — attested in Christian Egypt by the third century — fleeing to her mercy and protection in every peril.",
+  "tags": [
+    "ancient",
+    "protection",
+    "marian",
+    "sub_tuum"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

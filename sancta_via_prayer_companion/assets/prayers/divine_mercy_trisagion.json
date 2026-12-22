@@ -1,0 +1,20 @@
+{
+  "id": "divine_mercy_trisagion",
+  "title": "Trisagion",
+  "text": "Holy God,\nHoly Mighty One,\nHoly Immortal One,\nhave mercy on us and on the whole world.",
+  "categories": [
+    "mercy"
+  ],
+  "description": "The Trisagion — \"Holy God, Holy Mighty One, Holy Immortal One\" — the ancient thrice-holy hymn, also prayed within the Divine Mercy chaplet.",
+  "tags": [
+    "trisagion",
+    "holy",
+    "divine_mercy",
+    "ancient"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

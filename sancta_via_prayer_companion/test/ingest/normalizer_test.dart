@@ -81,4 +81,24 @@ void main() {
     );
     expect(n.language, 'en');
   });
+
+  test('reflows lines longer than 120 chars at word boundaries', () {
+    const String longLine =
+        'Lord Jesus Christ, Son of the living God, have mercy on me, a '
+        'sinner, and grant that my prayer may rise unto Thee as incense '
+        'before Thy throne this very night and always. Amen.';
+    expect(longLine.length, greaterThan(120));
+    final n = Normalizer.normalize(raw('rw', 'Reflow Test', longLine));
+    for (final String line in n.cleanText.split('\n')) {
+      expect(
+        line.length,
+        lessThanOrEqualTo(120),
+        reason: 'line still too long: $line',
+      );
+    }
+    // no words broken: every original word survives
+    for (final String w in longLine.split(' ')) {
+      expect(n.cleanText, contains(w.trim()));
+    }
+  });
 }

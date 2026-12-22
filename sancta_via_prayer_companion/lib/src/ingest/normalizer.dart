@@ -54,6 +54,7 @@ class Normalizer {
         .replaceAll('&gt;', '>');
     t = t.replaceAllMapped(_blankRuns, (_) => '\n\n');
     t = t.replaceAllMapped(_trailingSpaces, (_) => '');
+    t = _reflow(t);
     t = t.trim();
 
     return NormalizedPrayer(
@@ -65,6 +66,40 @@ class Normalizer {
       cleanText: t,
       language: _tagLanguage(prayer.title, t),
     );
+  }
+
+  /// Soft-wraps prose lines longer than 120 characters at word boundaries.
+  static String _reflow(String text, {int maxLineLength = 120}) {
+    final List<String> outLines = <String>[];
+    for (final String line in text.split('\n')) {
+      if (line.length <= maxLineLength) {
+        outLines.add(line);
+        continue;
+      }
+      final List<String> inWords = line.split(' ');
+      final StringBuffer current = StringBuffer();
+      for (final String word in inWords) {
+        if (current.isEmpty) {
+          current.write(word);
+        } else if (current.length + 1 + word.length <= maxLineLength) {
+          current
+            ..write(' ')
+            ..write(word);
+        } else {
+          outLines.add(current.toString());
+          current
+            ..clear()
+            ..write(word);
+        }
+        // overlong single words longer than the cap stay alone on the line
+        if (word.length > maxLineLength) {
+          outLines.add(current.toString());
+          current.clear();
+        }
+      }
+      if (current.isNotEmpty) outLines.add(current.toString());
+    }
+    return outLines.join('\n');
   }
 
   static String _tagLanguage(String title, String text) {

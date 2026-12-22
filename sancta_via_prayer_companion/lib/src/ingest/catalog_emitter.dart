@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:yaml/yaml.dart';
 
 import 'dataset_extractor.dart';
-import 'normalizer.dart';
+import 'deduper.dart';
 import 'orphan_adoption.dart';
 import 'quality_gate.dart';
 
@@ -26,6 +26,7 @@ class CatalogEmitter {
     'saints',
     'confession',
     'litany',
+    'liturgical',
     'stations',
     'purgatory',
     'family',
@@ -71,7 +72,7 @@ class CatalogEmitter {
       for (final RawPrayer p in await DatasetExtractor.extract(
         datasetResolved.path,
       )) {
-        byTitle.putIfAbsent(p.title, () => <RawPrayer>[]).add(p);
+        byTitle.putIfAbsent(dedupTitle(p.title), () => <RawPrayer>[]).add(p);
       }
     }
 
@@ -97,6 +98,7 @@ class CatalogEmitter {
         'isLiturgical': (asset['isLiturgical'] as bool?) ?? false,
         'liturgicalPriority': (asset['liturgicalPriority'] as int?) ?? 7,
         'liturgicalSeason': asset['liturgicalSeason'],
+        'provenance': 'traditional', // adopted orphans are the curated canon
       });
     }
 
@@ -104,19 +106,42 @@ class CatalogEmitter {
     final YamlList inclusions = doc['include'] as YamlList? ?? YamlList();
     for (final YamlMap inc in inclusions) {
       final String id = inc['id'] as String;
-      final bool alreadyIndexed = prayers.cast<Map<String, dynamic>>().any(
-        (Map<String, dynamic> p) => p['fileName'] == '$id.json',
-      );
-      if (alreadyIndexed) continue; // idempotent: already emitted in this wave
+      final Map<String, dynamic> already = prayers
+          .cast<Map<String, dynamic>>()
+          .firstWhere(
+            (Map<String, dynamic> p) => p['fileName'] == '$id.json',
+            orElse: () => <String, dynamic>{},
+          );
+      if (already.isNotEmpty) {
+        // Already emitted in a previous run: refresh the editorial fields
+        // (manifest corrections propagate) without duplicating the entry.
+        already['title'] = inc['title'] as String;
+        already['description'] = inc['description'] as String;
+        already['tags'] = _toStringList(inc['tags']);
+        already['categories'] = _toStringList(inc['categories']);
+        continue;
+      }
       final String sourceCategory = inc['sourceCategory'] as String;
       final String sourceTitle = inc['sourceTitle'] as String;
-      final List<RawPrayer>? matches = byTitle[sourceTitle]
+      final String sourceKey = dedupTitle(sourceTitle);
+      List<RawPrayer>? matches = byTitle[sourceKey]
           ?.where((RawPrayer p) => p.sourceCategory == sourceCategory)
           .toList();
       if (matches == null || matches.isEmpty) {
+        // Category in the manifest is editorial bookkeeping; fall back to
+        // any dataset entry with the same dedupTitle (longest text first).
+        matches = byTitle[sourceKey]?.toList();
+      }
+      if (matches != null && matches.length > 1) {
+        matches.sort(
+          (RawPrayer a, RawPrayer b) => b.text.length.compareTo(a.text.length),
+        );
+      }
+      if (matches == null || matches.isEmpty) {
         throw StateError(
           'Manifest references missing source prayer: "$sourceTitle" '
-          '($sourceCategory)',
+          '($sourceCategory). datasetDir=${datasetResolved.path}, '
+          'byTitle entries=${byTitle.length}',
         );
       }
       final RawPrayer source = matches.first;
@@ -143,6 +168,7 @@ class CatalogEmitter {
         'liturgicalSeason': null,
         'timeOfDay': 'anytime',
       };
+      asset['provenance'] = inc['provenance'].toString();
       if (inc['attribution'] != null) {
         asset['attribution'] = inc['attribution'].toString();
       }
@@ -171,6 +197,7 @@ class CatalogEmitter {
         'isLiturgical': false,
         'liturgicalPriority': (inc['liturgicalPriority'] as int?) ?? 7,
         'liturgicalSeason': null,
+        'provenance': inc['provenance'].toString(),
       });
     }
 

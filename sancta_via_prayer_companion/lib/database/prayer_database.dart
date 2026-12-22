@@ -18,7 +18,7 @@ class _PrayerRelations {
 /// SQLite database helper for the prayer companion app
 class PrayerDatabase {
   static const String _databaseName = 'prayers.db';
-  static const int _databaseVersion = 2; // Bumped for time_of_day field
+  static const int _databaseVersion = 3; // v3: wave-1 prayer library expansion
 
   // Singleton pattern
   static PrayerDatabase? _instance;
@@ -608,7 +608,7 @@ class PrayerDatabase {
 
   /// Expected number of prayers in the bundled catalog (derived from
   /// prayers_metadata.json). Used to reject partial migrations.
-  static const int expectedCatalogSize = 84;
+  static const int expectedCatalogSize = 175;
 
   /// Check if database has been populated
   Future<bool> isDatabasePopulated() async {

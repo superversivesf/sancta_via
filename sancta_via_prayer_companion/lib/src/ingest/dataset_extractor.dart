@@ -29,11 +29,14 @@ class DatasetExtractor {
           if (prayer is! Map<String, dynamic>) continue;
           final String text = (prayer['text'] as String?) ?? '';
           if (text.trim().isEmpty) continue;
+          final String cleanTitle =
+              (((prayer['title'] ?? prayer['name']) as String?) ?? '')
+                  .replaceAll('\u00A0', ' ');
           out.add(
             RawPrayer(
               id: (prayer['id'] as String?) ?? '',
-              title: ((prayer['title'] ?? prayer['name']) as String?) ?? '',
-              text: text,
+              title: cleanTitle,
+              text: text.replaceAll('\u00A0', ' '),
               sourceCategory: categoryName,
               sourceFile: file,
             ),

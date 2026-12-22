@@ -1,0 +1,21 @@
+{
+  "id": "children_prayer_to_mary",
+  "title": "Children's Prayer to Mary",
+  "text": "Dear Mother of Jesus, look down upon me As I say my prayers slowly at my mother's knee.\n\nI love thee, O Lady  and please willest thou bring All little children To Jesus our King. Amen.",
+  "categories": [
+    "family",
+    "marian"
+  ],
+  "description": "A prayer entrusting one's children to Mary's maternal care, asking her to watch over them as she watched over the Child Jesus.",
+  "tags": [
+    "children",
+    "mary",
+    "entrust",
+    "mother"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

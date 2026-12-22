@@ -1,0 +1,20 @@
+{
+  "id": "prayers_to_st_anthony",
+  "title": "Prayer to St. Anthony (for Lost Things and Recovery)",
+  "text": "Saint Anthony, you spoke of the importance of persevering in our and our practice.\nHelp us to wake up each day with new for the and a desire to take the next challenge instead of just sitting still.\nAmen.",
+  "categories": [
+    "saints"
+  ],
+  "description": "The Hammer of Heretics and friend of the Child Jesus prayed for what is lost in soul or circumstance; the prayer asks his help in finding both the object of the search and the grace of the finder.",
+  "tags": [
+    "anthony",
+    "lost",
+    "finder",
+    "padua"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

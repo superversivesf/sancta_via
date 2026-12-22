@@ -1,0 +1,22 @@
+{
+  "id": "fatima_prayer",
+  "title": "Fatima Prayer (O My Jesus)",
+  "text": "O my Jesus, forgive us our sins,\nsave us from the fires of hell,\nand lead all souls to heaven,\nespecially those most in need of Thy mercy.",
+  "categories": [
+    "marian",
+    "mercy"
+  ],
+  "description": "The Fatima decade prayer, revealed to the children at Fatima and prayed between decades of the Rosary: \"O my Jesus, forgive us our sins, save us from the fires of hell, and lead all souls to Heaven, especially those most in need of Thy mercy.\"",
+  "tags": [
+    "fatima",
+    "rosary",
+    "decade",
+    "mercy"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional",
+  "attribution": "Our Lady of Fatima (1917)"
+}

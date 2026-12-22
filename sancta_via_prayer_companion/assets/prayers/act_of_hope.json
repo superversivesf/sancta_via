@@ -1,0 +1,20 @@
+{
+  "id": "act_of_hope",
+  "title": "Act of Hope",
+  "text": "O my God, trusting in Your promises and because You are faithful,\npowerful and merciful,\nI hope, through the merits of Jesus Christ,\nfor the pardon of my sins,\nfinal perseverance and the\nblessed glory of heaven.\nAmen.",
+  "categories": [
+    "essential"
+  ],
+  "description": "The morning Act of Hope: the soul rests its confidence in God's almighty power, His mercy, and His unfailing fidelity to His promises, casting all its fears upon Him.",
+  "tags": [
+    "act",
+    "hope",
+    "morning",
+    "trust"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

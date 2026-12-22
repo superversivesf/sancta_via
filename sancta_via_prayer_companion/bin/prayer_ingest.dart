@@ -1,10 +1,13 @@
 import 'dart:io';
 
+import 'dart:convert';
+
+import 'package:yaml/yaml.dart';
+
 import 'package:prayer_companion/src/ingest/catalog_emitter.dart';
+import 'package:prayer_companion/src/ingest/deduper.dart';
 import 'package:prayer_companion/src/ingest/dataset_extractor.dart';
-import 'package:prayer_companion/src/ingest/normalizer.dart';
 import 'package:prayer_companion/src/ingest/orphan_adoption.dart';
-import 'package:prayer_companion/src/ingest/quality_gate.dart';
 
 /// CLI for the prayer ingest pipeline.
 ///
@@ -23,9 +26,13 @@ Future<void> main(List<String> args) async {
     exit(64);
   }
   final String command = args.first;
+  // Anchor on the script itself: `dart run` sets cwd to the workspace
+  // root, not this package's directory.
+  final Directory scriptDir = Directory.fromUri(Platform.script.resolve('.'));
+  final Directory packageRoot = scriptDir.parent;
   final Directory repoRoot = _argValue(args, '--repo-root') != null
       ? Directory(_argValue(args, '--repo-root')!)
-      : Directory('..');
+      : packageRoot.parent;
   final Directory assetsDir = Directory(
     '${repoRoot.path}/sancta_via_prayer_companion/assets/prayers',
   );
@@ -76,7 +83,7 @@ Future<void> _review(
   stdout.writeln('');
   final Map<String, List<RawPrayer>> byTitle = <String, List<RawPrayer>>{};
   for (final RawPrayer p in await DatasetExtractor.extract(datasets.path)) {
-    byTitle.putIfAbsent(p.title, () => <RawPrayer>[]).add(p);
+    byTitle.putIfAbsent(dedupTitle(p.title), () => <RawPrayer>[]).add(p);
   }
 
   for (final YamlMap inc in (manifest['include'] as YamlList? ?? YamlList())) {

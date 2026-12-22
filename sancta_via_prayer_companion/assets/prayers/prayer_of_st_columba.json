@@ -1,0 +1,21 @@
+{
+  "id": "prayer_of_st_columba",
+  "title": "Prayer of St. Columba",
+  "text": "Alone with none but thee, my God,\nI journey on my way.\nWhat need I fear when thou art near,\nOh king of night and day?\nMore safe am I within thy hand\nThan if a host did round me stand.\nAmen.",
+  "categories": [
+    "saints"
+  ],
+  "description": "The Celtic missionary saint's simple prayer that Christ be always at hand — in front, behind, within, beside — through every hour of the soul's day.",
+  "tags": [
+    "columba",
+    "celtic",
+    "christ_with_me",
+    "guard"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "classic-modern",
+  "attribution": "St. Columba (attributed)"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "prayer_of_st_dominic",
+  "title": "Prayer of St. Dominic",
+  "text": "May God the Father who made us bless us.\nMay God the Son send his healing among us.\nMay God the Holy Spirit move within us and give us eyes to see with, ears to hear with,\nand hands that your work might be done.\nMay we walk and preach the word of God to all.\nMay the angel of peace watch over us and lead us at last by God's grace to the Kingdom.\nAmen.",
+  "categories": [
+    "saints"
+  ],
+  "description": "The founder of the Order of Preachers praying for light to walk in truth and for the grace to spend his life for souls.",
+  "tags": [
+    "dominican",
+    "preach",
+    "truth",
+    "dominic"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional",
+  "attribution": "St. Dominic Guzman"
+}

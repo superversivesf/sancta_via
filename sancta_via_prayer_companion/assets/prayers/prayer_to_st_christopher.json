@@ -1,0 +1,21 @@
+{
+  "id": "prayer_to_st_christopher",
+  "title": "Prayer to St. Christopher",
+  "text": "Grant me, O Lord, a steady hand and watchful eye.\nThat no one shall be hurt as I pass by.\nYou gave life, I pray no act of mine may take away or mar that gift of thine.\nShelter those, dear Lord, who bear my company, from the evils of fire and all calamity.\nTeach me, to use my car for others need; Nor miss through love of undue speed The beauty of the world;\nthat thus I may with joy and courtesy go on my way.\nSt. Christopher, holy patron of travelers, protect me and lead me safely to my destiny.\nAmen.",
+  "categories": [
+    "saints",
+    "journey"
+  ],
+  "description": "The patron saint of travelers, invoked for safety in every journey — his name written on the soul as the Christ-bearer who carried the Child across the roaring water.",
+  "tags": [
+    "christopher",
+    "travel",
+    "protect",
+    "journey"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

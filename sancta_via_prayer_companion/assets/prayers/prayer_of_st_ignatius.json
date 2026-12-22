@@ -1,0 +1,22 @@
+{
+  "id": "prayer_of_st_ignatius",
+  "title": "Prayer of St. Ignatius (Take, Lord, and Receive)",
+  "text": "Dearest Lord, teach me to be generous;\nTeach me to serve thee as thou deservest;\nTo give and not to count the cost,\nTo fight and not to seek for rest,\nTo labour and not to seek reward,\nSave that of knowing that I do thy will.\nAmen.",
+  "categories": [
+    "saints",
+    "eucharistic"
+  ],
+  "description": "The Suscipe of the Spiritual Exercises: the soul surrenders liberty, memory, understanding, and entire will to God's love and grace, asking nothing in return.",
+  "tags": [
+    "ignatian",
+    "suscipe",
+    "surrender",
+    "exercises"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "classic-modern",
+  "attribution": "St. Ignatius of Loyola, Spiritual Exercises"
+}

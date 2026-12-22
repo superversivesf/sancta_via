@@ -1,0 +1,20 @@
+{
+  "id": "prayer_for_a_family",
+  "title": "Prayer for a Family",
+  "text": "Lord, bless our family, all of us now together, those far away, all who are gone back to you. May we know joy. May we\nbear our sorrows in patience. Let love guide our understanding of each other. Let us be grateful to each other. We have\nall made each other what we are. O Family of Jesus, watch over our family.",
+  "categories": [
+    "family"
+  ],
+  "description": "A short prayer for the household, asking God's presence, peace, and protection over the home and the family gathered within it.",
+  "tags": [
+    "family",
+    "home",
+    "protection",
+    "evening"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

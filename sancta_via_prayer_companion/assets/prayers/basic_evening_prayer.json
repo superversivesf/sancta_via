@@ -1,0 +1,20 @@
+{
+  "id": "basic_evening_prayer",
+  "title": "Evening Prayer",
+  "text": "O my God, at the end of this day I thank you most heartily for all the graces I have received from you. I am sorry that\nI have not made a better use of them. I am sorry for all the sins I have committed against you. Forgive me, O my God,\nand graciously protect me this night. Blessed Virgin Mary, my dear heavenly mother, take me under your protection. St.\nJoseph, my dear guardian angel, and all you saints of God, pray for me. Sweet Jesus, have pity on all poor sinners, and\nsave them from hell. Have mercy on the suffering souls in purgatory.\n\n(followed by an act of contrition)\n\nO my God, I am heartily sorry for having offended Thee and I detest all my sins, because I dread the loss of heaven and\nthe pains of hell; but most of all because they offend Thee, my God, Who are all good and deserving of all my love. I\nfirmly resolve, with the help of Thy grace, to confess my sins, to do penance, and to amend my life.\nAmen.",
+  "categories": [
+    "evening"
+  ],
+  "description": "A general evening prayer reviewing the day with gratitude, asking pardon for negligence, and grace for the morrow.",
+  "tags": [
+    "evening",
+    "review",
+    "gratitude",
+    "pardon"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

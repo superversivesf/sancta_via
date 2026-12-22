@@ -1,0 +1,20 @@
+{
+  "id": "prayer_after_rosary",
+  "title": "Prayer After the Rosary",
+  "text": "O God, whose only begotten Son, by his life, death and resurrection, has purchased for us the rewards of eternal life,\ngrant, we beseech thee, that meditating upon these mysteries of the most Holy Rosary of the Blessed Virgin Mary, we may\nimitate what they contain and obtain what they promise, through the same Christ our Lord Amen.",
+  "categories": [
+    "marian"
+  ],
+  "description": "The closing prayer after a full Rosary, asking Our Lady's continued intercession throughout the day and for the intentions carried in it.",
+  "tags": [
+    "rosary",
+    "closing",
+    "marian",
+    "intercession"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

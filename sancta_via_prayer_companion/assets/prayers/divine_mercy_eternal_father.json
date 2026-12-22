@@ -1,0 +1,21 @@
+{
+  "id": "divine_mercy_eternal_father",
+  "title": "Divine Mercy — Eternal Father",
+  "text": "Eternal Father, I offer you the Body and Blood, Soul and Divinity of Your dearly beloved Son, Our Lord Jesus Christ in\natonement for our sins and those of the whole world.",
+  "categories": [
+    "mercy"
+  ],
+  "description": "The prayer said on the large beads of the Divine Mercy chaplet, asking the Father to accept the Body and Blood of His Son, offered on the small beads as the price of our redemption.",
+  "tags": [
+    "divine_mercy",
+    "chaplet",
+    "jesus",
+    "sacrifice"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional",
+  "attribution": "St. Faustina Kowalska"
+}

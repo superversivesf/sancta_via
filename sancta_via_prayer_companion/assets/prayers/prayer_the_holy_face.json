@@ -1,0 +1,21 @@
+{
+  "id": "prayer_the_holy_face",
+  "title": "Prayer to the Holy Face",
+  "text": "O Blessed Face of my kind Savior,\nby the tender love\nand piercing sorrow\nof Our Lady as she beheld You in\nYour cruel Passion,\ngrant us to share in this\nintense sorrow and love\nso as to fulfill the holy will\nof God to the utmost\nof our ability.\nAmen.",
+  "categories": [
+    "eucharistic",
+    "mercy"
+  ],
+  "description": "Prayer to the Face of Christ in His Passion, asking to share Our Lady's tender love and piercing sorrow, and so fulfill the holy will of God.",
+  "tags": [
+    "holy_face",
+    "passion",
+    "mary",
+    "veronica"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

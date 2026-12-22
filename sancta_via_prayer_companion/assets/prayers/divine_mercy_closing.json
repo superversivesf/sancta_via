@@ -1,0 +1,21 @@
+{
+  "id": "divine_mercy_closing",
+  "title": "Divine Mercy — Closing Prayer",
+  "text": "Eternal God, in whom mercy is endless and the treasury of compassion inexhaustible, look kindly upon us and increase\nYour mercy in us, that in difficult moments we might not despair nor become despondent, but with great confidence submit\nourselves to Your holy will, which is Love and Mercy itself.",
+  "categories": [
+    "mercy"
+  ],
+  "description": "The closing prayer of the Divine Mercy chaplet: three times \"Holy God, Holy Mighty One, Holy Immortal One, have mercy on us and on the whole world,\" preceded by the closing petition.",
+  "tags": [
+    "divine_mercy",
+    "chaplet",
+    "closing",
+    "holy"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional",
+  "attribution": "St. Faustina Kowalska"
+}

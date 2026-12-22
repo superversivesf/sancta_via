@@ -1,0 +1,22 @@
+{
+  "id": "station_1",
+  "title": "Station I — Jesus is Condemned to Death",
+  "text": "O most merciful Jesus, with a contrite heart and penitent spirit, I bow down in profound humility before Thy divine\nmajesty. I adore Thee, I hope in Thee, I love Thee above all things. I am heartily sorry for having offended Thee, my\nSupreme and Only God. I resolve to amend my life, and although I am unworthy to obtain mercy, yet the sight of Thy\ncross, on which Thou didst die, inspires me with hope and consolation. I will, therefore, meditate on Thy Passion in\ncompany with Thy sorrowful Mother and my guardian angel, with the intention of promoting Thy honor and saving my soul.\nI desire to gain all the indulgences granted for for this holy exercise for myself and for the Poor Souls in Purgatory.\nO merciful Redeemer, who has said, And I, if I be lifted from the earth, will draw all things to Myself, draw my heart\nand my love to Thee, that I may perform this devotion as perfectly as possible, and that I may live and die in union\nwith Thee.\nAmen.",
+  "categories": [
+    "stations",
+    "liturgical"
+  ],
+  "description": "The first station: Jesus, innocent, stands before Pilate and accepts the death sentence in obedience to the Father's plan of redemption.",
+  "tags": [
+    "stations",
+    "pilot",
+    "condemned",
+    "innocence"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional",
+  "stationNumber": 1
+}

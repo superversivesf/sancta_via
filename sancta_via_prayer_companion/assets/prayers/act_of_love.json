@@ -1,0 +1,21 @@
+{
+  "id": "act_of_love",
+  "title": "Act of Love",
+  "text": "O my God, because You are infinite goodness and worthy of infinite love,\nI love You with my whole heart above all things,\nand for love of You I love my neighbor as myself.\nI forgive all who have offended me and ask pardon of all whom I have offended.\nAmen.",
+  "categories": [
+    "essential"
+  ],
+  "description": "The prayer by which the soul deliberately chooses to love God above all things and neighbors as itself for His sake, accepting suffering out of love for Him who endured so much for love of us.",
+  "tags": [
+    "act",
+    "love",
+    "charity",
+    "neighbor",
+    "morning"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

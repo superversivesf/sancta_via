@@ -1,0 +1,21 @@
+{
+  "id": "guardian_angel_prayer_dataset",
+  "title": "Prayer to My Guardian Angel",
+  "text": "Angel of God,\nMy guardian dear,\nTo whom God's love\nCommits me here.\nEver this day,\nBe at my side,\nTo light and guard,\nTo rule and guide.\nAmen.",
+  "categories": [
+    "essential",
+    "family"
+  ],
+  "description": "The classic prayer to the Guardian Angel given at Baptism, asking the heavenly protector to guard, guide, and light the soul through day and night.",
+  "tags": [
+    "guardian_angel",
+    "protect",
+    "baptism",
+    "daily"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "prayer_of_st_ethelwold",
+  "title": "Prayer of St. Ethelwold",
+  "text": "May God the Father bless us,\nmay Christ take care of us,\nthe Holy Ghost enlighten us all the days of our life.\nThe Lord be our defender and keeper of body and soul,\nboth now and for ever, to the ages of ages.\nAmen.",
+  "categories": [
+    "saints"
+  ],
+  "description": "The Saxon bishop's short prayer of surrender: that the soul may do the will of God, in whom is found all that is good and holy.",
+  "tags": [
+    "ethelwold",
+    "saxon",
+    "surrender",
+    "bishop"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional",
+  "attribution": "St. Ethelwold of Winchester"
+}

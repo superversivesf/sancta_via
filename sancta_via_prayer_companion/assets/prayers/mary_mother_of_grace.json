@@ -1,0 +1,20 @@
+{
+  "id": "mary_mother_of_grace",
+  "title": "Mary, Mother of Grace",
+  "text": "Mary,\nMother of grace,\nMother of mercy,\nShield me from the enemy\nAnd receive me at the hour of my death.\nAmen.",
+  "categories": [
+    "marian"
+  ],
+  "description": "The short Marian invocation \"Mary, Mother of grace, Mother of mercy, in hell, in death, defend us from the enemy, and receive us at the hour of death\" from the Sub Tuum tradition.",
+  "tags": [
+    "mary",
+    "grace",
+    "mercy",
+    "hour_of_death"
+  ],
+  "isLiturgical": false,
+  "liturgicalPriority": 7,
+  "liturgicalSeason": null,
+  "timeOfDay": "anytime",
+  "provenance": "traditional"
+}
