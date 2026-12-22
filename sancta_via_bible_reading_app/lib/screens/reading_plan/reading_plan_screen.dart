@@ -46,7 +46,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
         : null;
     final themeColor = liturgicalColor?.toFlutterColor(colorIntensity);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: Text(
           'Reading Plans',
@@ -67,22 +67,19 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
             ),
         ],
       ),
-      body: SafeArea(
-        top: false, // Let AppBar handle top
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (isCreatingPlan) ...[
-                // Plan creation form
-                _buildCreatePlanForm(context, themeColor),
-              ] else ...[
-                // Plan management dashboard
-                _buildPlanDashboard(context, manager, themeColor),
-              ],
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (isCreatingPlan) ...[
+              // Plan creation form
+              _buildCreatePlanForm(context, themeColor),
+            ] else ...[
+              // Plan management dashboard
+              _buildPlanDashboard(context, manager, themeColor),
             ],
-          ),
+          ],
         ),
       ),
     );

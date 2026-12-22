@@ -147,7 +147,7 @@ class _BibleLookupScreenState extends ConsumerState<BibleLookupScreen>
         : null;
     final themeColor = liturgicalColor?.toFlutterColor(colorIntensity);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: Text(
           'Bible Explorer',
@@ -257,12 +257,9 @@ class _BibleLookupScreenState extends ConsumerState<BibleLookupScreen>
           ),
         ),
       ),
-      body: SafeArea(
-        top: false, // Let AppBar handle top
-        child: _searchQuery.isNotEmpty
-            ? _buildSearchResults(themeColor)
-            : _buildTabView(themeColor),
-      ),
+      body: _searchQuery.isNotEmpty
+          ? _buildSearchResults(themeColor)
+          : _buildTabView(themeColor),
     );
   }
 

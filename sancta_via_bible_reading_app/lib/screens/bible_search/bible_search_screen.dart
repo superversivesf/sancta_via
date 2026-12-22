@@ -62,7 +62,7 @@ class _BibleSearchScreenState extends ConsumerState<BibleSearchScreen> {
         : null;
     final themeColor = liturgicalColor?.toFlutterColor(colorIntensity);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: Text(
           'Search Bible',
@@ -89,156 +89,150 @@ class _BibleSearchScreenState extends ConsumerState<BibleSearchScreen> {
           ),
         ],
       ),
-      body: SafeArea(
-        top: false, // Let AppBar handle top
-        child: Column(
-          children: [
-            // Search Header
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surface,
-                border: Border(
-                  bottom: BorderSide(
-                    color: (themeColor ?? Theme.of(context).colorScheme.primary)
-                        .withValues(alpha: 0.2),
-                  ),
+      body: Column(
+        children: [
+          // Search Header
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surface,
+              border: Border(
+                bottom: BorderSide(
+                  color: (themeColor ?? Theme.of(context).colorScheme.primary)
+                      .withValues(alpha: 0.2),
                 ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Search Scripture',
-                    style: textScaling
-                        .scaledTitleMedium(context)
-                        .copyWith(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Find verses, topics, and passages throughout the Bible.',
-                    style: textScaling
-                        .scaledBodyMedium(context)
-                        .copyWith(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.onSurface.withValues(alpha: 0.7),
-                        ),
-                  ),
-                  const SizedBox(height: 16),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Search Scripture',
+                  style: textScaling
+                      .scaledTitleMedium(context)
+                      .copyWith(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Find verses, topics, and passages throughout the Bible.',
+                  style: textScaling
+                      .scaledBodyMedium(context)
+                      .copyWith(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.7),
+                      ),
+                ),
+                const SizedBox(height: 16),
 
-                  // Search Bar
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: _searchController,
-                          decoration: InputDecoration(
-                            hintText: 'Search for words, phrases, or topics...',
-                            prefixIcon: Icon(
-                              Icons.search,
+                // Search Bar
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _searchController,
+                        decoration: InputDecoration(
+                          hintText: 'Search for words, phrases, or topics...',
+                          prefixIcon: Icon(
+                            Icons.search,
+                            color:
+                                themeColor ??
+                                Theme.of(context).colorScheme.primary,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(
+                              color:
+                                  (themeColor ??
+                                          Theme.of(context).colorScheme.primary)
+                                      .withValues(alpha: 0.3),
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(
                               color:
                                   themeColor ??
                                   Theme.of(context).colorScheme.primary,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(
-                                color:
-                                    (themeColor ??
-                                            Theme.of(
-                                              context,
-                                            ).colorScheme.primary)
-                                        .withValues(alpha: 0.3),
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(
-                                color:
-                                    themeColor ??
-                                    Theme.of(context).colorScheme.primary,
-                                width: 2,
-                              ),
+                              width: 2,
                             ),
                           ),
-                          onSubmitted: (_) => _performSearch(),
+                        ),
+                        onSubmitted: (_) => _performSearch(),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    ElevatedButton(
+                      onPressed: (searchState is SearchStateLoading)
+                          ? null
+                          : _performSearch,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor:
+                            themeColor ?? Theme.of(context).colorScheme.primary,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 16,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      ElevatedButton(
-                        onPressed: (searchState is SearchStateLoading)
-                            ? null
-                            : _performSearch,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              themeColor ??
-                              Theme.of(context).colorScheme.primary,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 24,
-                            vertical: 16,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: (searchState is SearchStateLoading)
-                            ? const SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: Colors.white,
-                                ),
-                              )
-                            : const Text('Search'),
+                      child: (searchState is SearchStateLoading)
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : const Text('Search'),
+                    ),
+                  ],
+                ),
+
+                // Translation Indicator
+                if (searchState.query != null) ...[
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.translate,
+                        size: 16,
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.6),
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        'Searching in ${selectedTranslation.name}',
+                        style: textScaling
+                            .scaledBodySmall(context)
+                            .copyWith(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurface.withValues(alpha: 0.6),
+                            ),
                       ),
                     ],
                   ),
-
-                  // Translation Indicator
-                  if (searchState.query != null) ...[
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.translate,
-                          size: 16,
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.onSurface.withValues(alpha: 0.6),
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          'Searching in ${selectedTranslation.name}',
-                          style: textScaling
-                              .scaledBodySmall(context)
-                              .copyWith(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onSurface.withValues(alpha: 0.6),
-                              ),
-                        ),
-                      ],
-                    ),
-                  ],
-
-                  // Advanced Options
-                  if (_showAdvancedOptions) ...[
-                    const SizedBox(height: 16),
-                    _buildAdvancedOptions(context, searchSettings, themeColor),
-                  ],
                 ],
-              ),
-            ),
 
-            // Search Results
-            Expanded(
-              child: _buildSearchContent(context, searchState, themeColor),
+                // Advanced Options
+                if (_showAdvancedOptions) ...[
+                  const SizedBox(height: 16),
+                  _buildAdvancedOptions(context, searchSettings, themeColor),
+                ],
+              ],
             ),
-          ],
-        ),
+          ),
+
+          // Search Results
+          Expanded(
+            child: _buildSearchContent(context, searchState, themeColor),
+          ),
+        ],
       ),
     );
   }

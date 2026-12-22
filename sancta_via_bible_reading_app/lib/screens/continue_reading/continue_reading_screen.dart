@@ -25,7 +25,7 @@ class ContinueReadingScreen extends ConsumerWidget {
         : null;
     final themeColor = liturgicalColor?.toFlutterColor(colorIntensity);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: Text(
           'Continue Reading',
@@ -33,58 +33,50 @@ class ContinueReadingScreen extends ConsumerWidget {
         ),
         backgroundColor: themeColor?.withValues(alpha: 0.1),
       ),
-      body: SafeArea(
-        top: false, // Let AppBar handle top
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Header
-              Text(
-                'Your Reading Plans',
-                style: textScaling
-                    .scaledHeadlineSmall(context)
-                    .copyWith(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Pick any plan and read the next chapter. Read as much or as little as you want!',
-                style: textScaling
-                    .scaledBodyLarge(context)
-                    .copyWith(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.7),
-                    ),
-              ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Header
+            Text(
+              'Your Reading Plans',
+              style: textScaling
+                  .scaledHeadlineSmall(context)
+                  .copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Pick any plan and read the next chapter. Read as much or as little as you want!',
+              style: textScaling
+                  .scaledBodyLarge(context)
+                  .copyWith(
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.onSurface.withValues(alpha: 0.7),
+                  ),
+            ),
+            const SizedBox(height: 24),
+
+            // Reading status for today
+            _buildTodayStatusCard(context, ref, hasReadToday, themeColor),
+            const SizedBox(height: 24),
+
+            // Content based on reading plan status
+            if (activePlans.isEmpty) ...[
+              _buildNoReadingPlansCard(context, ref, themeColor),
+            ] else ...[
+              // Active reading plans
+              _buildActiveReadingPlans(context, ref, activePlans, themeColor),
               const SizedBox(height: 24),
 
-              // Reading status for today
-              _buildTodayStatusCard(context, ref, hasReadToday, themeColor),
-              const SizedBox(height: 24),
-
-              // Content based on reading plan status
-              if (activePlans.isEmpty) ...[
-                _buildNoReadingPlansCard(context, ref, themeColor),
-              ] else ...[
-                // Active reading plans
-                _buildActiveReadingPlans(context, ref, activePlans, themeColor),
-                const SizedBox(height: 24),
-
-                // Overall progress summary
-                _buildProgressSummaryCard(
-                  context,
-                  ref,
-                  activePlans,
-                  themeColor,
-                ),
-              ],
-
-              const SizedBox(height: 24),
-              _buildQuickActionsCard(context, ref, activePlans, themeColor),
+              // Overall progress summary
+              _buildProgressSummaryCard(context, ref, activePlans, themeColor),
             ],
-          ),
+
+            const SizedBox(height: 24),
+            _buildQuickActionsCard(context, ref, activePlans, themeColor),
+          ],
         ),
       ),
     );

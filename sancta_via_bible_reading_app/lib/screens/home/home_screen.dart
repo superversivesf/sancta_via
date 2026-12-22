@@ -23,7 +23,7 @@ class HomeScreen extends ConsumerWidget {
         : null;
     final themeColor = liturgicalColor?.toFlutterColor(colorIntensity);
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: Text(
           'Bible Reading App',
@@ -39,97 +39,94 @@ class HomeScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: SafeArea(
-        top: false, // Let AppBar handle top
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Liturgical Day Card (keep this - it's beautiful!)
-              if (currentDay != null) ...[
-                Card(
-                  margin: const EdgeInsets.only(bottom: 24),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      border: themeColor != null
-                          ? Border.all(
-                              color: themeColor.withValues(alpha: 0.3),
-                              width: 2,
-                            )
-                          : null,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              if (themeColor != null) ...[
-                                Container(
-                                  width: 20,
-                                  height: 20,
-                                  decoration: BoxDecoration(
-                                    color: themeColor,
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                              ],
-                              Expanded(
-                                child: Text(
-                                  'Today\'s Liturgical Season',
-                                  style: textScaling
-                                      .scaledTitleMedium(context)
-                                      .copyWith(
-                                        color: themeColor,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Liturgical Day Card (keep this - it's beautiful!)
+            if (currentDay != null) ...[
+              Card(
+                margin: const EdgeInsets.only(bottom: 24),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    border: themeColor != null
+                        ? Border.all(
+                            color: themeColor.withValues(alpha: 0.3),
+                            width: 2,
+                          )
+                        : null,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            if (themeColor != null) ...[
+                              Container(
+                                width: 20,
+                                height: 20,
+                                decoration: BoxDecoration(
+                                  color: themeColor,
+                                  shape: BoxShape.circle,
                                 ),
                               ),
+                              const SizedBox(width: 12),
                             ],
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            currentDay.season,
-                            style: textScaling
-                                .scaledHeadlineSmall(context)
-                                .copyWith(fontWeight: FontWeight.bold),
-                          ),
-                          if (currentDay.celebration.name.isNotEmpty &&
-                              currentDay.celebration.name !=
-                                  currentDay.season) ...[
-                            const SizedBox(height: 4),
-                            Text(
-                              currentDay.celebration.name,
-                              style: textScaling.scaledBodyLarge(context),
+                            Expanded(
+                              child: Text(
+                                'Today\'s Liturgical Season',
+                                style: textScaling
+                                    .scaledTitleMedium(context)
+                                    .copyWith(
+                                      color: themeColor,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                              ),
                             ),
                           ],
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          currentDay.season,
+                          style: textScaling
+                              .scaledHeadlineSmall(context)
+                              .copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        if (currentDay.celebration.name.isNotEmpty &&
+                            currentDay.celebration.name !=
+                                currentDay.season) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            currentDay.celebration.name,
+                            style: textScaling.scaledBodyLarge(context),
+                          ),
                         ],
-                      ),
+                      ],
                     ),
                   ),
                 ),
-              ],
-
-              // Individual Reading Plan Cards (NEW APPROACH)
-              _buildReadingPlanCards(context, ref, themeColor),
-
-              // Welcome Header
-              Text(
-                'Choose your Bible reading experience',
-                style: textScaling
-                    .scaledHeadlineSmall(context)
-                    .copyWith(fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 16),
-
-              // Navigation Options
-              _buildNavigationGrid(context, ref, themeColor),
             ],
-          ),
+
+            // Individual Reading Plan Cards (NEW APPROACH)
+            _buildReadingPlanCards(context, ref, themeColor),
+
+            // Welcome Header
+            Text(
+              'Choose your Bible reading experience',
+              style: textScaling
+                  .scaledHeadlineSmall(context)
+                  .copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 16),
+
+            // Navigation Options
+            _buildNavigationGrid(context, ref, themeColor),
+          ],
         ),
       ),
     );

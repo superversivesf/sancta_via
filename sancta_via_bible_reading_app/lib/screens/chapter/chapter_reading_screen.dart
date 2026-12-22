@@ -261,7 +261,7 @@ class _ChapterReadingScreenState extends ConsumerState<ChapterReadingScreen> {
       )),
     );
 
-    return Scaffold(
+    return SafeAreaScaffold(
       appBar: AppBar(
         title: Text(
           '$currentBookName $currentChapter',
@@ -291,26 +291,23 @@ class _ChapterReadingScreenState extends ConsumerState<ChapterReadingScreen> {
             }
           }
         },
-        child: SafeArea(
-          top: false, // Let AppBar handle top
-          child: Container(
-            decoration: BoxDecoration(
-              border: themeColor != null
-                  ? Border(
-                      top: BorderSide(
-                        color: themeColor.withValues(alpha: 0.3),
-                        width: 3,
-                      ),
-                    )
-                  : null,
-            ),
-            child: chapterAsync.when(
-              data: (scripture) =>
-                  _buildChapterContent(context, scripture, themeColor),
-              loading: () => _buildLoadingContent(context, themeColor),
-              error: (error, stack) =>
-                  _buildErrorContent(context, error, themeColor),
-            ),
+        child: Container(
+          decoration: BoxDecoration(
+            border: themeColor != null
+                ? Border(
+                    top: BorderSide(
+                      color: themeColor.withValues(alpha: 0.3),
+                      width: 3,
+                    ),
+                  )
+                : null,
+          ),
+          child: chapterAsync.when(
+            data: (scripture) =>
+                _buildChapterContent(context, scripture, themeColor),
+            loading: () => _buildLoadingContent(context, themeColor),
+            error: (error, stack) =>
+                _buildErrorContent(context, error, themeColor),
           ),
         ),
       ),

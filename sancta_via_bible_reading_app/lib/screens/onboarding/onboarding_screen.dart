@@ -76,112 +76,106 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
       }
     });
 
-    return Scaffold(
+    return SafeAreaScaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
-      body: SafeArea(
-        child: AnimatedBuilder(
-          animation: _animationController,
-          builder: (context, child) {
-            return FadeTransition(
-              opacity: _fadeAnimation,
-              child: ScaleTransition(
-                scale: _scaleAnimation,
-                child: Padding(
-                  padding: const EdgeInsets.all(32.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      // App Logo/Icon
-                      Container(
-                        width: 120,
-                        height: 120,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: themeColor.withValues(alpha: 0.1),
-                          border: Border.all(
-                            color: themeColor.withValues(alpha: 0.3),
-                            width: 3,
+      body: AnimatedBuilder(
+        animation: _animationController,
+        builder: (context, child) {
+          return FadeTransition(
+            opacity: _fadeAnimation,
+            child: ScaleTransition(
+              scale: _scaleAnimation,
+              child: Padding(
+                padding: const EdgeInsets.all(32.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // App Logo/Icon
+                    Container(
+                      width: 120,
+                      height: 120,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: themeColor.withValues(alpha: 0.1),
+                        border: Border.all(
+                          color: themeColor.withValues(alpha: 0.3),
+                          width: 3,
+                        ),
+                      ),
+                      child: Icon(Icons.menu_book, size: 60, color: themeColor),
+                    ),
+
+                    const SizedBox(height: 32),
+
+                    // App Title
+                    Text(
+                      'Sancta Via Bible',
+                      style: textScaling
+                          .scaledHeadlineLarge(context)
+                          .copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: themeColor,
                           ),
-                        ),
-                        child: Icon(
-                          Icons.menu_book,
-                          size: 60,
-                          color: themeColor,
-                        ),
-                      ),
+                      textAlign: TextAlign.center,
+                    ),
 
-                      const SizedBox(height: 32),
+                    const SizedBox(height: 8),
 
-                      // App Title
-                      Text(
-                        'Sancta Via Bible',
-                        style: textScaling
-                            .scaledHeadlineLarge(context)
-                            .copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: themeColor,
-                            ),
-                        textAlign: TextAlign.center,
-                      ),
+                    // Subtitle
+                    Text(
+                      'Catholic Bible Reading App',
+                      style: textScaling
+                          .scaledTitleMedium(context)
+                          .copyWith(
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurface.withValues(alpha: 0.7),
+                          ),
+                      textAlign: TextAlign.center,
+                    ),
 
-                      const SizedBox(height: 8),
+                    const SizedBox(height: 48),
 
-                      // Subtitle
-                      Text(
-                        'Catholic Bible Reading App',
-                        style: textScaling
-                            .scaledTitleMedium(context)
-                            .copyWith(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurface.withValues(alpha: 0.7),
-                            ),
-                        textAlign: TextAlign.center,
-                      ),
+                    // Progress section
+                    _buildProgressSection(
+                      context,
+                      progress,
+                      themeColor,
+                      textScaling,
+                    ),
 
-                      const SizedBox(height: 48),
+                    const SizedBox(height: 32),
 
-                      // Progress section
-                      _buildProgressSection(
+                    // Error handling
+                    if (progress.state == OnboardingState.error) ...[
+                      _buildErrorSection(
                         context,
                         progress,
                         themeColor,
                         textScaling,
                       ),
-
-                      const SizedBox(height: 32),
-
-                      // Error handling
-                      if (progress.state == OnboardingState.error) ...[
-                        _buildErrorSection(
-                          context,
-                          progress,
-                          themeColor,
-                          textScaling,
-                        ),
-                      ],
-
-                      const SizedBox(height: 24),
-
-                      // Footer
-                      Text(
-                        'Preparing your Catholic Bible reading experience...',
-                        style: textScaling
-                            .scaledBodySmall(context)
-                            .copyWith(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurface.withValues(alpha: 0.5),
-                            ),
-                        textAlign: TextAlign.center,
-                      ),
                     ],
-                  ),
+
+                    const SizedBox(height: 24),
+
+                    // Footer
+                    Text(
+                      'Preparing your Catholic Bible reading experience...',
+                      style: textScaling
+                          .scaledBodySmall(context)
+                          .copyWith(
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurface.withValues(alpha: 0.5),
+                          ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                 ),
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }

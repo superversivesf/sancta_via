@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sancta_via_shared_ui/sancta_via_shared_ui.dart' hide AppLogger;
 
 import '../main.dart';
 import '../models/reading_plan.dart';
@@ -156,7 +157,7 @@ bool _isValidBookName(String bookName) {
 
 /// NEW: Build consistent error screen for route issues
 Widget _buildRouteErrorScreen(BuildContext context, String error) {
-  return Scaffold(
+  return SafeAreaScaffold(
     appBar: AppBar(
       title: const Text('Navigation Error'),
       automaticallyImplyLeading: true,
