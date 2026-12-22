@@ -1,0 +1,6 @@
+[
+  {"id": 7, "name": "Test Cat", "prayers": [
+    {"id": "cat7_p1", "title": "Sign of the Cross", "text": "In the name of the Father"},
+    {"id": "cat7_p2", "title": "Empty Prayer", "text": "   "}
+  ]}
+]
