@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:prayer_companion/src/ingest/dataset_extractor.dart';
 import 'package:prayer_companion/src/ingest/normalizer.dart';
 
 void main() {

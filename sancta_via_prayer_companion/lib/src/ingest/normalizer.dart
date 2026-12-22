@@ -1,5 +1,7 @@
 import 'raw_prayer.dart';
 
+export 'raw_prayer.dart';
+
 /// A [RawPrayer] after text-hygiene normalization, with a language tag.
 class NormalizedPrayer extends RawPrayer {
   const NormalizedPrayer({
