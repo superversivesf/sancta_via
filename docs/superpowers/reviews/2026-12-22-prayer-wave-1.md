@@ -80,17 +80,6 @@ Christ, hear us.
 Christ, graciously hear us.
 Christ, graciously hear u
 
-## Litany of the Holy Spirit (litany_litany_of_holy_spirit)
-  provenance: traditional  categories: [litany]  language: en
-  text: Lord, have mercy on us.
-Lord, have mercy on us.
-Lord, have mercy on us. God the Father of Heaven,
-Have mercy on us.
-God the Son, Redeemer of the world,
-Have mercy on us.
-God the Holy Spirit,
-Have merc
-
 ## Hail Joseph (hail_joseph)
   provenance: traditional  categories: [saints]  language: en
   text: Hail, Joseph, image of the Eternal Father;
@@ -169,15 +158,6 @@ do not despise our petitions in time of trouble:
 but rescue us from dangers,
 only pure, only blessed one.
 Amen.
-
-## Regina Caeli (Queen of Heaven) (queen_of_heaven)
-  provenance: traditional  categories: [marian, liturgical]  language: en
-  text: Queen of Heaven, rejoice, alleluia:
-He whom you merited to bear, alleluia.
-Has risen, as He said, alleluia.
-Pray for us to God, alleluia.
-Rejoice and be glad, O Virgin Mary, alleluia.
-For the Lord has
 
 ## Mary, Mother of Grace (mary_mother_of_grace)
   provenance: traditional  categories: [marian]  language: en
@@ -271,32 +251,12 @@ I thank You, for even though I am a sinner, your unprofitable servant,
 not because of my worth but in the kindness of your mercy,
 You have fed me with th
 
-## St. Patrick's Breastplate (prayer_of_st_patrick_breastplate)
-  provenance: traditional  categories: [saints]  language: en
-  attribution: St. Patrick (attributed)
-  text: I arise today
-Through the strength of heaven;
-Light of the sun,
-Splendor of fire,
-Speed of lightning,
-Swiftness of the wind,
-Depth of the sea,
-Stability of the earth,
-Firmness of the rock.
-I arise tod
-
 ## Prayer to St. Christopher (prayer_to_st_christopher)
   provenance: traditional  categories: [saints]  language: en
   text: Grant me, O Lord, a steady hand and watchful eye.
 That no one shall be hurt as I pass by.
 You gave life, I pray no act of mine may take away or mar that gift of thine.
 Shelter those, dear Lord, who be
-
-## Prayer to St. Anthony (for Lost Things and Recovery) (prayers_to_st_anthony)
-  provenance: traditional  categories: [saints]  language: en
-  text: Saint Anthony, you spoke of the importance of persevering in our and our practice.
-Help us to wake up each day with new for the and a desire to take the next challenge instead of just sitting still.
-A
 
 ## Prayer of St. Ethelwold (prayer_of_st_ethelwold)
   provenance: traditional  categories: [saints]  language: en
@@ -483,18 +443,6 @@ Christian, and for having preserved me this day. Pardon me for the evil I have d
   text: O my God, at the end of this day I thank you most heartily for all the graces I have received from you. I am sorry that
 I have not made a better use of them. I am sorry for all the sins I have committ
 
-## Prayer to My Guardian Angel (guardian_angel_prayer_dataset)
-  provenance: traditional  categories: [essential, family]  language: en
-  text: Angel of God,
-My guardian dear,
-To whom God's love
-Commits me here.
-Ever this day,
-Be at my side,
-To light and guard,
-To rule and guide.
-Amen.
-
 ## Adoration Prayer (before the Blessed Sacrament) (adoration_prayer_extended)
   provenance: traditional  categories: [eucharistic]  language: en
   text: My Lord Jesus Christ,
@@ -589,4 +537,6 @@ majesty. I adore Thee, I hope in Thee, I love Thee above all things. I am hearti
 - Already present in the app (33 title/text matches incl. Mass responses, Rosary core, Memorare, Angelus, Anima Christi, litanies of Loreto/Sacred Heart, creeds, Veni Creator/Veni Sancte, St. Joseph's prayer, morning offerings, Grace at meals).
 - Duplicate variants (title-suffix "2" entries already merged by dedupe; "Hail Holy Queen" and "Apostles Creed" variants; redundant Trinity-group entries "Petition to", "In Praise of", "Consecration to the Three Persons", "The Divine Praises" kept for its uniqueness — see review doc).
 - Trivial Mass dialog fragments too short to ship alone (Greeting, Sign of Peace).
-- O Sanctissima deferred — the dataset entry under this title holds a different prayer's text (mislabeled source); needs a hand-sourced English text before it can ship.
+- Four wave entries duplicated already-shipped prayers (anti-goal; legacy versions win) - guardian_angel_prayer_dataset, queen_of_heaven (= Regina Caeli), litany_litany_of_holy_spirit, and prayer_of_st_patrick_breastplate (distinct recension; may return under a distinct title with a recension note).
+- prayers_to_st_anthony deferred - the dataset body is a generic perseverance text with mid-sentence garble, unrelated to the lost-things devotion its title promises; the legacy st_anthony_lost_things.json remains the canonical form.
+- O Sanctissima deferred - the dataset entry under this title holds a different prayer's text (mislabeled source); needs a hand-sourced English text before it can ship.

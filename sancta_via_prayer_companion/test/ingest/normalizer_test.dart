@@ -82,6 +82,18 @@ void main() {
     expect(n.language, 'en');
   });
 
+  test('collapses immediately repeated words (for for -> for)', () {
+    final n = Normalizer.normalize(
+      raw(
+        'd1',
+        'Doubled',
+        'all the indulgences granted for for this holy exercise. Amen.',
+      ),
+    );
+    expect(n.cleanText, contains('granted for this holy exercise'));
+    expect(n.cleanText, isNot(contains('for for')));
+  });
+
   test('reflows lines longer than 120 chars at word boundaries', () {
     const String longLine =
         'Lord Jesus Christ, Son of the living God, have mercy on me, a '

@@ -1,6 +1,6 @@
 {
   "version": "5",
-  "generatedAt": "2026-12-22T12:13:20.537673Z",
+  "generatedAt": "2026-12-22T12:35:45.007273Z",
   "categoryGroups": [
     {
       "id": "essential",
@@ -48,7 +48,7 @@
       "id": "stations",
       "title": "The Way of the Cross",
       "description": "The Way of the Cross",
-      "icon": "church",
+      "icon": "cross",
       "order": 7
     },
     {
@@ -1881,25 +1881,6 @@
       "provenance": "traditional"
     },
     {
-      "id": "litany_litany_of_holy_spirit",
-      "title": "Litany of the Holy Spirit",
-      "description": "A litany beseeching the Holy Spirit, giver of every gift — from Light to Divine Grace, for purity of intention and strength of soul — often prayed at Pentecost and before spiritual reading.",
-      "tags": [
-        "litany",
-        "holy_spirit",
-        "wisdom",
-        "grace"
-      ],
-      "categories": [
-        "litany"
-      ],
-      "fileName": "litany_litany_of_holy_spirit.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
       "id": "hail_joseph",
       "title": "Hail Joseph",
       "description": "An invocation honoring St. Joseph in the \"Hail Mary\" pattern, praising his role as spouse of Mary and chaste guardian of the Redeemer.",
@@ -2112,27 +2093,6 @@
       "provenance": "traditional"
     },
     {
-      "id": "queen_of_heaven",
-      "title": "Regina Caeli (Queen of Heaven)",
-      "description": "The Regina Caeli, the Easter antiphon replacing the Angelus in the Easter season, rejoicing with Our Lady because He whom she bore is risen as He promised.",
-      "tags": [
-        "regina_caeli",
-        "easter",
-        "antiphon",
-        "marian",
-        "angelus"
-      ],
-      "categories": [
-        "marian",
-        "liturgical"
-      ],
-      "fileName": "queen_of_heaven.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
       "id": "mary_mother_of_grace",
       "title": "Mary, Mother of Grace",
       "description": "The short Marian invocation \"Mary, Mother of grace, Mother of mercy, in hell, in death, defend us from the enemy, and receive us at the hour of death\" from the Sub Tuum tradition.",
@@ -2324,26 +2284,6 @@
       "provenance": "classic-modern"
     },
     {
-      "id": "prayer_of_st_patrick_breastplate",
-      "title": "St. Patrick's Breastplate",
-      "description": "The Lorica of St. Patrick, worn as spiritual armor: binding to oneself the power of the great love of seraphim, Christ's life, death, resurrection, and the Trinity of Creator, Creation, and the household of heaven.",
-      "tags": [
-        "patrick",
-        "breastplate",
-        "lorica",
-        "trinity",
-        "protection"
-      ],
-      "categories": [
-        "saints"
-      ],
-      "fileName": "prayer_of_st_patrick_breastplate.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
       "id": "prayer_to_st_christopher",
       "title": "Prayer to St. Christopher",
       "description": "The patron saint of travelers, invoked for safety in every journey — his name written on the soul as the Christ-bearer who carried the Child across the roaring water.",
@@ -2356,25 +2296,6 @@
         "saints"
       ],
       "fileName": "prayer_to_st_christopher.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "prayers_to_st_anthony",
-      "title": "Prayer to St. Anthony (for Lost Things and Recovery)",
-      "description": "The Hammer of Heretics and friend of the Child Jesus prayed for what is lost in soul or circumstance; the prayer asks his help in finding both the object of the search and the grace of the finder.",
-      "tags": [
-        "anthony",
-        "lost",
-        "finder",
-        "padua"
-      ],
-      "categories": [
-        "saints"
-      ],
-      "fileName": "prayers_to_st_anthony.json",
       "isLiturgical": false,
       "liturgicalPriority": 7,
       "liturgicalSeason": null,
@@ -2842,26 +2763,6 @@
       "provenance": "traditional"
     },
     {
-      "id": "guardian_angel_prayer_dataset",
-      "title": "Prayer to My Guardian Angel",
-      "description": "The classic prayer to the Guardian Angel given at Baptism, asking the heavenly protector to guard, guide, and light the soul through day and night.",
-      "tags": [
-        "guardian_angel",
-        "protect",
-        "baptism",
-        "daily"
-      ],
-      "categories": [
-        "essential",
-        "family"
-      ],
-      "fileName": "guardian_angel_prayer_dataset.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
       "id": "adoration_prayer_extended",
       "title": "Adoration Prayer (before the Blessed Sacrament)",
       "description": "An extended adoration prayer for Holy Hours: silent recognition of the real Presence, praise, thanksgiving, and intercession.",
@@ -3195,241 +3096,6 @@
         "liturgical"
       ],
       "fileName": "station_15.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "blessed_trinity_morning",
-      "title": "Blessed be the Holy Trinity (Morning Prayer)",
-      "description": "A traditional morning prayer blessing the Holy Trinity",
-      "tags": [
-        "trinity",
-        "morning",
-        "blessing",
-        "praise"
-      ],
-      "categories": [
-        "essential"
-      ],
-      "fileName": "blessed_trinity_morning.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "confiteor",
-      "title": "Confiteor",
-      "description": "General confession of sins invoking the intercession of saints",
-      "tags": [
-        "confession",
-        "penitential",
-        "saints",
-        "liturgical"
-      ],
-      "categories": [
-        "confession",
-        "liturgical"
-      ],
-      "fileName": "confiteor.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "jesus_mary_joseph",
-      "title": "Jesus, Mary, and Joseph",
-      "description": "Traditional invocation of the Holy Family for protection",
-      "tags": [
-        "holy_family",
-        "protection",
-        "death",
-        "february"
-      ],
-      "categories": [
-        "family"
-      ],
-      "fileName": "jesus_mary_joseph.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "magnificat",
-      "title": "Magnificat",
-      "description": "The canticle of the Blessed Virgin Mary, traditionally sung at Vespers",
-      "tags": [
-        "marian",
-        "canticle",
-        "vespers",
-        "scripture",
-        "praise"
-      ],
-      "categories": [
-        "marian"
-      ],
-      "fileName": "magnificat.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "my_god_i_believe",
-      "title": "My God, I Believe in Thee",
-      "description": "Traditional prayer expressing the theological virtues of faith, hope, and charity with contrition",
-      "tags": [
-        "faith",
-        "hope",
-        "charity",
-        "contrition",
-        "essential"
-      ],
-      "categories": [
-        "essential"
-      ],
-      "fileName": "my_god_i_believe.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "o_mary_conceived_without_sin",
-      "title": "O Mary, Conceived Without Sin",
-      "description": "Prayer from the Miraculous Medal apparition to St. Catherine Labouré",
-      "tags": [
-        "marian",
-        "miraculous_medal",
-        "immaculate_conception",
-        "december"
-      ],
-      "categories": [
-        "marian"
-      ],
-      "fileName": "o_mary_conceived_without_sin.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "prayer_to_st_joseph_purity",
-      "title": "Prayer to St. Joseph for Purity",
-      "description": "Prayer to St. Joseph for protection of purity and chastity",
-      "tags": [
-        "saints",
-        "joseph",
-        "purity",
-        "protection",
-        "march"
-      ],
-      "categories": [
-        "saints"
-      ],
-      "fileName": "prayer_to_st_joseph_purity.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "sacred_heart_consecration",
-      "title": "Daily Consecration to the Sacred Heart",
-      "description": "Daily consecration prayer to the Sacred Heart of Jesus",
-      "tags": [
-        "sacred_heart",
-        "daily",
-        "consecration",
-        "june"
-      ],
-      "categories": [
-        "eucharistic",
-        "mercy"
-      ],
-      "fileName": "sacred_heart_consecration.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "second_fatima_prayer",
-      "title": "2nd Fatima Prayer (Angel's Prayer)",
-      "description": "Prayer of reparation taught by the Angel at Fatima",
-      "tags": [
-        "fatima",
-        "angel",
-        "reparation",
-        "eucharist",
-        "trinity"
-      ],
-      "categories": [
-        "marian"
-      ],
-      "fileName": "second_fatima_prayer.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "st_andrew_novena",
-      "title": "St. Andrew Miraculous Christmas Novena",
-      "description": "Traditional Christmas novena beginning on the Feast of St. Andrew",
-      "tags": [
-        "novena",
-        "advent",
-        "christmas",
-        "andrew",
-        "petition"
-      ],
-      "categories": [
-        "marian"
-      ],
-      "fileName": "st_andrew_novena.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "te_deum",
-      "title": "Te Deum",
-      "description": "Ancient hymn of praise and thanksgiving, the Ambrosian Hymn",
-      "tags": [
-        "praise",
-        "liturgical",
-        "thanksgiving",
-        "ambrosian"
-      ],
-      "categories": [
-        "liturgical"
-      ],
-      "fileName": "te_deum.json",
-      "isLiturgical": false,
-      "liturgicalPriority": 7,
-      "liturgicalSeason": null,
-      "provenance": "traditional"
-    },
-    {
-      "id": "third_fatima_prayer",
-      "title": "3rd Fatima Prayer (Pardon Prayer)",
-      "description": "A prayer of faith and reparation taught by Our Lady at Fatima",
-      "tags": [
-        "fatima",
-        "reparation",
-        "belief",
-        "love"
-      ],
-      "categories": [
-        "marian"
-      ],
-      "fileName": "third_fatima_prayer.json",
       "isLiturgical": false,
       "liturgicalPriority": 7,
       "liturgicalSeason": null,

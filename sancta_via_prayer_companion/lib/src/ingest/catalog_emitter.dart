@@ -135,12 +135,24 @@ class CatalogEmitter {
         final List<RawPrayer>? anyCategory = byTitle[sourceKey]?.toList();
         if (anyCategory != null && anyCategory.isNotEmpty) {
           // Different source category + same key: the manifest's category
-          // bookkeeping was wrong — resolve to it deterministically.
-          matches = anyCategory;
+          // bookkeeping was wrong. Resolve ONLY on an exact raw-title match
+          // (NBSP-folded) — never silently substitute a different prayer.
+          matches = anyCategory
+              .where(
+                (RawPrayer p) =>
+                    p.title.replaceAll('\u00A0', ' ').trim() == sourceTitle,
+              )
+              .toList();
           if (matches.length > 1) {
-            matches = matches
-                .where((RawPrayer p) => p.title == sourceTitle)
-                .toList();
+            throw StateError(
+              'Ambiguous manifest source after fallback: "$sourceTitle"',
+            );
+          }
+          if (matches.isEmpty) {
+            throw StateError(
+              'Manifest source "$sourceTitle" exists across categories but '
+              'under a different raw title; fix sourceTitle in the manifest',
+            );
           }
         }
       }
@@ -188,6 +200,16 @@ class CatalogEmitter {
         if (latin.isEmpty) {
           throw StateError('Latin block empty for $id');
         }
+        // Review Focus 5: the Latin must structurally match the English —
+        // line-count drift beyond ±2 means a mismatched or garbled block.
+        final int englishLines = normalized.cleanText.split('\n').length;
+        final int latinLines = latin.split('\n').length;
+        if ((latinLines - englishLines).abs() > 2) {
+          throw StateError(
+            'Latin block for $id differs structurally from the canonical '
+            'text: $latinLines lines vs $englishLines',
+          );
+        }
         asset['translation'] = <String, String>{'latin': latin};
       }
       if (inc['stationNumber'] != null) {
@@ -226,7 +248,7 @@ class CatalogEmitter {
 
     // --- category/group model ---------------------------------------------
     final Map<String, List<String>> newGroups = <String, List<String>>{
-      'stations': <String>['The Way of the Cross', 'church'],
+      'stations': <String>['The Way of the Cross', 'cross'],
       'family': <String>['Family & Home', 'home'],
       'mercy': <String>['Divine Mercy', 'favorite_border'],
     };

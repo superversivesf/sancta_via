@@ -152,18 +152,6 @@ include:
     provenance: traditional
 
   - sourceCategory: Litanies
-    sourceTitle: Holy Spirit Litany
-    id: litany_litany_of_holy_spirit
-    title: Litany of the Holy Spirit
-    description: >-
-      A litany beseeching the Holy Spirit, giver of every gift — from Light
-      to Divine Grace, for purity of intention and strength of soul — often
-      prayed at Pentecost and before spiritual reading.
-    tags: [litany, holy_spirit, wisdom, grace]
-    categories: [litany]
-    provenance: traditional
-
-  - sourceCategory: Litanies
     sourceTitle: Hail Joseph
     id: hail_joseph
     title: Hail Joseph
@@ -300,18 +288,6 @@ include:
     latin: ~
 
   - sourceCategory: Marian Prayers
-    sourceTitle: Queen of Heaven
-    id: queen_of_heaven
-    title: Regina Caeli (Queen of Heaven)
-    description: >-
-      The Regina Caeli, the Easter antiphon replacing the Angelus in the
-      Easter season, rejoicing with Our Lady because He whom she bore is
-      risen as He promised.
-    tags: [regina_caeli, easter, antiphon, marian, angelus]
-    categories: [marian, liturgical]
-    provenance: traditional
-
-  - sourceCategory: Marian Prayers
     sourceTitle: Mary, Mother of Grace
     id: mary_mother_of_grace
     title: Mary, Mother of Grace
@@ -439,20 +415,6 @@ include:
     attribution: St. Thomas Aquinas
 
   - sourceCategory: Prayers of the Saints
-    sourceTitle: Prayer of St. Patrick
-    id: prayer_of_st_patrick_breastplate
-    title: St. Patrick's Breastplate
-    description: >-
-      The Lorica of St. Patrick, worn as spiritual armor: binding to oneself
-      the power of the great love of seraphim, Christ's life, death,
-      resurrection, and the Trinity of Creator, Creation, and the
-      household of heaven.
-    tags: [patrick, breastplate, lorica, trinity, protection]
-    categories: [saints]
-    provenance: traditional
-    attribution: St. Patrick (attributed)
-
-  - sourceCategory: Prayers of the Saints
     sourceTitle: Prayer to St. Christopher
     id: prayer_to_st_christopher
     title: Prayer to St. Christopher
@@ -461,18 +423,6 @@ include:
       his name written on the soul as the Christ-bearer who carried the
       Child across the roaring water.
     tags: [christopher, travel, protect]
-    categories: [saints]
-    provenance: traditional
-
-  - sourceCategory: Prayers of the Saints
-    sourceTitle: Prayers to St. Anthony
-    id: prayers_to_st_anthony
-    title: Prayer to St. Anthony (for Lost Things and Recovery)
-    description: >-
-      The Hammer of Heretics and friend of the Child Jesus prayed for what
-      is lost in soul or circumstance; the prayer asks his help in finding
-      both the object of the search and the grace of the finder.
-    tags: [anthony, lost, finder, padua]
     categories: [saints]
     provenance: traditional
 
@@ -758,18 +708,6 @@ include:
     categories: [evening]
     provenance: traditional
 
-  - sourceCategory: Basic Prayers
-    sourceTitle: Prayer to Guardian Angel
-    id: guardian_angel_prayer_dataset
-    title: Prayer to My Guardian Angel
-    description: >-
-      The classic prayer to the Guardian Angel given at Baptism, asking the
-      heavenly protector to guard, guide, and light the soul through day
-      and night.
-    tags: [guardian_angel, protect, baptism, daily]
-    categories: [essential, family]
-    provenance: traditional
-
   - sourceCategory: Prayers to God
     sourceTitle: Adoration Prayer
     id: adoration_prayer_extended
@@ -1027,9 +965,19 @@ exclude:
     count: 26
   - reason: Trivial Mass dialog fragments too short to ship alone (Greeting,
       Sign of Peace).
-  - reason: O Sanctissima deferred — the dataset entry under this title holds
-      a different prayer's text (mislabeled source); needs a hand-sourced
-      English text before it can ship.
-
     categories: [mass_fragments]
     count: 2
+  - reason: Four wave entries duplicated already-shipped prayers (anti-goal;
+      legacy versions win) - guardian_angel_prayer_dataset, queen_of_heaven
+      (= Regina Caeli), litany_litany_of_holy_spirit, and
+      prayer_of_st_patrick_breastplate (distinct recension; may return
+      under a distinct title with a recension note).
+  - reason: prayers_to_st_anthony deferred - the dataset body is a generic
+      perseverance text with mid-sentence garble, unrelated to the
+      lost-things devotion its title promises; the legacy
+      st_anthony_lost_things.json remains the canonical form.
+  - reason: O Sanctissima deferred - the dataset entry under this title
+      holds a different prayer's text (mislabeled source); needs a
+      hand-sourced English text before it can ship.
+    categories: [o_sanctissima]
+    count: 1

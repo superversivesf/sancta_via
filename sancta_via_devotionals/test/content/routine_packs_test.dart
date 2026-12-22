@@ -57,7 +57,20 @@ const int _shippedPackCount = 33;
 /// tool's classification table, the committed `assets/content/prayers/`, and
 /// the tool's re-run must all be updated together, CONSCIOUSLY.
 const List<String> _pinnedRejectedIds = <String>[
-  // No companion `attribution` (the companion's own metadata omits them):
+  // ICEL-era liturgical edition (Roman Missal/Martyrology) — needs an explicit license ruling first
+  'christmas_proclamation',
+  'memorial_acclamation_1',
+  'memorial_acclamation_2',
+  'memorial_acclamation_3',
+  'prayer_for_pope_formal',
+  // ICEL/Grail-era Liturgy of the Hours English — needs an explicit license ruling first
+  'compline_commendation',
+  'compline_final_prayer',
+  'compline_protection',
+  'nunc_dimittis',
+  // carries a modern (2021) expansion; the base is public-domain but the file text is not separable — needs an explicit license ruling first
+  'litany_st_joseph',
+  // no attribution (companion metadata omits it)
   'act_consecration_holy_spirit',
   'act_consecration_sacred_heart',
   'act_of_faith',
@@ -69,24 +82,16 @@ const List<String> _pinnedRejectedIds = <String>[
   'an_act_of_praise',
   'basic_evening_prayer',
   'beneath_thy_protection',
-  'blessed_trinity_morning',
   'children_prayer_for_parents',
   'children_prayer_to_mary',
-  'confiteor',
   'divine_mercy_trisagion',
   'eucharistic_thanksgiving',
   'give_me_strength',
-  'guardian_angel_prayer_dataset',
   'hail_joseph',
-  'jesus_mary_joseph',
-  'litany_litany_of_holy_spirit',
   'litany_of_the_saints',
   'litany_precious_blood',
-  'magnificat',
   'mary_mother_of_grace',
-  'my_god_i_believe',
   'night_prayer',
-  'o_mary_conceived_without_sin',
   'omnipotentia_patris',
   'parents_prayer_for_children',
   'prayer_after_rosary',
@@ -101,13 +106,7 @@ const List<String> _pinnedRejectedIds = <String>[
   'prayer_to_god_the_holy_spirit',
   'prayer_to_god_the_son',
   'prayer_to_st_christopher',
-  'prayer_to_st_joseph_purity',
   'prayer_to_the_holy_trinity',
-  'prayers_to_st_anthony',
-  'queen_of_heaven',
-  'sacred_heart_consecration',
-  'second_fatima_prayer',
-  'st_andrew_novena',
   'station_1',
   'station_10',
   'station_11',
@@ -124,21 +123,6 @@ const List<String> _pinnedRejectedIds = <String>[
   'station_8',
   'station_9',
   'stations_opening',
-  'te_deum',
-  'third_fatima_prayer',
-  // ICEL-era liturgical editions (Roman Missal / Martyrology):
-  'christmas_proclamation',
-  'memorial_acclamation_1',
-  'memorial_acclamation_2',
-  'memorial_acclamation_3',
-  'prayer_for_pope_formal',
-  // ICEL/Grail-era Liturgy of the Hours English:
-  'compline_commendation',
-  'compline_final_prayer',
-  'compline_protection',
-  'nunc_dimittis',
-  // Modern (2021) expansion of an otherwise public-domain litany:
-  'litany_st_joseph',
 ];
 
 /// The in-memory import mapping over the real companion assets (the tool's
@@ -261,7 +245,7 @@ void main() {
       );
       expect(
         declared,
-        hasLength(96),
+        hasLength(95),
         reason: '96 accepted companion prayers (wave 1: +22 with attribution)',
       );
       for (final String key in declared) {

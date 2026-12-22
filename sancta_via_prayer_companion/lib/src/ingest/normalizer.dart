@@ -52,6 +52,12 @@ class Normalizer {
         .replaceAll('&apos;', "'")
         .replaceAll('&lt;', '<')
         .replaceAll('&gt;', '>');
+    // Collapse immediately repeated words ("for for" -> "for") inherited
+    // from dataset copy-paste artifacts; keep case for sentence starts.
+    t = t.replaceAllMapped(
+      RegExp(r'\b([A-Za-z]{1,15}) \1\b'),
+      (Match m) => m.group(1)!,
+    );
     t = t.replaceAllMapped(_blankRuns, (_) => '\n\n');
     t = t.replaceAllMapped(_trailingSpaces, (_) => '');
     t = _reflow(t);

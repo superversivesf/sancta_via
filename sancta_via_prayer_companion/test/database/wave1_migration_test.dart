@@ -38,34 +38,37 @@ void main() {
     PrayerRepository.resetMigrationStateForTest();
   });
 
-  test('a wave-0 install (84-entry import) is re-migrated to the full wave-1 '
-      'catalog (175 entries), matching expectedCatalogSize', () async {
-    // Wave-0 install: the previous app version imported its bundled
-    // 84-entry catalog.
-    await DatabaseMigrationService(
-      database: prayerDb,
-      loader: _OldCatalogLoader(),
-    ).migrate();
+  test(
+    'a wave-0 install (84-entry import) is re-migrated to the full wave-1 '
+    'catalog (expectedCatalogSize entries), matching expectedCatalogSize',
+    () async {
+      // Wave-0 install: the previous app version imported its bundled
+      // 84-entry catalog.
+      await DatabaseMigrationService(
+        database: prayerDb,
+        loader: _OldCatalogLoader(),
+      ).migrate();
 
-    final Database db = await prayerDb.database;
-    final List<Map<String, dynamic>> old = await db.rawQuery(
-      'SELECT COUNT(*) as c FROM prayers',
-    );
-    expect(old.first['c'] as int, 84);
+      final Database db = await prayerDb.database;
+      final List<Map<String, dynamic>> old = await db.rawQuery(
+        'SELECT COUNT(*) as c FROM prayers',
+      );
+      expect(old.first['c'] as int, 84);
 
-    // Wave-1 app ships: assets become 175 and expectedCatalogSize matches;
-    // the partial-catalog contract re-runs the import against them.
-    await DatabaseMigrationService(
-      database: prayerDb,
-      loader: loader,
-    ).migrate();
+      // Wave-1 app ships: assets become 175 and expectedCatalogSize matches;
+      // the partial-catalog contract re-runs the import against them.
+      await DatabaseMigrationService(
+        database: prayerDb,
+        loader: loader,
+      ).migrate();
 
-    final List<Map<String, dynamic>> count = await db.rawQuery(
-      'SELECT COUNT(*) as c FROM prayers',
-    );
-    expect(count.first['c'] as int, PrayerDatabase.expectedCatalogSize);
-    expect(await prayerDb.isDatabasePopulated(), isTrue);
-  });
+      final List<Map<String, dynamic>> count = await db.rawQuery(
+        'SELECT COUNT(*) as c FROM prayers',
+      );
+      expect(count.first['c'] as int, PrayerDatabase.expectedCatalogSize);
+      expect(await prayerDb.isDatabasePopulated(), isTrue);
+    },
+  );
 
   test(
     'favorites survive the catalog re-import (settings-layer storage)',

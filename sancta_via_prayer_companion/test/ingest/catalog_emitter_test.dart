@@ -209,6 +209,106 @@ categoryAdd:
     expect(metadataFile.readAsStringSync(), first);
   });
 
+  test('malformed latin block (newline count off by more than 2) throws', () {
+    final Directory bad = Directory.systemTemp.createTempSync('latin_bad');
+    addTearDown(() => bad.deleteSync(recursive: true));
+    final Directory assets = Directory('${bad.path}/a')..createSync();
+    File('${bad.path}/manifest.yaml').writeAsStringSync('''
+meta:
+  datasetDir: ds
+  version: '2.0.0'
+include:
+  - sourceCategory: Litanies
+    sourceTitle: Fixture Litany
+    id: bad_latin
+    title: Bad Latin
+    description: x
+    tags: [t]
+    categories: [litany]
+    provenance: traditional
+    latin: |
+      one
+      two
+      three
+      four
+      five
+      six
+      seven
+      eight
+      nine
+      ten
+      eleven
+      twelve
+      thirteen
+      fourteen
+      fifteen
+      sixteen
+      seventeen
+      eighteen
+      nineteen
+      twenty
+      twenty one
+      twenty two
+      twenty three
+      twenty four
+      twenty five
+      twenty six
+      twenty seven
+      twenty eight
+      twenty nine
+      thirty
+      thirty one
+      thirty two
+      thirty three
+      thirty four
+      thirty five
+      thirty six
+      thirty seven
+      thirty eight
+      thirty nine
+      forty
+      forty one
+      forty two
+      forty three
+''');
+    File('${bad.path}/meta.json').writeAsStringSync(
+      jsonEncode(<String, dynamic>{
+        'version': '2.0.0',
+        'generatedAt': 'g',
+        'categoryGroups': <dynamic>[],
+        'categories': <dynamic>[],
+        'prayers': <dynamic>[],
+      }),
+    );
+    Directory('${bad.path}/ds').createSync();
+    File('${bad.path}/ds/prayers.json').writeAsStringSync(
+      jsonEncode([
+        {
+          'id': 1,
+          'name': 'Litanies',
+          'prayers': [
+            {
+              'id': 'bp9',
+              'title': 'Fixture Litany',
+              'text':
+                  'Lord, have mercy.\nChrist, have mercy.\nShort litany body.',
+            },
+          ],
+        },
+      ]),
+    );
+    expect(
+      () => CatalogEmitter.emitWave(
+        assetsDir: assets,
+        manifest: File('${bad.path}/manifest.yaml'),
+        metadataFile: File('${bad.path}/meta.json'),
+        generatedAt: '2026-12-22T00:00:00Z',
+        datasetDir: Directory('${bad.path}/ds'),
+      ),
+      throwsA(isA<StateError>()),
+    );
+  });
+
   test('orphan list is the audited dozen', () {
     expect(OrphanAdoption.kOrphanAssets, hasLength(12));
     expect(OrphanAdoption.kOrphanAssets, contains('te_deum.json'));

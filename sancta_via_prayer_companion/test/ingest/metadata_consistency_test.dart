@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prayer_companion/database/prayer_database.dart';
+import 'package:prayer_companion/src/ingest/deduper.dart';
 
 /// Wave-1 catalog consistency: the emitted `prayers_metadata.json`, the JSON
 /// assets on disk, and `PrayerDatabase.expectedCatalogSize` must all agree.
@@ -53,6 +54,20 @@ void main() {
       final File f = File('${assetsDir.path}/${p['fileName']}');
       expect(f.existsSync(), isTrue, reason: 'missing ${p['fileName']}');
     }
+  });
+
+  test('no two indexed entries share a dedupTitle (anti-goal guard)', () {
+    final Map<String, List<String>> byTitle = <String, List<String>>{};
+    for (final Map<String, dynamic> p in prayers) {
+      byTitle
+          .putIfAbsent(dedupTitle(p['title'] as String), () => <String>[])
+          .add(p['fileName'] as String);
+    }
+    final List<String> collisions = byTitle.entries
+        .where((MapEntry<String, List<String>> e) => e.value.length > 1)
+        .map((MapEntry<String, List<String>> e) => '${e.key}: ${e.value}')
+        .toList();
+    expect(collisions, isEmpty, reason: 'duplicate titles in the catalog');
   });
 
   test('every indexed entry category is in the metadata category list', () {
