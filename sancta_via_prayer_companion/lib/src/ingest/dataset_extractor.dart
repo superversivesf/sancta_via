@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'raw_prayer.dart';
 
+export 'raw_prayer.dart';
+
 /// Flattens the sibling `catholic_prayers` datasets into [RawPrayer]s.
 class DatasetExtractor {
   static const List<String> _files = <String>[
