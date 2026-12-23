@@ -90,10 +90,10 @@ void main() {
       final mutedColor = mutedGreenTheme.colorScheme.primary;
 
       print(
-        '\nVibrant RGB: (${(vibrantColor.red * 255).round()}, ${(vibrantColor.green * 255).round()}, ${(vibrantColor.blue * 255).round()})',
+        '\nVibrant RGB: (${(vibrantColor.r * 255.0).round()}, ${(vibrantColor.g * 255.0).round()}, ${(vibrantColor.b * 255.0).round()})',
       );
       print(
-        'Muted RGB: (${(mutedColor.red * 255).round()}, ${(mutedColor.green * 255).round()}, ${(mutedColor.blue * 255).round()})',
+        'Muted RGB: (${(mutedColor.r * 255.0).round()}, ${(mutedColor.g * 255.0).round()}, ${(mutedColor.b * 255.0).round()})',
       );
 
       // Vibrant should generally be brighter (higher values)

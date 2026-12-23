@@ -113,7 +113,7 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   Widget _buildCalendarSpecificSettings(BuildContext context, WidgetRef ref) {
-    return Column(children: []);
+    return const Column(children: []);
   }
 
   void _showComingSoon(BuildContext context, String feature) {

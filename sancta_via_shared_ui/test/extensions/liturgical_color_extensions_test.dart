@@ -30,15 +30,18 @@ void main() {
 
     test('toFlutterColorWithOpacity applies opacity correctly', () {
       final color = LiturgicalColor.green.toFlutterColorWithOpacity(0.5);
-      expect(color.alpha, equals(128)); // 0.5 * 255 ≈ 128
+      expect(
+        (color.a * 255.0).round().clamp(0, 255),
+        equals(128),
+      ); // 0.5 * 255 ≈ 128
     });
 
     test('all liturgical colors have valid Flutter colors', () {
       for (final color in LiturgicalColor.values) {
         final vibrant = color.toFlutterColor(ColorIntensity.vibrant);
         final muted = color.toFlutterColor(ColorIntensity.muted);
-        expect(vibrant.alpha, equals(255));
-        expect(muted.alpha, equals(255));
+        expect((vibrant.a * 255.0).round(), equals(255));
+        expect((muted.a * 255.0).round(), equals(255));
       }
     });
   });
@@ -67,7 +70,7 @@ void main() {
 
     test('toLiturgicalColorWithOpacity applies opacity correctly', () {
       final color = 'green'.toLiturgicalColorWithOpacity(0.7);
-      expect(color.alpha, equals(179)); // 0.7 * 255 ≈ 179
+      expect((color.a * 255.0).round().clamp(0, 255), equals(179)); // 0.7 * 255 ≈ 179
     });
   });
 }

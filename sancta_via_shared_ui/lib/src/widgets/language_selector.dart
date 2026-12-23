@@ -171,27 +171,29 @@ class LanguagePickerDialog extends ConsumerWidget {
 
     return AlertDialog(
       title: const Text('Select Language'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: languages.map((language) {
-          return RadioListTile<AppLanguage>(
-            value: language,
-            groupValue: currentLanguage,
-            onChanged: (AppLanguage? value) {
-              if (value != null) {
-                Navigator.of(context).pop(value);
-              }
-            },
-            title: Row(
-              children: [
-                _getLanguageFlag(language),
-                const SizedBox(width: 12),
-                Text(language.displayName),
-              ],
-            ),
-            subtitle: Text('Code: ${language.code}'),
-          );
-        }).toList(),
+      content: RadioGroup<AppLanguage>(
+        groupValue: currentLanguage,
+        onChanged: (AppLanguage? value) {
+          if (value != null) {
+            Navigator.of(context).pop(value);
+          }
+        },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: languages.map((language) {
+            return RadioListTile<AppLanguage>(
+              value: language,
+              title: Row(
+                children: [
+                  _getLanguageFlag(language),
+                  const SizedBox(width: 12),
+                  Text(language.displayName),
+                ],
+              ),
+              subtitle: Text('Code: ${language.code}'),
+            );
+          }).toList(),
+        ),
       ),
       actions: [
         TextButton(

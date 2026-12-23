@@ -118,8 +118,8 @@ class PrayerSettingsScreen extends ConsumerWidget {
         // ═══════════════════════════════════════
         // FONT SIZE SECTION (shared control)
         // ═══════════════════════════════════════
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: FontSizeSelector(
             title: 'Font Size',
             showPreview: true,
