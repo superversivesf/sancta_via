@@ -15,7 +15,7 @@ dependencies:
   bible_data_riverpod:
     path: ../sancta_via_bible_data_riverpod
   crypto: ^3.0.8
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^2.0.0
   flutter:
     sdk: flutter
   flutter_local_notifications: ^17.2.3
