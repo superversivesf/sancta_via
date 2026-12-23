@@ -40,7 +40,7 @@ dependencies:
   material_ui: ^1.13.0
   package_info_plus: ^8.3.0
   path_provider: ^2.1.5
-  permission_handler: ^11.3.1
+  permission_handler: ^13.1.1
   pinput: ^7.0.0
   sancta_via_liturgical_calendar:
     path: ../sancta_via_liturgical_calendar
