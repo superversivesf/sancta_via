@@ -90,10 +90,23 @@ void main() {
       final week = container.read(thisWeekProvider);
       expect(week, isA<List<LiturgicalDayData>>());
       final now = DateTime.now();
+      // A week straddling New Year's legitimately holds days of two years
+      // (e.g. Mon Dec 28 - Sun Jan 3); assert the membership window instead
+      // of a single-year assumption.
+      final DateTime nowDay = DateTime(now.year, now.month, now.day);
+      final DateTime weekStart = nowDay.subtract(
+        Duration(days: now.weekday - DateTime.monday),
+      );
+      final DateTime weekEnd = weekStart.add(const Duration(days: 6));
       for (final day in week) {
-        final dayDate = DateTime.parse(day.date);
-        expect(dayDate.year, equals(now.year));
+        final DateTime dayDate = DateTime.parse(day.date);
+        expect(
+          dayDate.isBefore(weekStart) || dayDate.isAfter(weekEnd),
+          isFalse,
+          reason: '$dayDate outside [$weekStart..$weekEnd]',
+        );
       }
+      expect(week, isNotEmpty);
     });
 
     test('thisMonthProvider returns days in current month', () {
@@ -103,6 +116,7 @@ void main() {
       for (final day in month) {
         final dayDate = DateTime.parse(day.date);
         expect(dayDate.month, equals(now.month));
+        expect(dayDate.year, equals(now.year));
       }
     });
 
