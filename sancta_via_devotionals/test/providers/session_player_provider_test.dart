@@ -314,26 +314,28 @@ void main() {
 
         expect(controller.state.status, SessionPlayerStatus.active);
         expect(controller.state.tokens['day'], '27');
-        // Day 27's cycle is the glorious set (the fixture's J-S-G rotation),
-        // and the pack ships no individual mystery titles, so the token
-        // carries the set's title and the day's virtue as its fruit.
-        expect(controller.state.tokens['mysteryTitle'], 'Glorious Mysteries');
-        expect(controller.state.tokens['mysteryFruit'], 'faith');
+        // Day 27's cycle is the glorious set (the fixture's J-S-G rotation).
+        // Wave content (the F-Droid reviewer's point 2) now ships the
+        // CONCRETE per-decade names, so the tokens resolve through the
+        // pack's mystery entries: day 27 opens the resurrected decade 1.
+        expect(controller.state.tokens['mysteryTitle'], 'The Resurrection');
+        expect(controller.state.tokens['mysteryFruit'], 'Faith');
         expect(
           controller.state.tokens['petition'],
           contains('full-blown roses'),
         );
         expect(controller.state.tokens['phase'], 'petition');
 
-        // Every placeholder in the resolved script is substituted: the three
-        // decades carry the day's mystery header, never the raw token.
+        // Every placeholder in the resolved script is substituted: the five
+        // decades carry the day's concrete mystery names, never the raw
+        // token.
         final List<BeadGroupStep> decades = controller.state.script.steps
             .whereType<BeadGroupStep>()
             .toList();
-        expect(decades, hasLength(3));
+        expect(decades, hasLength(5));
         for (final BeadGroupStep decade in decades) {
-          expect(decade.mysteryTitle, 'Glorious Mysteries');
-          expect(decade.mysteryFruit, 'faith');
+          expect(decade.mysteryTitle, isNot(contains('{{')));
+          expect(decade.mysteryTitle, contains('The'));
         }
         for (final SessionStep step in controller.state.script.steps) {
           if (step is BeadGroupStep) {
@@ -1167,6 +1169,60 @@ void main() {
 
       await controller.tickReflection(Duration.zero);
       expect(controller.state.reflectionEndsAt, isNull);
+    });
+  });
+
+  group('pack-declared step gates (the 54-day phase split)', () {
+    test('the 54-day pack gates its two phase openings and two phase '
+        'closings by the day variant phase — day 1 shows only the petition '
+        'pair, day 28 only the thanksgiving pair', () async {
+      // Reviewer regression (F-Droid MR 58975 point 2): day 1 rendered BOTH
+      // the petition and the thanksgiving prayers. The pack now declares a
+      // phase-gates documentation variant; the player honors it.
+      final ContentPack novena = _assetPack('novena_54_day');
+      expect(novena.session.steps, hasLength(12));
+
+      final _FakeProgramRepository repository = _FakeProgramRepository(
+        packs: <ContentPack>[novena],
+      );
+      final DevotionalsDatabase database = _inMemoryDatabase();
+      final SessionPlayerController controller = SessionPlayerController(
+        repository: repository,
+        database: database,
+        clock: () => DateTime(2026, 12, 5, 8),
+      );
+
+      // Day 1 (petition phase).
+      await controller.startSession(
+        'novena_54_day',
+        forDate: DateTime(2026, 11, 10),
+      );
+      final List<String> stepTitles = controller.state.script.steps
+          .map((SessionStep s) => s.id)
+          .toList();
+      expect(stepTitles, contains('novena-54-petition-opening'));
+      expect(stepTitles, isNot(contains('novena-54-thanksgiving-opening')));
+      expect(stepTitles, isNot(contains('novena-54-thanksgiving-closing')));
+      expect(stepTitles, contains('novena-54-petition-closing'));
+      expect(
+        stepTitles,
+        contains('novena-54-decade-4'),
+        reason: 'the fourth and fifth decades ship in wave content',
+      );
+      expect(stepTitles, contains('novena-54-decade-5'));
+      expect(stepTitles.length, 10);
+      // Day 28 (thanksgiving phase).
+      await controller.startSession(
+        'novena_54_day',
+        forDate: DateTime(2026, 12, 7),
+      );
+      final List<String> ids28 = controller.state.script.steps
+          .map((SessionStep s) => s.id)
+          .toList();
+      expect(ids28, contains('novena-54-thanksgiving-opening'));
+      expect(ids28, isNot(contains('novena-54-petition-opening')));
+      expect(ids28, isNot(contains('novena-54-petition-closing')));
+      expect(ids28, hasLength(10));
     });
   });
 }

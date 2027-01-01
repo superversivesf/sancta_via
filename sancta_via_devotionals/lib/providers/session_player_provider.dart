@@ -1020,15 +1020,59 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
     final String? fruitFallback = tokens['virtue'];
     int beadIndex = 0;
     final List<SessionStep> steps = <SessionStep>[];
+
+    // Pack-declared step gates (opaque app-layer documentation variants,
+    // `{"id": ..., "step": "<step id>", "showOnlyWhen": {"token": "value"}}`):
+    // a gated step renders only when the day's token bag satisfies its
+    // equality conditions. Implements the 54-day pack's phase split without
+    // an engine schema change (the reviewer's day-1 double-prayers finding).
+    final Map<String, Map<String, String>> gates =
+        <String, Map<String, String>>{
+          for (final Map<String, dynamic> v
+              in pack.variants) ...<String, Map<String, String>>{
+            if (v['step'] is String && v['showOnlyWhen'] is Map)
+              v['step']! as String: <String, String>{
+                for (final MapEntry<dynamic, dynamic> e
+                    in (v['showOnlyWhen'] as Map).entries)
+                  e.key.toString(): e.value.toString(),
+              },
+            if (v['gates'] is List)
+              for (final Object? gate in v['gates'] as List)
+                if (gate is Map &&
+                    gate['step'] is String &&
+                    gate['showOnlyWhen'] is Map)
+                  gate['step']! as String: <String, String>{
+                    for (final MapEntry<dynamic, dynamic> e
+                        in (gate['showOnlyWhen'] as Map).entries)
+                      e.key.toString(): e.value.toString(),
+                  },
+          },
+        };
+    bool gateAllows(Map<String, String> stepTokens, String stepId) {
+      final Map<String, String>? gate = gates[stepId];
+      if (gate == null) {
+        return true;
+      }
+      return gate.entries.every(
+        (MapEntry<String, String> e) => stepTokens[e.key] == e.value,
+      );
+    }
+
     for (final SessionStep step in pack.session.steps) {
       if (step is BeadGroupStep) {
+        if (!gateAllows(tokens, step.id)) {
+          continue; // a gated-out decade is not prayed that day, and its
+          // absence must not advance the decade counter (the mystery lookup
+          // is by the kept beads' 1-based index).
+        }
         beadIndex++;
+        final int resolvedBeadIndex = beadIndex;
         final Map<String, String> stepTokens = <String, String>{
           ...tokens,
           ...VariantService.resolveBeadMysteryTokens(
             pack: pack,
             forDate: day,
-            beadIndex: beadIndex,
+            beadIndex: resolvedBeadIndex,
             setOverride: setOverride,
             fruitFallback: fruitFallback,
           ),
@@ -1043,6 +1087,9 @@ class SessionPlayerController extends StateNotifier<SessionPlayerState> {
             includeFatimaPrayer: step.includeFatimaPrayer,
           ),
         );
+        continue;
+      }
+      if (!gateAllows(tokens, step.id)) {
         continue;
       }
       steps.add(_resolveStep(step, tokens));

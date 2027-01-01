@@ -58,6 +58,24 @@
         "includeFatimaPrayer": true
       },
       {
+        "type": "beadGroup",
+        "id": "novena-54-decade-4",
+        "title": "Fourth Decade",
+        "mysteryTitle": "{{mysteryTitle}}",
+        "mysteryFruit": "{{mysteryFruit}}",
+        "hailMaryCount": 10,
+        "includeFatimaPrayer": true
+      },
+      {
+        "type": "beadGroup",
+        "id": "novena-54-decade-5",
+        "title": "Fifth Decade",
+        "mysteryTitle": "{{mysteryTitle}}",
+        "mysteryFruit": "{{mysteryFruit}}",
+        "hailMaryCount": 10,
+        "includeFatimaPrayer": true
+      },
+      {
         "type": "verse",
         "id": "novena-54-final-verse",
         "title": "Final versicle and response",
@@ -568,6 +586,176 @@
     {
       "id": "include-luminous",
       "note": "Set-optional app documentation only: the fixture pins the tradition's joyful-sorrowful-glorious rotation; an app may substitute the Luminous Mysteries for a day's set at presentation time."
+    },
+    {
+      "id": "phase-gates",
+      "doc": "Step-gating for the two phases: steps listed here render only when the day variant carries the named token value. Days 1-27 run the petition phase; days 28-54 the thanksgiving phase (the reviewer point: day 1 previously showed both phases' prayers).",
+      "gates": [
+        {
+          "step": "novena-54-petition-opening",
+          "showOnlyWhen": {
+            "phase": "petition"
+          }
+        },
+        {
+          "step": "novena-54-thanksgiving-opening",
+          "showOnlyWhen": {
+            "phase": "thanksgiving"
+          }
+        },
+        {
+          "step": "novena-54-petition-closing",
+          "showOnlyWhen": {
+            "phase": "petition"
+          }
+        },
+        {
+          "step": "novena-54-thanksgiving-closing",
+          "showOnlyWhen": {
+            "phase": "thanksgiving"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mystery-joyful-1",
+      "setTitle": "joyful",
+      "index": 1,
+      "mystery": "The Annunciation",
+      "fruit": "Humility"
+    },
+    {
+      "id": "mystery-joyful-2",
+      "setTitle": "joyful",
+      "index": 2,
+      "mystery": "The Visitation",
+      "fruit": "Love of Neighbor"
+    },
+    {
+      "id": "mystery-joyful-3",
+      "setTitle": "joyful",
+      "index": 3,
+      "mystery": "The Nativity",
+      "fruit": "Poverty"
+    },
+    {
+      "id": "mystery-joyful-4",
+      "setTitle": "joyful",
+      "index": 4,
+      "mystery": "The Presentation",
+      "fruit": "Obedience"
+    },
+    {
+      "id": "mystery-joyful-5",
+      "setTitle": "joyful",
+      "index": 5,
+      "mystery": "The Finding in the Temple",
+      "fruit": "Joy in Finding Jesus"
+    },
+    {
+      "id": "mystery-sorrowful-1",
+      "setTitle": "sorrowful",
+      "index": 1,
+      "mystery": "The Agony in the Garden",
+      "fruit": "Contrition"
+    },
+    {
+      "id": "mystery-sorrowful-2",
+      "setTitle": "sorrowful",
+      "index": 2,
+      "mystery": "The Scourging at the Pillar",
+      "fruit": "Purity"
+    },
+    {
+      "id": "mystery-sorrowful-3",
+      "setTitle": "sorrowful",
+      "index": 3,
+      "mystery": "The Crowning with Thorns",
+      "fruit": "Moral Courage"
+    },
+    {
+      "id": "mystery-sorrowful-4",
+      "setTitle": "sorrowful",
+      "index": 4,
+      "mystery": "The Carrying of the Cross",
+      "fruit": "Patience"
+    },
+    {
+      "id": "mystery-sorrowful-5",
+      "setTitle": "sorrowful",
+      "index": 5,
+      "mystery": "The Crucifixion",
+      "fruit": "Perseverance"
+    },
+    {
+      "id": "mystery-glorious-1",
+      "setTitle": "glorious",
+      "index": 1,
+      "mystery": "The Resurrection",
+      "fruit": "Faith"
+    },
+    {
+      "id": "mystery-glorious-2",
+      "setTitle": "glorious",
+      "index": 2,
+      "mystery": "The Ascension",
+      "fruit": "Hope"
+    },
+    {
+      "id": "mystery-glorious-3",
+      "setTitle": "glorious",
+      "index": 3,
+      "mystery": "The Descent of the Holy Spirit",
+      "fruit": "Love of God"
+    },
+    {
+      "id": "mystery-glorious-4",
+      "setTitle": "glorious",
+      "index": 4,
+      "mystery": "The Assumption",
+      "fruit": "Devotion to Mary"
+    },
+    {
+      "id": "mystery-glorious-5",
+      "setTitle": "glorious",
+      "index": 5,
+      "mystery": "The Coronation",
+      "fruit": "Eternal Love"
+    },
+    {
+      "id": "mystery-luminous-1",
+      "setTitle": "luminous",
+      "index": 1,
+      "mystery": "The Baptism in the Jordan",
+      "fruit": "Openness to the Holy Spirit"
+    },
+    {
+      "id": "mystery-luminous-2",
+      "setTitle": "luminous",
+      "index": 2,
+      "mystery": "The Wedding Feast at Cana",
+      "fruit": "To Jesus through Mary"
+    },
+    {
+      "id": "mystery-luminous-3",
+      "setTitle": "luminous",
+      "index": 3,
+      "mystery": "The Proclamation of the Kingdom of God",
+      "fruit": "Repentance and Trust in God"
+    },
+    {
+      "id": "mystery-luminous-4",
+      "setTitle": "luminous",
+      "index": 4,
+      "mystery": "The Transfiguration",
+      "fruit": "Desire for Holiness"
+    },
+    {
+      "id": "mystery-luminous-5",
+      "setTitle": "luminous",
+      "index": 5,
+      "mystery": "The Institution of the Eucharist",
+      "fruit": "Eucharistic Adoration"
     }
   ]
 }

@@ -194,11 +194,13 @@ void main() {
     });
 
     test('carries exactly the 54 in-band day variants plus the pinned '
-        'restart-policy and luminous variants', () {
+        'documentation variants, the per-decade mysteries, and the phase '
+        'gates', () {
       final ContentPack p = pack();
       // 54 day variants first, in day order, then the three documentation
-      // variants the brief pins.
-      expect(p.variants, hasLength(57));
+      // variants the brief pins, the 20 per-decade mysteries, and the phase
+      // gates document.
+      expect(p.variants, hasLength(78));
 
       final List<Map<String, dynamic>> dayVariants = p.variants
           .where(
@@ -218,12 +220,30 @@ void main() {
       };
       expect(indexes, <int>{for (int i = 1; i <= 54; i++) i});
 
-      // The three documentation variants ride last, without a dayIndex.
+      // The three documentation variants ride positions 54..56, the phase
+      // gates land at 57, and the 20 per-set mysteries 58..77.
       final List<String> trailingIds = <String>[
-        for (int i = 54; i < p.variants.length; i++)
-          p.variants[i]['id']! as String,
+        for (int i = 54; i < 57; i++) p.variants[i]['id']! as String,
       ];
       expect(trailingIds, <String>['strict', 'permissive', 'include-luminous']);
+      expect(p.variants[57], containsPair('id', 'phase-gates'));
+      final List<Map<String, dynamic>> mysteryVariants = <Map<String, dynamic>>[
+        for (int i = 58; i < 78; i++) p.variants[i],
+      ];
+      expect(mysteryVariants, hasLength(20));
+      expect(
+        mysteryVariants.map((Map<String, dynamic> v) => v['mystery']),
+        contains('The Annunciation'),
+      );
+      expect(
+        mysteryVariants.map((Map<String, dynamic> v) => v['mystery']),
+        contains('The Crucifixion'),
+      );
+      expect(
+        p.variants[57]['gates'] as List,
+        hasLength(4),
+        reason: 'two phase openings + two phase closings are gated',
+      );
       for (int i = 54; i < p.variants.length; i++) {
         expect(
           p.variants[i].containsKey('dayIndex'),
@@ -342,13 +362,12 @@ void main() {
       }
     });
 
-    test('session: sign of the cross, both phase openings, three '
-        'placeholder decades, closing verse pair, both phase closings, '
-        'collect', () {
+    test('session: sign of the cross, both phase openings, five placeholder '
+        'decades, closing verse pair, both phase closings, collect', () {
       final ContentPack p = pack();
       final List<SessionStep> steps = p.session.steps;
       expect(p.session.id, 'novena-54-day-session');
-      expect(steps, hasLength(10));
+      expect(steps, hasLength(12));
 
       // The sign of the cross as an opening verse exchange.
       final VerseStep signOfTheCross = steps[0] as VerseStep;
@@ -384,8 +403,8 @@ void main() {
       final List<BeadGroupStep> decades = steps
           .whereType<BeadGroupStep>()
           .toList();
-      expect(decades, hasLength(3));
-      for (int i = 0; i < 3; i++) {
+      expect(decades, hasLength(5));
+      for (int i = 0; i < 5; i++) {
         final BeadGroupStep decade = decades[i];
         expect(decade.id, 'novena-54-decade-${i + 1}', reason: 'decade $i');
         expect(decade.hailMaryCount, 10, reason: decade.id);
@@ -394,15 +413,15 @@ void main() {
         expect(decade.mysteryFruit, '{{mysteryFruit}}', reason: decade.id);
       }
       expect(steps[3], same(decades[0]));
-      expect(steps[5], same(decades[2]));
+      expect(steps[7], same(decades[4]));
       expect(
-        steps.indexOf(decades[1]),
-        4,
+        steps.indexOf(decades[2]),
+        5,
         reason: 'decades sit between the openings and the closing block',
       );
 
       // The closing verse pair (the traditional lead-out exchange).
-      final VerseStep finalVerse = steps[6] as VerseStep;
+      final VerseStep finalVerse = steps[8] as VerseStep;
       expect(finalVerse.id, 'novena-54-final-verse');
       expect(finalVerse.versicle, 'V. Pray for us, O holy Mother of God.');
       expect(
@@ -412,10 +431,10 @@ void main() {
 
       // The phase-closing pair after the verse pair, mirroring the
       // openings (petition default + thanksgiving alternative).
-      final PrayerStep petitionClosing = steps[7] as PrayerStep;
+      final PrayerStep petitionClosing = steps[9] as PrayerStep;
       expect(petitionClosing.text.id, 'petition-closing');
       expect(petitionClosing.title, 'Petition phase closing (days 1-27)');
-      final PrayerStep thanksgivingClosing = steps[8] as PrayerStep;
+      final PrayerStep thanksgivingClosing = steps[10] as PrayerStep;
       expect(thanksgivingClosing.text.id, 'thanksgiving-closing');
       expect(
         thanksgivingClosing.title,
@@ -424,7 +443,7 @@ void main() {
 
       // The terminal collect of the traditional day.
       expect(steps[9], isA<PrayerStep>());
-      final PrayerStep collect = steps[9] as PrayerStep;
+      final PrayerStep collect = steps[11] as PrayerStep;
       expect(collect.text.id, 'novena-closing');
       expect(steps.last, same(collect));
     });
@@ -656,7 +675,7 @@ void main() {
         'startDate': '2026-11-10',
         'lengthDays': 54,
       });
-      expect(json['variants'], hasLength(57));
+      expect(json['variants'], hasLength(78));
       expect(
         json['content']['petition-closing']['text'],
         startsWith('Sweet Mother Mary'),
@@ -670,7 +689,7 @@ void main() {
       expect(series.startDate, DateTime(2026, 11, 10));
       expect(series.lengthDays, 54);
 
-      expect(reloaded.variants, hasLength(57));
+      expect(reloaded.variants, hasLength(78));
       final Map<String, dynamic> day27 = reloaded.variants.singleWhere(
         (Map<String, dynamic> variant) => variant['dayIndex'] == 27,
       );
@@ -693,7 +712,7 @@ void main() {
       );
       expect(luminous['note'], isNotEmpty);
 
-      expect(reloaded.session.steps, hasLength(10));
+      expect(reloaded.session.steps, hasLength(12));
       final BeadGroupStep decade = reloaded.session.steps
           .whereType<BeadGroupStep>()
           .first;
