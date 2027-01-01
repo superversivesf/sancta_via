@@ -101,7 +101,8 @@ def build_and_play(options)
   UI.user_error!("No release AAB at #{aab} — build it first (flutter build appbundle in #{app_dir})") unless File.exist?(aab)
 
   # Store listing text/screenshots are entered by hand in the Play Console for
-  # first submission; the fastlane metadata trees are reserved for F-Droid.
+  # first submission. Each app's fastlane metadata tree lives in that app's own
+  # folder (sancta_via_<app>/fastlane/metadata/android/) and is read by F-Droid.
   upload_to_play_store(
     package_name: package_name(app),
     json_key: ENV['PLAY_JSON_KEY_PATH'],
